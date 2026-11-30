@@ -100,22 +100,16 @@ details summary{cursor:pointer;color:var(--green2);font-size:14px}
 .titem small{color:var(--muted)}
 
 
-/* chặn chọn chữ, sao chép */
-body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-textarea,input,select{-webkit-user-select:text;user-select:text}
-@media print{.wrap{display:none!important}body:after{content:"Nội dung app không hỗ trợ in.";display:block;padding:40px;font-size:18px}}
 /* lựa chọn cách chữa */
 .symtabs{display:flex;gap:6px;overflow-x:auto;margin-top:14px;padding-bottom:2px;scrollbar-width:none}
 .symtabs::-webkit-scrollbar{display:none}
 .symtabs button{flex:0 0 auto;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:15px;cursor:pointer}
 .symtabs button.on{background:var(--green);color:var(--paper);border-color:var(--green)}
 .opt{background:var(--paper);border:1px solid var(--line);border-radius:14px;margin-top:10px;overflow:hidden}
-.opt.pin{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
 .oh{display:block;width:100%;text-align:left;background:none;border:0;padding:12px 14px;font:inherit;color:var(--ink);cursor:pointer;position:relative}
 .ot{font-family:var(--serif);font-weight:600;font-size:17px;margin-left:6px}
 .os{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
 .osum{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14.5px;margin-top:5px}
-.vc{float:right;font-size:12.5px;color:var(--green2);font-weight:600;margin-left:8px;white-space:nowrap}
 .lvl{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;vertical-align:2px}
 .lvl.l1{background:var(--leaf);color:var(--green)}
 .lvl.l2{background:color-mix(in srgb,var(--gold) 22%,transparent);color:color-mix(in srgb,var(--gold) 75%,var(--ink))}
@@ -130,15 +124,15 @@ textarea,input,select{-webkit-user-select:text;user-select:text}
 .obody .intro{color:var(--muted);font-size:14px}
 .ob .wbox div{margin-top:4px}
 .ob .src{margin-top:8px}
-.pick{display:block;width:100%;margin-top:12px;border:1px solid var(--green);background:transparent;color:var(--green);border-radius:12px;padding:11px;font:inherit;font-weight:600;cursor:pointer}
-.pick.on{background:var(--green);color:var(--paper)}
+.copy,.fullbtn{display:block;width:100%;margin-top:12px;border:1px solid var(--green);background:transparent;color:var(--green);border-radius:12px;padding:11px;font:inherit;font-weight:600;cursor:pointer}
+.fullbtn{border-style:dashed;color:var(--green2);border-color:var(--line)}
+.copy.done{background:var(--green);color:var(--paper)}
+.full ul{margin:8px 0 0;padding-left:18px}.full li{margin:6px 0}.full li.rc{list-style:"🧪 "}.full li.wn{list-style:"⚠️ ";color:var(--clay)}
 .lvhead{margin:22px 0 2px;font-family:var(--serif);font-size:18px;color:var(--green)}
 .lvhead small{font-family:var(--sans);font-size:13px;color:var(--muted)}
-.pinhead{margin:16px 0 0;font-weight:600;color:var(--gold);font-size:14.5px}
 .lvbtn{display:block;width:100%;text-align:left;margin-top:12px;border:1px dashed var(--line);background:transparent;border-radius:14px;padding:12px 14px;font:inherit;font-weight:600;color:var(--green2);cursor:pointer}
 .lvbtn small{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:2px}
 .hidelv{background:none;border:0;color:var(--muted);font:inherit;font-size:13.5px;margin-top:8px;cursor:pointer;padding:4px 0}
-.statnote{font-size:12.5px;color:var(--muted);margin-top:18px}
 </style>
 </head>
 <body>
@@ -177,7 +171,6 @@ textarea,input,select{-webkit-user-select:text;user-select:text}
 <footer>
   <details><summary>Các sách đã tóm tắt</summary><ul id="booklist"></ul></details>
   <p>Nội dung là bản tóm tắt viết lại bằng tiếng Việt, kèm ghi chú an toàn của app; không thay thế chẩn đoán của thầy thuốc. Thảo dược và tinh dầu cũng có tác dụng phụ — đọc kỹ phần lưu ý, thận trọng với phụ nữ mang thai, trẻ nhỏ và người đang có bệnh mãn tính. Tinh dầu luôn pha loãng trước khi bôi và không uống.</p>
-  <p>Nội dung thuộc dự án Thảo Dược Chữa Bệnh — vui lòng không sao chép.</p>
 </footer>
 </div>
 <script id="dat" type="application/octet-stream">/*BLOB*/</script>
@@ -443,17 +436,6 @@ var Lib = (function () {
 if (typeof module !== "undefined") module.exports = Lib;
 </script>
 <script>
-// ---------- Chặn sao chép nội dung ----------
-(function () {
-  function allow(t) { return t && t.closest && t.closest("textarea,input,select"); }
-  ["copy", "cut", "contextmenu", "selectstart", "dragstart"].forEach(function (ev) {
-    document.addEventListener(ev, function (e) { if (!allow(e.target)) e.preventDefault(); }, true);
-  });
-  document.addEventListener("keydown", function (e) {
-    var k = (e.key || "").toLowerCase();
-    if ((e.ctrlKey || e.metaKey) && "cxaspu".indexOf(k) >= 0 && k && !allow(e.target)) e.preventDefault();
-  }, true);
-})();
 
 // ---------- Giải mã dữ liệu ----------
 function loadData() {
@@ -471,56 +453,6 @@ function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage
 function slug(s) { return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/<[^>]+>/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48); }
 function plain(h) { var d = document.createElement("div"); d.innerHTML = h; return d.textContent; }
 
-// ---------- Lượt chọn ----------
-// Có db của Claude: đếm chung cho mọi người có quyền ghi; không có: chỉ lưu trên máy này.
-var Votes = {
-  mine: store("thaoduoc_votes") || {}, server: {}, counts: {}, shared: false, db: null, uid: null, canWrite: true, q: Promise.resolve(),
-  count: function (k) {
-    if (!this.shared) return this.mine[k] ? 1 : 0;
-    return (this.counts[k] || 0) + (this.mine[k] && !this.server[k] ? 1 : 0) - (!this.mine[k] && this.server[k] ? 1 : 0);
-  },
-  toggle: function (k) {
-    if (this.mine[k]) delete this.mine[k]; else this.mine[k] = Date.now();
-    store("thaoduoc_votes", this.mine);
-    this.push();
-  },
-  push: function () {
-    var V = this;
-    if (!V.db || !V.uid || !V.canWrite) return;
-    var body = { p: Object.assign({}, V.mine), t: Date.now() };
-    V.q = V.q.then(function () { return V.db.doc("votes/" + V.uid).set(body); }).catch(function () { V.canWrite = false; });
-  },
-  init: function (onChange) {
-    var V = this;
-    if (!window.claude || !window.claude.use) return;
-    Promise.all([window.claude.use("db"), window.claude.use("user")]).then(function (r) {
-      var db = r[0], user = r[1];
-      if (!db) return;
-      return (user ? user.id() : Promise.resolve(null)).then(function (uid) {
-        V.db = db; V.uid = uid;
-        var first = true;
-        db.collection("votes").onSnapshot(function (snap) {
-          var c = {}, srv = {};
-          snap.docs.forEach(function (d) {
-            var p = (d.data() || {}).p || {};
-            Object.keys(p).forEach(function (k) { c[k] = (c[k] || 0) + 1; });
-            if (uid && d.id === uid) srv = p;
-          });
-          V.counts = c; V.server = srv; V.shared = true;
-          if (first) {   // gộp lựa chọn đã lưu trên máy với lựa chọn trên máy chủ
-            first = false;
-            var add = false;
-            Object.keys(srv).forEach(function (k) { if (!V.mine[k]) { V.mine[k] = srv[k]; } });
-            Object.keys(V.mine).forEach(function (k) { if (!srv[k]) add = true; });
-            store("thaoduoc_votes", V.mine);
-            if (add) V.push();
-          }
-          onChange();
-        }, function () { });
-      });
-    }).catch(function () { });
-  }
-};
 
 // ---------- Tạo danh sách lựa chọn ----------
 var LV_NAME = { 1: "Dễ", 2: "Vừa", 3: "Khó" };
@@ -566,7 +498,7 @@ function buildOptions(G, sym, words) {
       var sum = main.length ? summaryOf(lis[main[0]]) : summaryOf(lis[rec[0]] || "");
       add({ id: "h-" + e[0] + "-" + slug(name), title: name, sub: latin + " · " + bookShort(bt), sum: sum,
         body: (e[5] && !x.li.length ? '<p class="intro">' + e[5] + "</p>" : "") + "<ul>" + use.map(function (j) { return '<li class="' + (Lib.isRecipe(lis[j]) ? "rc" : "") + '">' + lis[j] + "</li>"; }).join("") + "</ul>",
-        warn: warn, lv: lv, chips: chips, src: src, s: x.s, tox: m.x });
+        warn: warn, lv: lv, chips: chips, src: src, s: x.s, tox: m.x, ei: x.i });
     } else {
       var idx = x.li.length ? x.li : [];
       if (!idx.length) {
@@ -580,7 +512,7 @@ function buildOptions(G, sym, words) {
       idx.forEach(function (j, n) {
         var lb = labelOf(lis[j]) || e[2], p = m.r[j] || 1;
         add({ id: "t-" + e[0] + "-" + slug(e[2]) + "-" + slug(lb), title: lb, sub: e[2] + " · " + bookShort(bt), sum: summaryOf(lis[j]),
-          body: "<ul><li>" + lis[j] + "</li></ul>", warn: [], lv: p, chips: [PREP[p]], src: src, s: x.s - n * 0.01 });
+          body: "<ul><li>" + lis[j] + "</li></ul>", warn: [], lv: p, chips: [PREP[p]], src: src, s: x.s - n * 0.01, ei: x.i });
       });
     }
   });
@@ -596,7 +528,7 @@ function main(G) {
   $("booklist").innerHTML = G.lib.books.map(function (b) { return "<li>" + esc(b.t) + "</li>"; }).join("");
 
   var QUICK = ["Ho", "Sốt", "Chảy mũi", "Nghẹt mũi", "Đau họng", "Cảm cúm", "Viêm xoang", "Đau đầu", "Mất ngủ", "Đau bụng", "Tiêu chảy", "Táo bón", "Ợ chua", "Buồn nôn", "Căng thẳng", "Đau khớp", "Bỏng", "Vết thương", "Ngứa", "Dị ứng"];
-  var S = { syms: [], cur: null, opts: {}, show: {}, more: {}, open: {}, words: [] };
+  var S = { syms: [], cur: null, opts: {}, show: {}, more: {}, open: {}, full: {}, words: [] };
 
   function symName(id) { if (id === "_q") return "“" + S.words.join(" ") + "”"; for (var i = 0; i < G.lex.length; i++) if (G.lex[i].id === id) return G.lex[i].vi; return id; }
 
@@ -638,7 +570,7 @@ function main(G) {
       S.words = vi.length ? vi : q.rest.filter(function (w) { return w.length > 1; });
       if (S.words.length) ids = ["_q"];
     }
-    S.syms = ids; S.cur = ids[0] || null; S.q = q; S.opts = {}; S.show = {}; S.more = {}; S.open = {};
+    S.syms = ids; S.cur = ids[0] || null; S.q = q; S.opts = {}; S.show = {}; S.more = {}; S.open = {}; S.full = {};
     var r = (store("thaoduoc_recent") || []).filter(function (x) { return x !== input; }); r.unshift(input); store("thaoduoc_recent", r.slice(0, 6)); renderRecent();
     render();
     if (document.activeElement) document.activeElement.blur();
@@ -667,23 +599,18 @@ function main(G) {
     renderOpts();
   }
 
-  function countText(k) {
-    var n = Votes.count(k);
-    if (!n) return "";
-    if (!Votes.shared) return '<span class="vc">✓ Bạn đã chọn</span>';
-    return '<span class="vc">👥 ' + n + "</span>";
-  }
-
-  function card(o, pinned) {
-    var open = S.open[o.key], picked = !!Votes.mine[o.key];
-    return '<div class="opt' + (open ? " open" : "") + (pinned ? " pin" : "") + '" data-k="' + esc(o.key) + '">' +
-      '<button class="oh"><span class="lvl l' + o.lv + '">' + LV_NAME[o.lv] + '</span><span class="ot">' + esc(o.title) + "</span>" + countText(o.key) +
+  function card(o) {
+    var open = S.open[o.key], full = S.full[o.key];
+    return '<div class="opt' + (open ? " open" : "") + '" data-k="' + esc(o.key) + '">' +
+      '<button class="oh"><span class="lvl l' + o.lv + '">' + LV_NAME[o.lv] + '</span><span class="ot">' + esc(o.title) + "</span>" +
       '<span class="os">' + esc(o.sub) + "</span>" + (open ? "" : '<span class="osum">' + esc(o.sum) + "</span>") + "</button>" +
       (open ? '<div class="ob"><div class="tagline">' + o.chips.map(function (c) { return '<span class="tag' + (c.indexOf("⚠️") === 0 ? " warn" : "") + '">' + esc(c) + "</span>"; }).join("") + "</div>" +
         '<div class="obody">' + o.body + "</div>" +
         (o.warn.length ? '<div class="wbox"><b>⚠️ Lưu ý</b>' + o.warn.map(function (w) { return "<div>" + w + "</div>"; }).join("") + "</div>" : "") +
         '<div class="src">Nguồn: ' + esc(o.src) + "</div>" +
-        '<button class="pick' + (picked ? " on" : "") + '">' + (picked ? "✓ Bạn đã chọn cách này · bấm để bỏ" : "Tôi chọn cách này") + "</button></div>" : "") +
+        (o.ei != null ? (full ? '<div class="full"><b>Toàn bộ mục trong sách:</b>' + (Lib.L.E[o.ei][5] ? '<p class="intro">' + Lib.L.E[o.ei][5] + "</p>" : "") + "<ul>" + Lib.L.E[o.ei][6].map(function (li) { return '<li class="' + (Lib.isWarn(li) ? "wn" : (Lib.isRecipe(li) ? "rc" : "")) + '">' + li + "</li>"; }).join("") + "</ul></div>"
+          : '<button class="fullbtn">Xem toàn bộ mục “' + esc(Lib.L.E[o.ei][2].split(" (")[0]) + '” trong sách</button>') : "") +
+        '<button class="copy">📋 Sao chép cách làm</button></div>' : "") +
       "</div>";
   }
 
@@ -691,21 +618,14 @@ function main(G) {
     var box = $("opts"); if (!box || !S.cur) return;
     var sym = S.cur, all = optsOf(sym);
     if (!all.length) { box.innerHTML = '<div class="empty">Chưa có bài thuốc nào cho “' + esc(symName(sym)) + '” trong các bản tóm tắt.</div>'; return; }
-    var sorted = all.slice().sort(function (a, b) { return (Votes.count(b.key) - Votes.count(a.key)) || ((b.g || 0) - (a.g || 0)) || (b.s - a.s); });
-    // đề xuất: cách được chọn nhiều nhất
-    var top = sorted.slice().sort(function (a, b) { return Votes.count(b.key) - Votes.count(a.key); })[0];
-    var topN = top ? Votes.count(top.key) : 0, pin = null;
-    if (topN >= (Votes.shared ? 2 : 1)) pin = top;
+    var sorted = all.slice().sort(function (a, b) { return ((b.g || 0) - (a.g || 0)) || (b.s - a.s); });
     var byLv = { 1: [], 2: [], 3: [] };
-    sorted.forEach(function (o) { if (o !== pin) byLv[o.lv].push(o); });
+    sorted.forEach(function (o) { byLv[o.lv].push(o); });
     var firstLv = [1, 2, 3].filter(function (l) { return byLv[l].length; })[0];
     var show = S.show[sym] || (S.show[sym] = {}); show[firstLv] = true;
     var more = S.more[sym] || (S.more[sym] = { 1: 4, 2: 4, 3: 4 });
 
-    var h = '<h2>Cách chữa: ' + esc(symName(sym)) + '</h2><p class="sub">Sắp xếp từ dễ đến khó. Bấm vào một cách để xem cách làm, rồi bấm “Tôi chọn cách này” nếu bạn dùng nó.</p>';
-    if (pin) {
-      h += '<div class="pinhead">' + (Votes.shared ? "⭐ Được nhiều người chọn nhất" : "⭐ Cách bạn đã chọn trước đây") + "</div>" + card(pin, true);
-    }
+    var h = '<h2>Cách chữa: ' + esc(symName(sym)) + '</h2><p class="sub">Sắp xếp từ dễ đến khó. Bấm vào một cách để xem chi tiết cách làm; có nút sao chép để lưu lại hoặc gửi cho người thân.</p>';
     [1, 2, 3].forEach(function (l) {
       var list = byLv[l]; if (!list.length) return;
       if (!show[l]) {
@@ -717,7 +637,6 @@ function main(G) {
       if (list.length > more[l]) h += '<button class="btn ghost more" data-m="' + l + '">Xem thêm ' + Math.min(6, list.length - more[l]) + " cách " + LV_NAME[l].toLowerCase() + "</button>";
       if (l > firstLv) h += '<button class="hidelv" data-h="' + l + '">Ẩn mức ' + LV_NAME[l].toLowerCase() + "</button>";
     });
-    h += '<p class="statnote">' + (Votes.shared ? "Số 👥 là số người đã chọn cách đó trong app. Cách được chọn nhiều nhất sẽ được đề xuất lên đầu." : "Lựa chọn của bạn được lưu trên máy này và cách bạn chọn sẽ được đưa lên đầu ở lần sau.") + "</p>";
     box.innerHTML = h;
   }
 
@@ -730,11 +649,27 @@ function main(G) {
     var mb = t.closest("[data-m]"); if (mb) { S.more[S.cur][mb.dataset.m] += 6; renderOpts(); return; }
     var op = t.closest(".opt"); if (!op) return;
     var k = op.dataset.k;
-    if (t.closest(".pick")) { Votes.toggle(k); renderOpts(); return; }
+    if (t.closest(".fullbtn")) { S.full[k] = true; renderOpts(); return; }
+    var cb = t.closest(".copy");
+    if (cb) { copyOpt(k, cb); return; }
     if (t.closest(".oh")) { S.open[k] = !S.open[k]; renderOpts(); }
   });
 
-  Votes.init(function () { if (S.cur) renderOpts(); });
+  function findOpt(k) { var sym = k.split("|")[0], l = optsOf(sym); for (var i = 0; i < l.length; i++) if (l[i].key === k) return l[i]; }
+  function textOf(h) { var d = document.createElement("div"); d.innerHTML = h.replace(/<li[^>]*>/g, "\n• ").replace(/<br>/g, "\n").replace(/<\/p>/g, "\n"); return d.textContent.replace(/\n{3,}/g, "\n\n").trim(); }
+  function copyOpt(k, btn) {
+    var o = findOpt(k); if (!o) return;
+    var txt = o.title + " (" + LV_NAME[o.lv] + ")\n" + textOf(o.body) +
+      (o.warn.length ? "\n\nLưu ý:\n" + o.warn.map(function (w) { return "• " + textOf(w); }).join("\n") : "") +
+      "\n\nNguồn: " + o.src + "\n— Thảo Dược Chữa Bệnh (chỉ để tham khảo, không thay thế thầy thuốc)";
+    function ok() { btn.textContent = "✓ Đã sao chép"; btn.classList.add("done"); setTimeout(function () { btn.textContent = "📋 Sao chép cách làm"; btn.classList.remove("done"); }, 2000); }
+    function fallback() {
+      var ta = document.createElement("textarea"); ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); ok(); } catch (e) { btn.textContent = "Không sao chép được — hãy bôi đen để copy"; }
+      ta.remove();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, fallback); else fallback();
+  }
 
   // ---------- Thư viện tiếng Việt ----------
   function liHtml(li) { return '<li class="' + (Lib.isWarn(li) ? "wn" : (Lib.isRecipe(li) ? "rc" : "")) + '">' + li + "</li>"; }

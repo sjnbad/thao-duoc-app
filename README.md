@@ -8,8 +8,7 @@
 
 - Người dùng gõ triệu chứng → app liệt kê các cách chữa **từ dễ đến khó** (Dễ / Vừa / Khó). Mặc định chỉ hiện mức dễ nhất; mức vừa và khó bấm “Hiện thêm” mới thấy.
 - Mức độ được tính theo nguyên liệu (dễ kiếm / cần mua / cây hoang dã khó kiếm ở VN) và cách làm (làm nhanh / cần pha chế, đun nấu / ngâm nhiều tuần, cầu kỳ). Cây có độc tính luôn xếp mức Khó và có nhãn cảnh báo.
-- Mỗi cách có nút “Tôi chọn cách này”. Trên bản Claude, lượt chọn được đếm chung (cơ sở dữ liệu của artifact) và cách được chọn nhiều nhất được đề xuất lên đầu. Trên bản GitHub Pages, lựa chọn chỉ lưu trên máy người dùng.
-- Không cho chọn chữ, sao chép, kéo thả, chuột phải hoặc in nội dung (chỉ ngăn sao chép thông thường, không ngăn được chụp màn hình).
+- Bấm vào một cách để xem đầy đủ cách làm, liều dùng, lưu ý và nguồn; có nút “Xem toàn bộ mục trong sách” và nút “Sao chép cách làm”. Người dùng được bôi đen, sao chép và in thoải mái.
 
 ## Chạy app
 

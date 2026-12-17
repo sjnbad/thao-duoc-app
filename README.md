@@ -12,10 +12,10 @@
 
 ### Tab “Tìm hiểu về tinh dầu”
 
-- Lưới các ô vuông, mỗi ô một loại tinh dầu (127 loại). Bấm vào ô để xem **công dụng**, **lưu ý an toàn** và **cách dùng thật** trích từ các bài thuốc trong thư viện.
+- Lưới các ô vuông, mỗi ô một loại tinh dầu (125 loại), hiện **tên tiếng Việt và tên tiếng Anh**. Bấm vào ô để xem **công dụng**, **lưu ý an toàn** và **cách dùng thật** trích từ các bài thuốc trong thư viện.
 - Công dụng và lưu ý lấy từ bảng tra nhanh của Worwood (chương 20); mức tối đa khi bôi lên da, nguy cơ và chống chỉ định lấy từ *Essential Oil Safety* (Tisserand & Young, chương 13), ghép theo tên tiếng Anh hoặc tiếng Việt.
 - Ô có dấu ▲ là loại có lưu ý an toàn cần đọc trước khi dùng.
-- Ô tìm kiếm lọc theo cả tên lẫn công dụng (gõ “mất ngủ” ra 28 loại).
+- Ô tìm kiếm lọc theo tên tiếng Việt, tên tiếng Anh hoặc công dụng (gõ “mất ngủ”, “lemon”, “niaouli” đều ra).
 - Cuối trang có bảng **các cách dùng tinh dầu và liều pha** dùng chung cho mọi loại (28 cách, từ Worwood chương 1).
 
 ## Chạy app
@@ -29,7 +29,7 @@
 | `app/` | `index.html` (app đã dựng) và `app.tpl.html` (mẫu giao diện, chưa có dữ liệu) |
 | `summaries/<sách>/*.md` | Bản tóm tắt tiếng Việt từng cuốn, định dạng Markdown |
 | `tools/build_app.py` | Dựng `app/index.html` từ `summaries/` và `tools/app_data/` |
-| `tools/app_data/` | Từ điển triệu chứng, bảng “tóm tắt nhanh” kèm mức độ khó và cảnh báo cho từng triệu chứng |
+| `tools/app_data/` | Từ điển triệu chứng; bảng “tóm tắt nhanh” kèm mức độ khó và cảnh báo; `oil_names.json` bổ sung tên song ngữ cho tinh dầu |
 | `tools/` (còn lại) | Script cũ: dựng PDF tóm tắt (`mkpdf.py`), chụp màn hình kiểm thử (`shot*.py`) |
 
 ### Định dạng file tóm tắt

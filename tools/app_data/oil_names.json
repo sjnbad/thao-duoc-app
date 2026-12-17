@@ -1,0 +1,115 @@
+{
+  "_doc": "Tên song ngữ cho tab 'Tìm hiểu về tinh dầu'. Khoá = tên như trong bản tóm tắt Worwood (summaries/worwood/20a.md, 20b.md). Dùng để bổ sung chỗ sách không ghi đủ hai thứ tiếng: tên tiếng Anh lấy tự động từ bản tóm tắt Tisserand trước, còn lại điền ở đây. 'vi' chỉ điền khi tiếng Việt có tên thật sự dùng — những loại không có tên tiếng Việt thì để trống và app hiện tên quốc tế.",
+  "Húng quế ngọt": {
+    "en": "Sweet basil"
+  },
+  "Húng quế linalol": {
+    "en": "Basil linalol"
+  },
+  "Khuynh diệp globulus": {
+    "en": "Eucalyptus globulus"
+  },
+  "Khuynh diệp radiata": {
+    "en": "Eucalyptus radiata"
+  },
+  "Oregano Hy Lạp": {
+    "en": "Greek oregano"
+  },
+  "Đàn hương Thái Bình Dương": {
+    "en": "Pacific sandalwood"
+  },
+  "Húng savory mùa hè": {
+    "en": "Summer savory"
+  },
+  "Húng savory mùa đông": {
+    "en": "Winter savory"
+  },
+  "Cỏ xạ hương linalol": {
+    "en": "Thyme linalol"
+  },
+  "Hoa mộc lan": {
+    "en": "Magnolia flower"
+  },
+  "Bergamot": {
+    "vi": "Cam bergamot",
+    "en": "Bergamot"
+  },
+  "Niaouli": {
+    "vi": "Tràm năm gân",
+    "en": "Niaouli"
+  },
+  "Petitgrain": {
+    "vi": "Lá cam đắng",
+    "en": "Petitgrain"
+  },
+  "Lavandin": {
+    "vi": "Oải hương lai",
+    "en": "Lavandin"
+  },
+  "Yuzu": {
+    "vi": "Chanh yuzu",
+    "en": "Yuzu"
+  },
+  "Mastic": {
+    "vi": "Nhựa mastic",
+    "en": "Mastic"
+  },
+  "Ho wood": {
+    "vi": "Gỗ long não linalol",
+    "en": "Ho wood"
+  },
+  "Copaiba": {
+    "en": "Copaiba"
+  },
+  "Damiana": {
+    "en": "Damiana"
+  },
+  "Davana": {
+    "en": "Davana"
+  },
+  "Elemi": {
+    "en": "Elemi"
+  },
+  "Fragonia": {
+    "en": "Fragonia"
+  },
+  "Galbanum": {
+    "en": "Galbanum"
+  },
+  "Manuka": {
+    "en": "Manuka"
+  },
+  "Oregano": {
+    "en": "Oregano"
+  },
+  "Plai": {
+    "en": "Plai"
+  },
+  "Ravintsara": {
+    "en": "Ravintsara"
+  },
+  "Rosalina": {
+    "en": "Rosalina"
+  },
+  "_skip": [
+    "Zdravetz",
+    "Mẹo mua tinh dầu"
+  ],
+  "Hồng (absolute)": {
+    "en": "Rose absolute"
+  },
+  "Mimosa (absolute)": {
+    "vi": "Mimosa",
+    "en": "Mimosa absolute"
+  },
+  "Vani (absolute)": {
+    "vi": "Vani",
+    "en": "Vanilla absolute"
+  },
+  "Hồng otto (hồng Bulgaria, Thổ Nhĩ Kỳ)": {
+    "en": "Rose otto"
+  },
+  "Rêu Greenland (trà Labrador)": {
+    "en": "Labrador tea"
+  }
+}

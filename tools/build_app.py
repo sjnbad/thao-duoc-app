@@ -6,7 +6,7 @@ trong mã nguồn trang.
 
 Dùng:  python3 tools/build_app.py
 """
-import base64, glob, json, os, re, zlib
+import base64, glob, json, os, re, unicodedata, zlib
 import markdown
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -174,8 +174,41 @@ def norm_name(s):
     return re.sub(r"\s+", " ", s).strip().lower()
 
 
+VIET_CHARS = re.compile(r"[\u0300-\u0323]|[đĐăâêôơưĂÂÊÔƠƯ]")
+
+
+def is_viet(s):
+    """Có dấu hoặc chữ riêng của tiếng Việt không?"""
+    return bool(VIET_CHARS.search(unicodedata.normalize("NFD", s)))
+
+
+def split_names(name):
+    """Tách 'Tên chính (tên trong ngoặc)' thành (tiếng Việt, tiếng Anh).
+
+    Sách viết theo hai kiểu: tiếng Việt trước ('Oải hương (lavender)') hoặc
+    tên quốc tế trước ('Amyris (gỗ đàn hương Tây Ấn)'). Phân biệt bằng dấu tiếng Việt.
+    """
+    m = re.match(r"^(.*?)\s*\(([^)]*)\)\s*$", name)
+    if not m:
+        # không có ngoặc: có dấu tiếng Việt thì là tên Việt, không thì là tên quốc tế
+        return (name, "") if is_viet(name) else ("", name)
+    main, par = m.group(1).strip(), m.group(2).strip()
+    if par.lower().startswith("absolute"):
+        return (main, "") if is_viet(main) else ("", main)
+    if is_viet(par):
+        if not is_viet(main):
+            return par, main                  # tên quốc tế trước, tiếng Việt trong ngoặc
+        return main, ""                       # cả hai đều tiếng Việt: ngoặc là tên gọi khác
+    return main, par                          # kiểu thường của sách: Việt (Anh)
+
+
 def read_oil_profiles():
     """Đọc bảng tra nhanh tinh dầu của Worwood -> tên, công dụng, lưu ý."""
+    names = {}
+    npath = os.path.join(DATA, "oil_names.json")
+    if os.path.exists(npath):
+        names = json.load(open(npath, encoding="utf-8"))
+    skip = set(names.get("_skip", []))
     oils = []
     for f in ("20a.md", "20b.md"):
         path = os.path.join(SUM, "worwood", f)
@@ -186,6 +219,8 @@ def read_oil_profiles():
             if not m:
                 continue
             name, rest = m.group(1).strip(), m.group(2).strip()
+            if name in skip or rest.startswith("xem "):
+                continue                      # dòng tham chiếu hoặc không phải tinh dầu
             # tách ghi chú của app ra khỏi phần lưu ý
             note = ""
             mn = re.search(r"\*\[Ghi chú của app:\s*(.+?)\]\*\s*$", rest)
@@ -196,15 +231,26 @@ def read_oil_profiles():
             mc = re.search(r"\*Lưu ý:\*\s*(.+)$", rest)
             if mc:
                 uses, caution = rest[:mc.start()].strip(), mc.group(1).strip()
-            # tên tiếng Anh nằm trong ngoặc, nếu có
-            en = ""
-            me = re.search(r"\(([^)]*[A-Za-z]{3}[^)]*)\)", name)
-            if me:
-                en = me.group(1).strip()
-            vi = re.sub(r"\s*\([^)]*\)\s*", " ", name).strip() or name
-            oils.append({"n": vi, "f": name, "e": en,
+            vi, en = split_names(name)
+            fix = names.get(name) or {}
+            vi, en = fix.get("vi", vi), fix.get("en", en)
+            oils.append({"v": vi, "e": en, "f": name,
                          "u": uses.rstrip(". "), "c": caution.rstrip(". "), "a": note})
     return oils
+
+
+def fill_english(oils):
+    """Lấy tên tiếng Anh còn thiếu từ bản tóm tắt Tisserand (dạng 'Tiếng Việt — English')."""
+    d = {}
+    for path in sorted(glob.glob(os.path.join(SUM, "tisserand", "*.md"))):
+        for ln in open(path, encoding="utf-8").read().split("\n"):
+            m = TIS_LINE.match(ln)
+            if m and "Nguy cơ" in m.group(2) and " — " in m.group(1):
+                vi, en = m.group(1).split(" — ", 1)
+                d.setdefault(norm_name(vi), en.strip())
+    for o in oils:
+        if not o["e"] and o["v"]:
+            o["e"] = d.get(norm_name(o["v"]), "")
 
 
 def read_oil_safety():
@@ -234,11 +280,12 @@ def read_oil_safety():
 
 
 def oil_recipes(oil, out, books):
-    """Tìm các công thức thật trong Worwood có dùng tinh dầu này."""
-    name = oil["n"]
-    if len(name) < 3:
+    """Tìm các công thức thật trong thư viện có dùng tinh dầu này (tra cả tên Việt lẫn Anh)."""
+    names = [n for n in (oil.get("v"), oil.get("e")) if n and len(n) >= 3]
+    if not names:
         return []
-    rx = re.compile(r"(?<![0-9A-Za-zÀ-ỹ])" + re.escape(name) + r"(?![0-9A-Za-zÀ-ỹ])\s*\d", re.I)
+    rx = re.compile(r"(?<![0-9A-Za-zÀ-ỹ])(?:" + "|".join(re.escape(n) for n in names) +
+                    r")(?![0-9A-Za-zÀ-ỹ])\s*\d", re.I)
     hits = []
     for i, e in enumerate(out):
         if books[e[0]]["s"] in NO_OPTION_BOOKS:
@@ -278,9 +325,14 @@ def read_methods():
 
 def build_oils(out, books):
     oils = read_oil_profiles()
+    fill_english(oils)
     saf = read_oil_safety()
     for o in oils:
-        for cand in (o["n"], o["e"], o["f"]):
+        o["n"] = (o["v"] or o["e"] or o["f"]).strip()
+        o["n"] = o["n"][:1].upper() + o["n"][1:]   # tên hiển thị chính, viết hoa đầu
+        if o["e"]:
+            o["e"] = o["e"][:1].upper() + o["e"][1:]
+        for cand in (o["v"], o["e"], o["f"]):
             d = saf.get(norm_name(cand)) if cand else None
             if d:
                 o.update(d)
@@ -292,7 +344,9 @@ def build_oils(out, books):
         for k in ("h", "k"):                      # viết hoa sau dấu chấm cho dễ đọc
             if o.get(k):
                 o[k] = re.sub(r"(\.\s+)([a-zà-ỹ])", lambda m: m.group(1) + m.group(2).upper(), o[k])
-        for k in ("e", "c", "a", "f"):
+        if o["e"] and norm_name(o["e"]) == norm_name(o["n"]):
+            o["e"] = ""                            # tên hai thứ tiếng trùng nhau thì chỉ hiện một
+        for k in ("v", "e", "c", "a", "f"):
             if not o.get(k):
                 o.pop(k, None)
     oils.sort(key=lambda x: x["n"].lower())

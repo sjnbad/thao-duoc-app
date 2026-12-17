@@ -1,6 +1,6 @@
 # Thảo Dược Chữa Bệnh
 
-Ứng dụng web tra cứu bài thuốc thảo dược bằng tiếng Việt, tổng hợp từ bản tóm tắt của 14 cuốn sách về thảo dược, tinh dầu và chăm sóc sức khỏe tự nhiên.
+Ứng dụng web tra cứu bài thuốc thảo dược bằng tiếng Việt, tổng hợp từ bản tóm tắt của 13 cuốn sách về thảo dược, tinh dầu và chăm sóc sức khỏe tự nhiên.
 
 > **Lưu ý:** nội dung chỉ để tham khảo, không thay thế chẩn đoán và điều trị của bác sĩ. Các bản tóm tắt được viết lại bằng lời riêng, kèm ghi chú an toàn của app. App không chứa văn bản gốc của sách; dữ liệu tóm tắt được nén và mã hoá khi nhúng vào app.
 
@@ -42,7 +42,7 @@
 | `aip` | The Autoimmune Protocol |
 | `eden` | The Lost Garden of Eden |
 | `survival` | Survival Herbal Remedies |
-| `lb_prev`, `lb_healthy`, `lb_remedies`, `lb_youth`, `lb_superfoods` | Các cuốn Lost Book nhỏ |
+| `lb_prev`, `lb_remedies`, `lb_youth`, `lb_superfoods` | Các cuốn Lost Book nhỏ (`lb_healthy` trùng nội dung với `lb_prev` nên đã gộp) |
 | `viemxoang` | Bài báo "Tự chữa bệnh viêm xoang không cần thuốc" |
 
 ## Dựng lại

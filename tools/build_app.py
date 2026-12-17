@@ -21,8 +21,7 @@ BOOKS = [  # slug, tên sách
     ("cayenne", "Curing With Cayenne"),
     ("survival", "Survival Herbal Remedies"),
     ("aip", "The Autoimmune Protocol"),
-    ("lb_prev", "The Lost Book: Disease Prevention"),
-    ("lb_healthy", "The Lost Book of a Healthy Life"),
+    ("lb_prev", "The Lost Book: Disease Prevention / of a Healthy Life"),
     ("lb_remedies", "The Lost Book of Remedies"),
     ("lb_youth", "The Lost Book of Youth"),
     ("lb_superfoods", "The Lost Book: Superfoods"),
@@ -36,6 +35,9 @@ NO_OPTION_BOOKS = {"tisserand"}         # sách bảng an toàn, không phải b
 NO_OPTION_SECTIONS = re.compile(r"Công thức nấu ăn|vật nuôi|Spa tại nhà|Làm đẹp|ngôi nhà|Khu vườn|Nấu ăn với tinh dầu|"
                                 r"Hồ sơ các loại tinh dầu|Dầu nền và hydrolat|Thông tin an toàn|gây chết người|Làm vườn|"
                                 r"Herbal Remedies — Tóm tắt", re.I)
+# các mục chỉ là bối cảnh, nguồn mua hoặc chuyện kể — vẫn có trong Thư viện nhưng không hiện như một "cách chữa"
+NO_OPTION_TITLES = re.compile(r"^(Đọc trước|Giới thiệu|Chất lượng và độ cay|Nguồn mua|Câu chuyện của|"
+                              r"Con chó và gia đình|Vì sao sách phản đối|\"Tạng nóng\"|Thuốc rửa mắt|Liều và các ca cấp cứu)", re.I)
 
 
 def md2html(s):
@@ -166,7 +168,8 @@ def main():
             "r": [prep_level(x) for x in lis],
             "x": 1 if any(TOXIC.search(plain(x)) for x in lis) else 0,
             "h": 1 if herb else 0,
-            "o": 0 if slug in NO_OPTION_BOOKS or NO_OPTION_SECTIONS.search(e["s"]) else 1,
+            "o": 0 if (slug in NO_OPTION_BOOKS or NO_OPTION_SECTIONS.search(e["s"])
+                       or NO_OPTION_TITLES.search(e["t"])) else 1,
         }
         out.append([e["b"], e["s"], e["t"], e["p"], e["pg"], md2html(" ".join(e["intro"])), lis, meta])
 

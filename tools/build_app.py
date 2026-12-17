@@ -156,6 +156,149 @@ def access_level(e, slug):
     return 3 if slug in WILD_BOOKS else 0       # 0 = không phải mục cây thuốc, xét theo nội dung
 
 
+# ---------- tab "Tìm hiểu về tinh dầu" ----------
+# Hồ sơ từng loại tinh dầu: công dụng + lưu ý (Worwood ch. 20), mức tối đa trên da
+# và nguy cơ (Tisserand ch. 13), cùng các công thức thật trong thư viện có dùng nó.
+
+OIL_LINE = re.compile(r"^- \*\*(.+?):\*\*\s*(.+)$")
+TIS_LINE = re.compile(r"^- \*\*(.+?):\*\*\s*(.+)$")
+DERMAL = re.compile(r"\*\*Mức tối đa trên da:\*\*\s*([^*]+?)(?:\s*$|\s*\*\*)")
+HAZARD = re.compile(r"\*\*Nguy cơ:\*\*\s*(.+?)(?:\s*\*\*|$)")
+CONTRA = re.compile(r"\*\*Chống chỉ định[^:]*:\*\*\s*(.+?)(?:\s*\*\*|$)")
+
+
+def norm_name(s):
+    """Rút gọn tên để so khớp giữa hai sách."""
+    s = re.sub(r"\(.*?\)", " ", s)
+    s = re.sub(r"[^0-9A-Za-zÀ-ỹ ]", " ", s)
+    return re.sub(r"\s+", " ", s).strip().lower()
+
+
+def read_oil_profiles():
+    """Đọc bảng tra nhanh tinh dầu của Worwood -> tên, công dụng, lưu ý."""
+    oils = []
+    for f in ("20a.md", "20b.md"):
+        path = os.path.join(SUM, "worwood", f)
+        if not os.path.exists(path):
+            continue
+        for ln in open(path, encoding="utf-8").read().split("\n"):
+            m = OIL_LINE.match(ln)
+            if not m:
+                continue
+            name, rest = m.group(1).strip(), m.group(2).strip()
+            # tách ghi chú của app ra khỏi phần lưu ý
+            note = ""
+            mn = re.search(r"\*\[Ghi chú của app:\s*(.+?)\]\*\s*$", rest)
+            if mn:
+                note = mn.group(1).strip()
+                rest = rest[:mn.start()].strip()
+            uses, caution = rest, ""
+            mc = re.search(r"\*Lưu ý:\*\s*(.+)$", rest)
+            if mc:
+                uses, caution = rest[:mc.start()].strip(), mc.group(1).strip()
+            # tên tiếng Anh nằm trong ngoặc, nếu có
+            en = ""
+            me = re.search(r"\(([^)]*[A-Za-z]{3}[^)]*)\)", name)
+            if me:
+                en = me.group(1).strip()
+            vi = re.sub(r"\s*\([^)]*\)\s*", " ", name).strip() or name
+            oils.append({"n": vi, "f": name, "e": en,
+                         "u": uses.rstrip(". "), "c": caution.rstrip(". "), "a": note})
+    return oils
+
+
+def read_oil_safety():
+    """Đọc hồ sơ an toàn của Tisserand -> {tên chuẩn hoá: {mức da, nguy cơ, chống chỉ định}}."""
+    saf = {}
+    for path in sorted(glob.glob(os.path.join(SUM, "tisserand", "*.md"))):
+        for ln in open(path, encoding="utf-8").read().split("\n"):
+            m = TIS_LINE.match(ln)
+            if not m or "Nguy cơ" not in m.group(2):
+                continue
+            body = m.group(2)
+            d = {}
+            for key, rx in (("d", DERMAL), ("h", HAZARD), ("k", CONTRA)):
+                mm = rx.search(body)
+                if mm:
+                    v = mm.group(1).strip().rstrip(".")
+                    if v and v.lower() not in ("chưa ghi nhận", "không"):
+                        d[key] = v
+            if not d:
+                continue
+            # tên có thể là "Tiếng Việt — English" hoặc chỉ một thứ tiếng
+            for part in re.split(r"\s+—\s+", m.group(1)):
+                k = norm_name(part)
+                if k and k not in saf:
+                    saf[k] = d
+    return saf
+
+
+def oil_recipes(oil, out, books):
+    """Tìm các công thức thật trong Worwood có dùng tinh dầu này."""
+    name = oil["n"]
+    if len(name) < 3:
+        return []
+    rx = re.compile(r"(?<![0-9A-Za-zÀ-ỹ])" + re.escape(name) + r"(?![0-9A-Za-zÀ-ỹ])\s*\d", re.I)
+    hits = []
+    for i, e in enumerate(out):
+        if books[e[0]]["s"] in NO_OPTION_BOOKS:
+            continue
+        oilbook = books[e[0]]["s"] == "worwood"     # cả cuốn là công thức tinh dầu
+        for j, li in enumerate(e[6]):
+            t = plain(li)
+            # ngoài Worwood, chỉ nhận dòng đang nói về tinh dầu, để không lẫn với thảo dược khô
+            if (oilbook or "giọt" in t or "tinh dầu" in t) and rx.search(t):
+                # mục dài gồm nhiều ý ngăn bằng <br> — chỉ lấy đúng ý có tinh dầu này
+                frags = li.split("<br>")
+                k = next((n for n, fr in enumerate(frags) if rx.search(plain(fr))), -1)
+                hits.append([i, j] if len(frags) == 1 else [i, j, k])
+                break                      # mỗi mục lấy một ví dụ là đủ
+        if len(hits) >= 14:
+            break
+    return hits
+
+
+def read_methods():
+    """Bảng 2 của Worwood: các cách dùng tinh dầu kèm liều."""
+    path = os.path.join(SUM, "worwood", "01.md")
+    if not os.path.exists(path):
+        return []
+    txt = open(path, encoding="utf-8").read()
+    m = re.search(r"^## Các cách dùng tinh dầu.*?$(.*?)^## ", txt, re.S | re.M)
+    if not m:
+        return []
+    out = []
+    for ln in m.group(1).split("\n"):
+        if ln.startswith("- "):
+            out.append(md2html(ln[2:].strip()))
+        elif ln.strip().startswith("- ") and out:       # dòng con thụt vào
+            out[-1] += "<br>" + md2html(ln.strip()[2:])
+    return out
+
+
+def build_oils(out, books):
+    oils = read_oil_profiles()
+    saf = read_oil_safety()
+    for o in oils:
+        for cand in (o["n"], o["e"], o["f"]):
+            d = saf.get(norm_name(cand)) if cand else None
+            if d:
+                o.update(d)
+                break
+        o["r"] = oil_recipes(o, out, books)
+        for k in ("u", "c", "a"):
+            if o.get(k):
+                o[k] = md2html(o[k])
+        for k in ("h", "k"):                      # viết hoa sau dấu chấm cho dễ đọc
+            if o.get(k):
+                o[k] = re.sub(r"(\.\s+)([a-zà-ỹ])", lambda m: m.group(1) + m.group(2).upper(), o[k])
+        for k in ("e", "c", "a", "f"):
+            if not o.get(k):
+                o.pop(k, None)
+    oils.sort(key=lambda x: x["n"].lower())
+    return oils
+
+
 def main():
     books, E = read_lib()
     out = []
@@ -175,9 +318,11 @@ def main():
 
     guide = json.load(open(os.path.join(DATA, "guide.json"), encoding="utf-8"))
     lex = json.load(open(os.path.join(DATA, "lexicon.json"), encoding="utf-8"))
+    oils = build_oils(out, books)
     payload = {"lib": {"books": [{"t": b["t"]} for b in books], "E": out},
                "guide": guide["guide"], "gbooks": guide["books"], "redflag": guide["redflag"],
-               "lex": lex["lex"], "herbs": lex["herbs"]}
+               "lex": lex["lex"], "herbs": lex["herbs"],
+               "oils": oils, "omethods": read_methods()}
     raw = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     c = zlib.compressobj(9, zlib.DEFLATED, -15)
     z = c.compress(raw) + c.flush()

@@ -98,6 +98,30 @@ details summary{cursor:pointer;color:var(--green2);font-size:14px}
 .sec{font-family:var(--serif);color:var(--green);font-size:17px;margin:22px 0 4px}
 .titem{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:10px 2px;font:inherit;font-size:15.5px;color:var(--ink);cursor:pointer}
 .titem small{color:var(--muted)}
+/* tab Tìm hiểu về tinh dầu */
+.oilgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-top:14px}
+.oilbox{position:relative;aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);font:inherit;font-size:14px;
+  font-weight:600;line-height:1.25;text-align:center;padding:8px 6px;cursor:pointer;overflow:hidden}
+.oilbox:hover,.oilbox:focus-visible{border-color:var(--green2);background:var(--leaf)}
+.oilbox.on{background:var(--green);border-color:var(--green);color:var(--paper)}
+.oilbox .drop{width:19px;height:19px;color:var(--green2);flex:0 0 auto}
+.oilbox.on .drop{color:var(--paper)}
+.oilbox small{display:block;font-weight:400;font-size:11.5px;color:var(--muted);margin-top:1px}
+.oilbox.on small{color:var(--leaf)}
+.oilbox .flag{position:absolute;top:5px;right:7px;font-size:11px;color:var(--clay)}
+.oilbox.on .flag{color:var(--clay-soft)}
+.oildet h3{font-family:var(--serif);color:var(--green);font-size:21px;margin:0 0 2px}
+.oildet .en{color:var(--muted);font-size:13.5px;margin:0 0 10px;font-style:italic}
+.oildet h4{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:14px 0 5px;font-weight:600}
+.oildet ul{margin:0;padding-left:18px}
+.oildet li{margin:4px 0}
+.oildet .rx{border-left:2px solid var(--line);padding:2px 0 2px 10px;margin:6px 0;font-size:15px}
+.oildet .rx b{color:var(--green);font-weight:600}
+.safe{background:var(--leaf);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:15px}
+.safe.warn{background:var(--clay-soft)}
+.safe p{margin:3px 0}
+.oilclose{float:right;border:0;background:none;color:var(--muted);font:inherit;font-size:22px;line-height:1;cursor:pointer;padding:0 2px}
 
 
 /* lựa chọn cách chữa */
@@ -142,7 +166,7 @@ details summary{cursor:pointer;color:var(--green2);font-size:14px}
   <p>Cách chữa bằng dược thảo, tóm tắt từ <span id="nbooks"></span> sách trong thư viện “Books of Healing”.</p>
 </header>
 
-<div class="tabs" id="tabs"><button class="on" data-t="sym">Tìm theo triệu chứng</button><button data-t="lib">Thư viện tiếng Việt</button></div>
+<div class="tabs" id="tabs"><button class="on" data-t="sym">Tìm theo triệu chứng</button><button data-t="oil">Tìm hiểu về tinh dầu</button><button data-t="lib">Thư viện tiếng Việt</button></div>
 
 <div id="pane-sym">
 <div class="card">
@@ -156,6 +180,22 @@ details summary{cursor:pointer;color:var(--green2);font-size:14px}
   <div class="recent" id="recent"></div>
 </div>
 <div id="out"></div>
+</div>
+
+<div id="pane-oil" class="hidden">
+<div class="card">
+  <label class="lbl" for="oq">Bấm vào một loại tinh dầu để xem công dụng và cách dùng</label>
+  <input id="oq" class="libin" placeholder="Lọc theo tên hoặc công dụng: oải hương, ho, mất ngủ…" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <p class="sub" style="margin:10px 0 0" id="ostat"></p>
+</div>
+<div id="odet"></div>
+<div class="oilgrid" id="ogrid"></div>
+<div class="card">
+  <details id="omdet"><summary>Các cách dùng tinh dầu và liều pha</summary>
+    <p class="sub" style="margin:10px 0 6px">Bảng chung cho mọi loại tinh dầu (theo Worwood, chương 1).</p>
+    <ul id="omlist" style="margin:0;padding-left:18px"></ul>
+  </details>
+</div>
 </div>
 
 <div id="pane-lib" class="hidden">
@@ -683,12 +723,76 @@ function main(G) {
     var ti = e.target.closest(".titem"); if (!ti) return;
     var d = document.createElement("div"); d.innerHTML = libCard(+ti.dataset.i); ti.replaceWith(d.firstChild);
   });
+  // ---------- tab "Tìm hiểu về tinh dầu" ----------
+  var OILS = G.oils || [], OMETH = G.omethods || [], oilOpen = -1, oilAll = false;
+  function ofold(s) { return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/<[^>]+>/g, " "); }
+  var DROP = '<svg class="drop" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.7c3.6 4.5 6.3 8 6.3 11.4A6.3 6.3 0 0 1 12 20.4a6.3 6.3 0 0 1-6.3-6.3C5.7 10.7 8.4 7.2 12 2.7z"/></svg>';
+  function oilBox(o, i) {
+    var risky = o.c && /tránh thai kỳ|không dùng|nhạy nắng|nhiều thuốc/i.test(o.c);
+    return '<button class="oilbox' + (i === oilOpen ? " on" : "") + '" data-o="' + i + '">' +
+      (risky ? '<span class="flag" title="Có lưu ý an toàn">▲</span>' : "") + DROP +
+      '<span>' + esc(o.n) + "</span>" + (o.e ? "<small>" + esc(o.e) + "</small>" : "") + "</button>";
+  }
+  function oilDetail(i) {
+    var o = OILS[i], h = '<div class="card oildet"><button class="oilclose" aria-label="Đóng">×</button>' +
+      "<h3>" + esc(o.n) + "</h3>" + (o.e ? '<p class="en">' + esc(o.e) + "</p>" : "");
+    h += "<h4>Công dụng theo sách</h4><p style=\"margin:0\">" + o.u + ".</p>";
+    if (o.c || o.d || o.h || o.k || o.a) {
+      var hard = (o.c && /không dùng|tránh thai kỳ/i.test(o.c)) || o.k || o.a;
+      h += "<h4>Lưu ý an toàn</h4><div class=\"safe" + (hard ? " warn" : "") + '">';
+      if (o.c) h += "<p>" + o.c + "</p>";
+      if (o.k) h += "<p><b>Chống chỉ định:</b> " + esc(o.k) + ".</p>";
+      if (o.h) h += "<p><b>Nguy cơ:</b> " + esc(o.h) + ".</p>";
+      if (o.d) h += "<p><b>Mức tối đa khi bôi lên da:</b> " + esc(o.d) + ".</p>";
+      if (o.a) h += "<p><b>Ghi chú của app:</b> " + esc(o.a) + "</p>";
+      h += "</div>";
+    }
+    if (o.r && o.r.length) {
+      h += "<h4>Cách dùng thật trong các bài thuốc (" + o.r.length + ")</h4>";
+      h += o.r.map(function (r, n) {
+        var e = Lib.L.E[r[0]], li = e[6][r[1]];
+        if (r.length > 2 && r[2] >= 0) li = li.split("<br>")[r[2]] || li;   // chỉ lấy đúng ý có tinh dầu này
+        return '<div class="rx' + (n >= 5 && !oilAll ? " hidden" : "") + '"><b>' + e[2] + "</b> · " +
+          esc(Lib.L.books[e[0]].t) + "<br>" + li + "</div>";
+      }).join("");
+      if (o.r.length > 5 && !oilAll)
+        h += '<button class="btn ghost" id="omore" style="margin-top:8px">+ Hiện thêm ' + (o.r.length - 5) + " ví dụ</button>";
+    }
+    h += '<p class="sub" style="margin:14px 0 0">Liều pha chung cho mọi loại tinh dầu: xem “Các cách dùng tinh dầu và liều pha” ở cuối trang. Tinh dầu luôn pha loãng trước khi bôi và không uống.</p>';
+    return h + "</div>";
+  }
+  function oilRender() {
+    var q = ofold($("oq").value.trim()), list = OILS.map(function (o, i) { return [o, i]; });
+    if (q) list = list.filter(function (x) { return ofold(x[0].n + " " + (x[0].e || "") + " " + x[0].u).indexOf(q) >= 0; });
+    $("ogrid").innerHTML = list.length ? list.map(function (x) { return oilBox(x[0], x[1]); }).join("")
+      : '<div class="empty" style="grid-column:1/-1">Không thấy tinh dầu nào. Thử tên khác.</div>';
+    $("ostat").textContent = q ? list.length + " loại khớp với “" + $("oq").value.trim() + "”."
+      : OILS.length + " loại tinh dầu, tóm tắt từ Worwood và Essential Oil Safety (Tisserand & Young). ▲ = có lưu ý an toàn cần đọc trước khi dùng.";
+    $("odet").innerHTML = oilOpen >= 0 ? oilDetail(oilOpen) : "";
+  }
+  function oilsInit() {
+    $("omlist").innerHTML = OMETH.map(function (m) { return "<li>" + m + "</li>"; }).join("");
+    var ot; $("oq").addEventListener("input", function () { clearTimeout(ot); ot = setTimeout(function () { oilOpen = -1; oilRender(); }, 180); });
+    $("ogrid").addEventListener("click", function (e) {
+      var b = e.target.closest(".oilbox"); if (!b) return;
+      var i = +b.dataset.o; oilOpen = (oilOpen === i ? -1 : i); oilAll = false; oilRender();
+      if (oilOpen >= 0) $("odet").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    $("odet").addEventListener("click", function (e) {
+      if (e.target.closest(".oilclose")) { oilOpen = -1; oilAll = false; oilRender(); }
+      else if (e.target.closest("#omore")) { oilAll = true; oilRender(); }
+    });
+    oilRender();
+  }
+
   $("tabs").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
     [].forEach.call($("tabs").children, function (x) { x.classList.toggle("on", x === b); });
     $("pane-sym").classList.toggle("hidden", b.dataset.t !== "sym");
+    $("pane-oil").classList.toggle("hidden", b.dataset.t !== "oil");
     $("pane-lib").classList.toggle("hidden", b.dataset.t !== "lib");
     if (b.dataset.t === "lib" && !$("lout").innerHTML) libBrowse();
+    if (b.dataset.t === "oil" && !$("ogrid").innerHTML) oilsInit();
   });
   var L = G.lib;
   $("lbook").innerHTML = '<option value="">Tất cả sách (' + L.E.length + " mục)</option>" + L.books.map(function (b, i) {

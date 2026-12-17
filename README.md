@@ -10,6 +10,14 @@
 - Mức độ được tính theo nguyên liệu (dễ kiếm / cần mua / cây hoang dã khó kiếm ở VN) và cách làm (làm nhanh / cần pha chế, đun nấu / ngâm nhiều tuần, cầu kỳ). Cây có độc tính luôn xếp mức Khó và có nhãn cảnh báo.
 - Bấm vào một cách để xem đầy đủ cách làm, liều dùng, lưu ý và nguồn; có nút “Xem toàn bộ mục trong sách” và nút “Sao chép cách làm”. Người dùng được bôi đen, sao chép và in thoải mái.
 
+### Tab “Tìm hiểu về tinh dầu”
+
+- Lưới các ô vuông, mỗi ô một loại tinh dầu (127 loại). Bấm vào ô để xem **công dụng**, **lưu ý an toàn** và **cách dùng thật** trích từ các bài thuốc trong thư viện.
+- Công dụng và lưu ý lấy từ bảng tra nhanh của Worwood (chương 20); mức tối đa khi bôi lên da, nguy cơ và chống chỉ định lấy từ *Essential Oil Safety* (Tisserand & Young, chương 13), ghép theo tên tiếng Anh hoặc tiếng Việt.
+- Ô có dấu ▲ là loại có lưu ý an toàn cần đọc trước khi dùng.
+- Ô tìm kiếm lọc theo cả tên lẫn công dụng (gõ “mất ngủ” ra 28 loại).
+- Cuối trang có bảng **các cách dùng tinh dầu và liều pha** dùng chung cho mọi loại (28 cách, từ Worwood chương 1).
+
 ## Chạy app
 
 - **Cách nhanh nhất:** mở `app/index.html` bằng trình duyệt (máy tính hoặc điện thoại). File này đã gộp sẵn toàn bộ dữ liệu, chạy được không cần mạng, không cần máy chủ.

@@ -12,7 +12,9 @@
 
 ### Tab “Tìm hiểu về tinh dầu”
 
-- Lưới các ô vuông, mỗi ô một loại tinh dầu (125 loại), hiện **tên tiếng Việt và tên tiếng Anh**. Bấm vào ô để xem **công dụng**, **lưu ý an toàn** và **cách dùng thật** trích từ các bài thuốc trong thư viện.
+- Lưới các ô vuông, mỗi ô một loại tinh dầu (125 loại), hiện **ảnh cây**, **tên tiếng Việt và tên tiếng Anh**. Bấm vào ô để xem ảnh lớn, tên khoa học, **cách dùng đơn giản**, **công dụng**, **lưu ý an toàn** và các **công thức phối** trích từ bài thuốc trong thư viện.
+- **Cách dùng đơn giản** ghi liều cụ thể cho 7 cách hay dùng nhất (xông hơi bao nhiêu giọt với bao nhiêu nước, hít khăn giấy, khuếch tán, xoa bóp, tắm, ngâm chân, xịt phòng), kèm cảnh báo riêng cho từng loại: số giọt tối đa trên da, nhạy nắng, thai kỳ, cho con bú, trẻ nhỏ. App **không hướng dẫn uống hay nhỏ dưới lưỡi** — các sách trong thư viện đều viết cho cách ngửi và bôi ngoài da.
+- Ảnh cây lấy từ Wikimedia Commons theo tên khoa học (113/116 loài), nối thẳng tới nguồn nên file app không nặng thêm; không có mạng thì ô vuông tự quay về biểu tượng giọt.
 - Công dụng và lưu ý lấy từ bảng tra nhanh của Worwood (chương 20); mức tối đa khi bôi lên da, nguy cơ và chống chỉ định lấy từ *Essential Oil Safety* (Tisserand & Young, chương 13), ghép theo tên tiếng Anh hoặc tiếng Việt.
 - Ô có dấu ▲ là loại có lưu ý an toàn cần đọc trước khi dùng.
 - Ô tìm kiếm lọc theo tên tiếng Việt, tên tiếng Anh hoặc công dụng (gõ “mất ngủ”, “lemon”, “niaouli” đều ra).
@@ -29,7 +31,7 @@
 | `app/` | `index.html` (app đã dựng) và `app.tpl.html` (mẫu giao diện, chưa có dữ liệu) |
 | `summaries/<sách>/*.md` | Bản tóm tắt tiếng Việt từng cuốn, định dạng Markdown |
 | `tools/build_app.py` | Dựng `app/index.html` từ `summaries/` và `tools/app_data/` |
-| `tools/app_data/` | Từ điển triệu chứng; bảng “tóm tắt nhanh” kèm mức độ khó và cảnh báo; `oil_names.json` bổ sung tên song ngữ cho tinh dầu |
+| `tools/app_data/` | Từ điển triệu chứng; bảng “tóm tắt nhanh” kèm mức độ khó và cảnh báo; `oil_names.json` tên song ngữ, `oil_latin.json` tên khoa học, `oil_images.json` ảnh cây |
 | `tools/` (còn lại) | Script cũ: dựng PDF tóm tắt (`mkpdf.py`), chụp màn hình kiểm thử (`shot*.py`) |
 
 ### Định dạng file tóm tắt

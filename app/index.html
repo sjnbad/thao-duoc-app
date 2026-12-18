@@ -130,6 +130,8 @@ details summary{cursor:pointer;color:var(--green2);font-size:14px}
 .rxbox summary{cursor:pointer;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
 .oildet .rx{border-left:2px solid var(--line);padding:2px 0 2px 10px;margin:6px 0;font-size:15px}
 .oildet .rx b{color:var(--green);font-weight:600}
+.onote{margin-top:12px;font-size:14px}
+.onote a{color:inherit}
 .safe.oral{background:var(--leaf);border:1px solid var(--green2)}
 .safe{background:var(--leaf);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:15px}
 .safe.warn{background:var(--clay-soft)}
@@ -200,6 +202,10 @@ details summary{cursor:pointer;color:var(--green2);font-size:14px}
   <label class="lbl" for="oq">Bấm vào một loại tinh dầu để xem công dụng và cách dùng</label>
   <input id="oq" class="libin" placeholder="Lọc theo tên hoặc công dụng: oải hương, ho, mất ngủ…" autocomplete="off" autocapitalize="off" spellcheck="false">
   <p class="sub" style="margin:10px 0 0" id="ostat"></p>
+  <div class="safe warn onote">
+    <p><b>Lưu ý chung cho mọi loại tinh dầu:</b> không uống tinh dầu nguyên chất, không nhỏ dưới lưỡi, không bôi nguyên chất lên da. Tinh dầu đậm đặc gấp hàng chục lần cây tươi; uống thẳng có thể làm bỏng niêm mạc, một số loại hại gan, thận.</p>
+    <p>Chỉ uống sản phẩm <b>có nhãn ghi rõ dùng được đường uống</b>, đúng liều trên nhãn — hiện app ghi nhận một loại: <a href="#" class="olink" data-oil="Oregano"><b>Oreganol P73</b> (xem ở ô Oregano)</a>. Cuốn của Dr. Axe trong thư viện có ghi uống 1–2 giọt vài loại, nhưng sách an toàn tinh dầu (Tisserand) chỉ để việc uống cho người có chuyên môn hướng dẫn.</p>
+  </div>
 </div>
 <div id="odet"></div>
 <div class="oilgrid" id="ogrid"></div>
@@ -767,14 +773,9 @@ function main(G) {
     var h = "<h4>Cách dùng đơn giản</h4><ul class=\"how\">";
     h += QUICK.map(function (q) { return "<li><b>" + esc(q[0]) + ":</b> " + q[1] + "</li>"; }).join("");
     h += "</ul>";
-    h += '<div class="safe' + (warn.length ? " warn" : "") + '" style="margin-top:10px">' +
-      "<p><b>Không uống tinh dầu nguyên chất, không nhỏ dưới lưỡi.</b> Tinh dầu đậm đặc gấp hàng chục lần cây tươi; " +
-      "uống thẳng có thể làm bỏng niêm mạc, một số loại hại gan, thận. Cuốn của Dr. Axe trong thư viện có ghi uống " +
-      "1–2 giọt vài loại, nhưng sách an toàn tinh dầu (Tisserand) chỉ để việc uống cho người có chuyên môn hướng dẫn. " +
-      "Chỉ uống sản phẩm <b>có nhãn ghi rõ dùng được đường uống</b>, đúng liều trên nhãn — hiện app ghi nhận một loại: " +
-      "<b>Oreganol P73</b> (" + (o.oral ? "xem ngay bên dưới" : "xem ở ô Oregano") + ").</p>" +
-      warn.map(function (w) { return "<p>" + w + "</p>"; }).join("") + "</div>" +
-      (o.oral ? '<div class="safe oral" style="margin-top:10px">' + o.oral + "</div>" : "");
+    if (warn.length) h += '<div class="safe warn" style="margin-top:10px">' +
+      warn.map(function (w) { return "<p>" + w + "</p>"; }).join("") + "</div>";
+    if (o.oral) h += '<div class="safe oral" style="margin-top:10px">' + o.oral + "</div>";
     return h;
   }
   function oilDetail(i) {
@@ -826,6 +827,13 @@ function main(G) {
   function oilsInit() {
     $("omlist").innerHTML = OMETH.map(function (m) { return "<li>" + m + "</li>"; }).join("");
     var ot; $("oq").addEventListener("input", function () { clearTimeout(ot); ot = setTimeout(function () { oilOpen = -1; oilRender(); }, 180); });
+    $("pane-oil").addEventListener("click", function (e) {
+      var a = e.target.closest(".olink"); if (!a) return;
+      e.preventDefault();
+      var i = OILS.findIndex(function (o) { return o.n === a.dataset.oil; }); if (i < 0) return;
+      $("oq").value = ""; oilOpen = i; oilRender();
+      $("odet").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
     $("ogrid").addEventListener("click", function (e) {
       var b = e.target.closest(".oilbox"); if (!b) return;
       var i = +b.dataset.o; oilOpen = (oilOpen === i ? -1 : i); oilAll = false; oilRender();

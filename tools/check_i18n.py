@@ -16,7 +16,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MARK = {  # dấu hiệu bắt buộc giữ: tiếng Việt -> bản dịch
     "nl": {"app": ("Ghi chú của app", "Opmerking van de app"),
            "tip": ("Gợi ý thực hành (không có trong sách)", "Praktische tip (niet uit het boek)"),
-           "emerg": {"115": "112"}, "page": "p."},
+           "emerg": {"115": "112"}, "page": "p.",
+           # "tháng 5" có số, "mei" thì không: đổi tên tháng ra số trước khi so con số
+           "months": ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus",
+                      "september", "oktober", "november", "december"]},
 }
 
 
@@ -67,7 +70,10 @@ def check_file(vi_path, tr_path, lang):
             errs.append(f"dòng {i}: số trang “{page(y)}” ≠ “{page(x)}”")
         if " — tr. " in y:
             errs.append(f"dòng {i}: còn “tr.” (bản dịch dùng “{M['page']}”)")
-        nx, ny = nums(x, M["emerg"]), nums(y)
+        yy = y
+        for i, mname in enumerate(M.get("months", [])):
+            yy = re.sub(r"\b" + mname + r"\b", " %d " % (i + 1), yy, flags=re.I)
+        nx, ny = nums(x, M["emerg"]), nums(yy)
         if nx != ny:
             lost = nx - ny
             extra = ny - nx

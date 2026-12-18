@@ -1,0 +1,11 @@
+{
+ "_doc": "Ghi chú riêng cho từng loại tinh dầu, khóa theo tên hiển thị (o.n). 'oral' = ngoại lệ đường uống, hiện thành hộp riêng trong mục Cách dùng đơn giản; 'alias' = từ khóa tìm kiếm thêm. Người dùng xác nhận 18/12/2026: chỉ Oreganol P73 được ghi là uống được, mọi loại khác phải tìm hiểu kỹ. Liều theo nhãn sản phẩm; thận trọng theo Tisserand (Oregano).",
+ "oral": {
+  "Oregano": "<p><b>Ngoại lệ đường uống: Oreganol P73</b> (hãng North American Herb &amp; Spice). Đây <b>không phải tinh dầu nguyên chất</b>: tinh dầu oregano hoang dã đã <b>pha sẵn trong dầu ô liu</b>, bán như thực phẩm bổ sung, nhãn ghi dùng được đường uống (carvacrol tự nhiên 73%, “Healthy immune support”).</p><p><b>Cách dùng theo nhãn:</b> 2 giọt dưới lưỡi hoặc pha vào nước/nước ép, mỗi ngày. Rất cay nóng — nên bắt đầu với <b>1 giọt</b>. Bản <i>Super Strength</i> đậm gấp 3 lần bản thường. Nhãn bán ở châu Âu ghi cho người lớn và trẻ trên 12 tuổi; tránh mắt và vùng kín, để xa tầm tay trẻ nhỏ.</p><p><b>Không dùng</b> khi mang thai, cho con bú. <b>Hỏi bác sĩ trước</b> nếu đang dùng thuốc tiểu đường hoặc thuốc chống đông, sắp hoặc vừa phẫu thuật lớn, bị loét dạ dày hay rối loạn đông máu (theo Tisserand).</p><p><b>Lọ tinh dầu oregano nguyên chất</b> (loại để xông, khuếch tán) thì <b>không uống</b>, kể cả 1 giọt.</p>",
+  "Oregano Hy Lạp": "@Oregano"
+ },
+ "alias": {
+  "Oregano": ["oreganol", "p73", "carvacrol"],
+  "Oregano Hy Lạp": ["oreganol", "p73", "carvacrol"]
+ }
+}

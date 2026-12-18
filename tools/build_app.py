@@ -341,6 +341,7 @@ def read_methods():
 
 LATIN = json.load(open(os.path.join(DATA, "oil_latin.json"), encoding="utf-8"))["latin"]
 PICS = json.load(open(os.path.join(DATA, "oil_images.json"), encoding="utf-8"))["img"]
+NOTES = json.load(open(os.path.join(DATA, "oil_notes.json"), encoding="utf-8"))
 
 
 def build_oils(out, books):
@@ -364,6 +365,13 @@ def build_oils(out, books):
         for k in ("h", "k"):                      # viết hoa sau dấu chấm cho dễ đọc
             if o.get(k):
                 o[k] = re.sub(r"(\.\s+)([a-zà-ỹ])", lambda m: m.group(1) + m.group(2).upper(), o[k])
+        oral = NOTES["oral"].get(o["n"], "")
+        if oral.startswith("@"):                    # dùng chung ghi chú của loại khác
+            oral = NOTES["oral"][oral[1:]]
+        if oral:
+            o["oral"] = oral
+        if NOTES["alias"].get(o["n"]):
+            o["al"] = " ".join(NOTES["alias"][o["n"]])
         la = LATIN.get(o["n"], "")
         if la:
             o["l"] = la

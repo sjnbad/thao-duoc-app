@@ -50,10 +50,14 @@ def md2html(s):
     return h
 
 
-def read_lib():
+def read_lib(sum_dir=None, only=None):
+    """only = tập slug cần đọc (bản dịch: chỉ những cuốn đã có thư mục)."""
+    sum_dir = sum_dir or SUM
     books, E = [], []
     for slug, title in BOOKS:
-        parts = sorted(glob.glob(os.path.join(SUM, slug, "*.md")))
+        if only is not None and slug not in only:
+            continue
+        parts = sorted(glob.glob(os.path.join(sum_dir, slug, "*.md")))
         if not parts:
             continue
         bi = len(books)
@@ -64,7 +68,7 @@ def read_lib():
                 if ln.startswith("# "):
                     section, cur = ln[2:].strip(), None
                     continue
-                m = re.match(r"## (.+?)(?:\s+—\s+tr\.\s*([\d–\-, ]+))?\s*$", ln)
+                m = re.match(r"## (.+?)(?:\s+—\s+(?:tr|p)\.\s*([\d–\-, ]+))?\s*$", ln)
                 if m:
                     pg = m.group(2) or ""
                     first = re.match(r"\d+", pg)
@@ -312,30 +316,40 @@ def fold(s):
     return re.sub(r"[^a-z0-9]+", " ", s).strip()
 
 
-def oil_tags(oil, out, books):
-    """Nhãn công dụng cho ô tìm kiếm: tiêu đề mục + nhãn đầu dòng của MỌI dòng trong thư viện
-    có nhắc loại tinh dầu này (kể cả dòng không ghi số giọt, vd. "Xông và khuếch tán: …")."""
+def oil_tag_pos(oil, out, books):
+    """Vị trí các dòng trong thư viện có nhắc loại tinh dầu này: (mục, dòng, ý) — kể cả dòng không ghi
+    số giọt (vd. "Xông và khuếch tán: …"). Dùng để lấy nhãn công dụng cho ô tìm kiếm, ở mọi thứ tiếng."""
     names = [n for n in (oil.get("v"), oil.get("e")) if n and len(n) >= 3]
     if not names:
-        return ""
+        return []
     rx = re.compile(r"(?<![0-9A-Za-zÀ-ỹ])(?:" + "|".join(re.escape(n) for n in names) +
                     r")(?![0-9A-Za-zÀ-ỹ])", re.I)
-    tags = []
-    for e in out:
+    pos = []
+    for i, e in enumerate(out):
         slug = books[e[0]]["s"]
         # Tisserand là hồ sơ an toàn (không phải công dụng); chương 20 Worwood đã có trong o["u"]
         if slug in NO_OPTION_BOOKS or slug == "tisserand" or e[1].startswith("Chương 20"):
             continue
-        for li in e[6]:
-            for fr in li.split("<br>"):
+        for j, li in enumerate(e[6]):
+            for k, fr in enumerate(li.split("<br>")):
                 t = plain(fr)
-                if not rx.search(t) or not (slug == "worwood" or "tinh dầu" in t.lower()):
-                    continue
-                m = re.match(r"\s*<(?:b|strong)>(.*?)</(?:b|strong)>", fr)
-                for tag in (e[2], m.group(1) if m else ""):
-                    f = re.sub(r"[^\w]+", " ", unicodedata.normalize("NFC", plain(tag).lower())).strip()
-                    if f and f not in tags:
-                        tags.append(f)
+                if rx.search(t) and (slug == "worwood" or "tinh dầu" in t.lower()):
+                    pos.append((i, j, k))
+    return pos
+
+
+def oil_tags(pos, out):
+    """Nhãn công dụng: tiêu đề mục + nhãn đậm đầu ý, chữ thường, GIỮ dấu."""
+    tags = []
+    for i, j, k in pos:
+        e = out[i]
+        frs = e[6][j].split("<br>")
+        fr = frs[k] if k < len(frs) else e[6][j]
+        m = re.match(r"\s*<(?:b|strong)>(.*?)</(?:b|strong)>", fr)
+        for tag in (e[2], m.group(1) if m else ""):
+            f = re.sub(r"[^\w]+", " ", unicodedata.normalize("NFC", plain(tag).lower())).strip()
+            if f and f not in tags:
+                tags.append(f)
     return "|".join(tags)
 
 
@@ -393,7 +407,8 @@ def build_oils(out, books):
                 o.update(d)
                 break
         o["r"] = oil_recipes(o, out, books)
-        o["tg"] = oil_tags(o, out, books)
+        o["tp"] = oil_tag_pos(o, out, books)
+        o["tg"] = oil_tags(o["tp"], out)
         for k in ("u", "c", "a"):
             if o.get(k):
                 o[k] = md2html(o[k])
@@ -413,6 +428,17 @@ def build_oils(out, books):
             pic = PICS.get(la)
             if pic:
                 o["im"], o["ip"] = pic["u"], pic["p"]
+        # cờ an toàn tính từ chữ tiếng Việt, để bản dịch dùng lại (không dò chữ trên trang)
+        cka = (o.get("c") or "") + " " + (o.get("k") or "") + " " + (o.get("a") or "")
+        if re.search(r"tránh thai kỳ|không dùng|nhạy nắng|nhiều thuốc", o.get("c") or "", re.I):
+            o["x"] = 1
+        if re.search(r"không dùng|tránh thai kỳ", o.get("c") or "", re.I):
+            o["hd"] = 1
+        w = [code for code, rx in (("sun", r"nhạy nắng|ra nắng"), ("preg", r"tránh thai kỳ|mang thai"),
+                                   ("bf", r"cho con bú"), ("child", r"trẻ sơ sinh|trẻ nhỏ|trẻ em|trẻ dưới"),
+                                   ("bath", r"bồn tắm|vòi sen"), ("irrit", r"kích ứng")) if re.search(rx, cka, re.I)]
+        if w:
+            o["w"] = w
         if o["e"] and norm_name(o["e"]) == norm_name(o["n"]):
             o["e"] = ""                            # tên hai thứ tiếng trùng nhau thì chỉ hiện một
         for k in ("v", "e", "c", "a", "f"):
@@ -422,8 +448,7 @@ def build_oils(out, books):
     return oils
 
 
-def main():
-    books, E = read_lib()
+def to_out(books, E):
     out = []
     for e in E:
         slug = books[e["b"]]["s"]
@@ -438,25 +463,164 @@ def main():
                        or NO_OPTION_TITLES.search(e["t"])) else 1,
         }
         out.append([e["b"], e["s"], e["t"], e["p"], e["pg"], md2html(" ".join(e["intro"])), lis, meta])
+    return out
 
-    guide = json.load(open(os.path.join(DATA, "guide.json"), encoding="utf-8"))
-    lex = json.load(open(os.path.join(DATA, "lexicon.json"), encoding="utf-8"))
+
+def load(path, default=None):
+    if not os.path.exists(path):
+        return default
+    return json.load(open(path, encoding="utf-8"))
+
+
+def build_vi():
+    books, E = read_lib()
+    out = to_out(books, E)
+    guide = load(os.path.join(DATA, "guide.json"))
+    lex = load(os.path.join(DATA, "lexicon.json"))
     oils = build_oils(out, books)
     payload = {"lib": {"books": [{"t": b["t"]} for b in books], "E": out},
                "guide": guide["guide"], "gbooks": guide["books"], "redflag": guide["redflag"],
                "lex": lex["lex"], "herbs": lex["herbs"],
                "oils": oils, "omethods": read_methods(), "oquick": QUICK_METHODS,
-               "osearch": json.load(open(os.path.join(DATA, "oil_search.json"), encoding="utf-8"))}
+               "osearch": load(os.path.join(DATA, "oil_search.json")),
+               "L": load(os.path.join(DATA, "lang_vi.json")), "lang": "vi"}
+    return books, out, payload
+
+
+def node_precompute(payload):
+    """Chạy chính bộ máy tìm triệu chứng tiếng Việt (Lib trong app.tpl.html) bằng Node:
+    PRE[mã triệu chứng][số mục] = [điểm, các dòng gọi đúng tên bệnh]; K[mục][dòng] = 1 công thức, 2 cảnh báo.
+    Bản dịch dùng lại hai bảng này nên ra đúng cùng kết quả với bản Việt."""
+    import subprocess, tempfile
+    tpl = open(os.path.join(ROOT, "app", "app.tpl.html"), encoding="utf-8").read()
+    a = tpl.index("var Lib = (function () {")
+    b = tpl.index("if (typeof module !== \"undefined\") module.exports = Lib;", a)
+    with tempfile.TemporaryDirectory() as d:
+        open(os.path.join(d, "lib.js"), "w", encoding="utf-8").write(tpl[a:b] + "module.exports = Lib;\n")
+        json.dump({"lib": payload["lib"], "L": payload["L"], "ids": [c["id"] for c in payload["lex"]]},
+                  open(os.path.join(d, "in.json"), "w", encoding="utf-8"), ensure_ascii=False)
+        js = r"""
+const fs = require("fs"), Lib = require(process.argv[2] + "/lib.js");
+const G = JSON.parse(fs.readFileSync(process.argv[2] + "/in.json", "utf8"));
+Lib.init(G.lib, G.L, null);
+const pre = {};
+for (const id of G.ids) {
+  const m = {};
+  for (let i = 0; i < G.lib.E.length; i++) { const r = Lib.scoreOne(i, id); if (r[0] > 0) m[i] = [Math.round(r[0] * 1000) / 1000, r[1]]; }
+  pre[id] = m;
+}
+const K = G.lib.E.map((e, i) => e[6].map((li, j) => Lib.isWarn(li) ? 2 : (Lib.isRecipe(li) ? 1 : 0)));
+fs.writeFileSync(process.argv[2] + "/out.json", JSON.stringify({ pre, K }));
+"""
+        open(os.path.join(d, "run.js"), "w").write(js)
+        subprocess.run(["node", os.path.join(d, "run.js"), d], check=True)
+        res = json.load(open(os.path.join(d, "out.json"), encoding="utf-8"))
+    return res["pre"], res["K"]
+
+
+def build_lang(lang, books, out_vi, payload_vi):
+    """Bản dịch: cấu trúc, mức dễ/khó, cờ an toàn, kết quả tìm theo triệu chứng lấy từ bản Việt;
+    chữ lấy từ i18n/<lang>/. Cuốn nào chưa dịch thì tạm giữ chữ tiếng Việt (in cảnh báo)."""
+    LD = os.path.join(ROOT, "i18n", lang)
+    sdir = os.path.join(LD, "summaries")
+    done = {slug for slug, _ in BOOKS if glob.glob(os.path.join(sdir, slug, "*.md"))}
+    tb, TE = read_lib(sdir, only=done)
+    # gom mục bản dịch theo cuốn để ghép theo thứ tự
+    by_book = {}
+    for e in TE:
+        by_book.setdefault(tb[e["b"]]["s"], []).append(e)
+    out = []
+    missing = []
+    vi_by_book = {}
+    for i, e in enumerate(out_vi):
+        vi_by_book.setdefault(books[e[0]]["s"], []).append(i)
+    for slug, idxs in vi_by_book.items():
+        tr = by_book.get(slug)
+        if tr is None:
+            missing.append(slug)
+        elif len(tr) != len(idxs):
+            raise SystemExit(f"[{lang}] {slug}: bản dịch có {len(tr)} mục, bản Việt có {len(idxs)} — kiểm tra lại bằng tools/check_i18n.py")
+    for i, e in enumerate(out_vi):
+        slug = books[e[0]]["s"]
+        tr = by_book.get(slug)
+        if tr is None:
+            out.append(e)
+            continue
+        k = vi_by_book[slug].index(i)
+        t = tr[k]
+        lis = [md2html(x) for x in t["li"]]
+        if len(lis) != len(e[6]) or (t["pg"] or "") != (e[4] or ""):
+            raise SystemExit(f"[{lang}] {slug} › “{t['t']}”: {len(lis)} dòng / tr. {t['pg']} — bản Việt {len(e[6])} dòng / tr. {e[4]}")
+        out.append([e[0], t["s"], t["t"], e[3], e[4], md2html(" ".join(t["intro"])), lis, e[7]])
+    pre, K = node_precompute(payload_vi)
+    ui_books = load(os.path.join(LD, "data", "books.json"), {})
+    oils = []
+    otr = load(os.path.join(LD, "data", "oils.json"), {})
+    for o in payload_vi["oils"]:
+        o = dict(o)
+        t = otr.get(o["n"], {})
+        for k2 in ("u", "c", "h", "k", "a", "d", "e", "al", "oral"):
+            if k2 in t:
+                o[k2] = t[k2]
+        o["vn"] = o["n"]                              # tên tiếng Việt, để đối chiếu
+        if t.get("n"):
+            o["n"] = t["n"]
+        o["tg"] = oil_tags(o.get("tp", []), out)
+        oils.append(o)
+    oils.sort(key=lambda x: (fold(x["n"]), x["n"].lower()))
+    # bảng cách dùng (Worwood ch.1, bảng 2): lấy đúng mục tương ứng trong bản dịch
+    mi = next((i for i, e in enumerate(out_vi) if e[2].startswith("Các cách dùng tinh dầu")), None)
+    methods = payload_vi["omethods"]
+    if mi is not None and out[mi] is not out_vi[mi]:
+        methods = out[mi][6]
+    lexd = load(os.path.join(LD, "data", "lexicon.json"), {})
+    guide = load(os.path.join(LD, "data", "guide.json"), {})
+    payload = dict(payload_vi)
+    payload.update({
+        "lib": {"books": [{"t": ui_books.get(b["s"], b["t"])} for b in books], "E": out, "K": K},
+        "guide": guide.get("guide", payload_vi["guide"]), "redflag": guide.get("redflag", payload_vi["redflag"]),
+        "lex": lexd.get("lex", payload_vi["lex"]), "herbs": lexd.get("herbs", payload_vi["herbs"]),
+        "oils": oils, "omethods": methods,
+        "oquick": load(os.path.join(LD, "data", "quick.json"), payload_vi["oquick"]),
+        "osearch": load(os.path.join(LD, "data", "oil_search.json"), payload_vi["osearch"]),
+        "L": load(os.path.join(LD, "data", "lang.json"), payload_vi["L"]),
+        "lang": lang, "pre": pre,
+    })
+    return payload, missing
+
+
+def write_app(payload, path, tpl):
+    for o in payload["oils"]:
+        o.pop("tp", None)
     raw = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     c = zlib.compressobj(9, zlib.DEFLATED, -15)
     z = c.compress(raw) + c.flush()
     z = bytes(b ^ KEY[i % len(KEY)] for i, b in enumerate(z))
     blob = base64.b64encode(z).decode()
-
-    tpl = open(os.path.join(ROOT, "app", "app.tpl.html"), encoding="utf-8").read()
     html = tpl.replace("/*BLOB*/", blob, 1).replace("/*KEY*/", KEY.decode(), 1)
-    open(os.path.join(ROOT, "app", "index.html"), "w", encoding="utf-8").write(html)
-    print(len(books), "sách,", len(out), "mục; dữ liệu", len(raw), "→", len(blob), "byte; index.html", len(html))
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    open(path, "w", encoding="utf-8").write(html)
+    return len(raw), len(blob), len(html)
+
+
+def main():
+    import sys, copy
+    langs = [a for a in sys.argv[1:] if not a.startswith("-")] or ["vi"]
+    books, out, payload = build_vi()
+    tpl = open(os.path.join(ROOT, "app", "app.tpl.html"), encoding="utf-8").read()
+    for lang in langs:
+        if lang == "vi":
+            p = copy.deepcopy(payload)
+            r = write_app(p, os.path.join(ROOT, "app", "index.html"), tpl)
+            print(f"[vi] {len(books)} sách, {len(out)} mục; dữ liệu {r[0]} → {r[1]} byte; index.html {r[2]}")
+            continue
+        from i18n_ui import apply_ui
+        p, missing = build_lang(lang, books, out, copy.deepcopy(payload))
+        tpl_l, left = apply_ui(tpl, os.path.join(ROOT, "i18n", lang, "data", "ui.json"), lang)
+        r = write_app(p, os.path.join(ROOT, "app", lang, "index.html"), tpl_l)
+        print(f"[{lang}] dữ liệu {r[0]} → {r[1]} byte; index.html {r[2]}"
+              + (f"; CHƯA DỊCH: {', '.join(missing)}" if missing else "; đủ 13 sách")
+              + (f"; {len(left)} câu giao diện chưa dịch" if left else ""))
 
 
 if __name__ == "__main__":

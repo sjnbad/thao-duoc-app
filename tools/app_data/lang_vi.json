@@ -1,0 +1,488 @@
+{
+ "exact": {
+  "gan": "gan",
+  "san": "sán",
+  "bong": "bỏng",
+  "tri": "trĩ",
+  "nac": "nấc",
+  "toc": "tóc",
+  "sung": "sưng",
+  "phu": "phù",
+  "viem": "viêm",
+  "met": "mệt",
+  "non": "nôn",
+  "cam": "cảm",
+  "cum": "cúm",
+  "hen": "hen",
+  "gau": "gàu",
+  "mun": "mụn",
+  "nam": "nấm",
+  "ham": "hăm",
+  "gut": "gút",
+  "oi": "ói",
+  "ngua": "ngứa",
+  "sot": "sốt",
+  "ho": "ho",
+  "giun": "giun",
+  "cham": "chàm",
+  "suyen": "suyễn",
+  "san_": ""
+ },
+ "vt": {
+  "cough": [
+   "ho",
+   "ho khan",
+   "ho có đờm",
+   "ho đờm",
+   "giảm ho",
+   "ho gà",
+   "long đờm",
+   "siro ho",
+   "ho mãn"
+  ],
+  "fever": [
+   "sốt",
+   "hạ sốt",
+   "sốt cao",
+   "ra mồ hôi"
+  ],
+  "runny": [
+   "sổ mũi",
+   "chảy mũi",
+   "chảy nước mũi",
+   "đờm"
+  ],
+  "stuffy": [
+   "nghẹt mũi",
+   "nghẹt",
+   "sung huyết",
+   "thông mũi",
+   "xông hơi",
+   "hít hơi"
+  ],
+  "sinus": [
+   "xoang",
+   "viêm xoang",
+   "nghẹt xoang"
+  ],
+  "throat": [
+   "đau họng",
+   "viêm họng",
+   "súc họng",
+   "rát họng",
+   "khàn tiếng",
+   "viêm thanh quản",
+   "viêm amidan",
+   "amidan",
+   "họng"
+  ],
+  "cold": [
+   "cảm",
+   "cúm",
+   "cảm lạnh",
+   "cảm cúm",
+   "chớm cảm"
+  ],
+  "headache": [
+   "đau đầu",
+   "đau nửa đầu",
+   "nhức đầu"
+  ],
+  "bronchitis": [
+   "viêm phế quản",
+   "phế quản",
+   "hen",
+   "khó thở",
+   "khò khè",
+   "viêm phổi",
+   "hô hấp",
+   "phổi"
+  ],
+  "ear": [
+   "đau tai",
+   "viêm tai",
+   "nhiễm trùng tai",
+   "tai"
+  ],
+  "toothache": [
+   "đau răng",
+   "sâu răng",
+   "viêm lợi",
+   "đau lợi",
+   "sưng lợi",
+   "nhiệt miệng",
+   "lở miệng",
+   "loét miệng",
+   "răng"
+  ],
+  "indigestion": [
+   "khó tiêu",
+   "đầy hơi",
+   "đầy bụng",
+   "chướng bụng",
+   "tiêu hóa"
+  ],
+  "stomachache": [
+   "đau bụng",
+   "đau dạ dày",
+   "viêm dạ dày",
+   "loét dạ dày",
+   "dạ dày",
+   "đau quặn",
+   "colic"
+  ],
+  "heartburn": [
+   "ợ nóng",
+   "ợ chua",
+   "trào ngược",
+   "axit dạ dày"
+  ],
+  "nausea": [
+   "buồn nôn",
+   "nôn",
+   "say xe",
+   "ốm nghén"
+  ],
+  "diarrhea": [
+   "tiêu chảy",
+   "kiết lỵ",
+   "lỵ"
+  ],
+  "constipation": [
+   "táo bón",
+   "nhuận tràng"
+  ],
+  "hemorrhoid": [
+   "trĩ"
+  ],
+  "insomnia": [
+   "mất ngủ",
+   "khó ngủ",
+   "giấc ngủ",
+   "an thần",
+   "ngủ"
+  ],
+  "anxiety": [
+   "lo âu",
+   "căng thẳng",
+   "stress",
+   "bồn chồn",
+   "hồi hộp",
+   "thần kinh",
+   "trầm cảm"
+  ],
+  "fatigue": [
+   "mệt mỏi",
+   "mệt",
+   "suy nhược",
+   "năng lượng",
+   "sức bền",
+   "suy thượng thận"
+  ],
+  "joint": [
+   "đau khớp",
+   "viêm khớp",
+   "khớp",
+   "gút",
+   "thấp khớp"
+  ],
+  "muscle": [
+   "đau cơ",
+   "chuột rút",
+   "bong gân",
+   "căng cơ",
+   "co thắt cơ",
+   "đau mình"
+  ],
+  "wound": [
+   "vết thương",
+   "vết cắt",
+   "trầy xước",
+   "cầm máu",
+   "vết loét",
+   "nhiễm trùng da"
+  ],
+  "burn": [
+   "bỏng",
+   "cháy nắng"
+  ],
+  "bruise": [
+   "bầm",
+   "bầm tím",
+   "tụ máu"
+  ],
+  "rash": [
+   "phát ban",
+   "ngứa",
+   "mề đay",
+   "viêm da",
+   "chàm",
+   "thường xuân độc",
+   "kích ứng da",
+   "rôm sảy"
+  ],
+  "acne": [
+   "mụn",
+   "mụn trứng cá",
+   "nhọt"
+  ],
+  "fungal": [
+   "nấm",
+   "nấm chân",
+   "nấm móng",
+   "hắc lào",
+   "nấm men",
+   "candida",
+   "nấm bẹn"
+  ],
+  "insectbite": [
+   "côn trùng cắn",
+   "côn trùng đốt",
+   "ong đốt",
+   "muỗi",
+   "vết cắn",
+   "rắn cắn"
+  ],
+  "allergy": [
+   "dị ứng",
+   "histamine",
+   "sổ mũi"
+  ],
+  "uti": [
+   "tiết niệu",
+   "bàng quang",
+   "viêm bàng quang",
+   "sỏi thận",
+   "tiểu buốt",
+   "lợi tiểu",
+   "thận"
+  ],
+  "menstrual": [
+   "kinh nguyệt",
+   "đau bụng kinh",
+   "mãn kinh",
+   "bốc hỏa",
+   "rong kinh",
+   "tiền kinh nguyệt",
+   "điều kinh",
+   "ra kinh"
+  ],
+  "bloodpressure": [
+   "huyết áp",
+   "huyết áp cao",
+   "cao huyết áp"
+  ],
+  "cholesterol": [
+   "cholesterol",
+   "mỡ máu",
+   "tim mạch",
+   "xơ vữa",
+   "tim",
+   "triglyceride"
+  ],
+  "diabetes": [
+   "tiểu đường",
+   "đường huyết",
+   "insulin"
+  ],
+  "immune": [
+   "miễn dịch",
+   "tăng miễn dịch",
+   "đề kháng",
+   "phòng cảm"
+  ],
+  "liver": [
+   "gan",
+   "giải độc",
+   "thải độc",
+   "túi mật",
+   "tiết mật",
+   "viêm gan"
+  ],
+  "dizziness": [
+   "chóng mặt",
+   "hoa mắt",
+   "say độ cao"
+  ],
+  "eye": [
+   "mắt",
+   "rửa mắt",
+   "viêm kết mạc",
+   "đau mắt"
+  ],
+  "coldsore": [
+   "mụn rộp",
+   "herpes",
+   "zona"
+  ],
+  "wart": [
+   "mụn cóc"
+  ],
+  "hangover": [
+   "say rượu",
+   "nghiện rượu",
+   "thèm rượu"
+  ],
+  "parasite": [
+   "giun",
+   "sán",
+   "ký sinh trùng",
+   "giun kim",
+   "giun đũa",
+   "sán dây"
+  ],
+  "poorcirc": [
+   "tuần hoàn",
+   "tay chân lạnh",
+   "giãn tĩnh mạch",
+   "cước"
+  ],
+  "hair": [
+   "rụng tóc",
+   "gàu",
+   "tóc",
+   "da đầu",
+   "chấy"
+  ],
+  "nosebleed": [
+   "chảy máu cam",
+   "cầm máu"
+  ],
+  "hiccup": [
+   "nấc"
+  ],
+  "memory": [
+   "trí nhớ",
+   "tập trung",
+   "sa sút trí tuệ",
+   "alzheimer",
+   "não"
+  ],
+  "inflammation": [
+   "viêm",
+   "sưng",
+   "chống viêm",
+   "phù"
+  ],
+  "heartattack": [
+   "đau thắt ngực",
+   "nhồi máu",
+   "đột quỵ",
+   "tim"
+  ],
+  "bleeding": [
+   "cầm máu",
+   "chảy máu",
+   "xuất huyết"
+  ]
+ },
+ "hv": {
+  "gừng": "ginger",
+  "tỏi": "garlic",
+  "nghệ": "turmeric",
+  "quế": "cinnamon",
+  "sả": "lemongrass",
+  "mật ong": "honey",
+  "chanh": "lemon",
+  "bạc hà": "peppermint",
+  "oải hương": "lavender",
+  "hoa cúc": "chamomile",
+  "cúc la mã": "chamomile",
+  "nha đam": "aloe",
+  "lô hội": "aloe",
+  "tía tô đất": "lemon balm",
+  "ngải cứu": "mugwort",
+  "tràm trà": "tea tree",
+  "khuynh diệp": "eucalyptus",
+  "bạch đàn": "eucalyptus",
+  "cam thảo": "licorice",
+  "hành": "onion",
+  "tiêu": "pepper",
+  "đinh hương": "clove",
+  "hương thảo": "rosemary",
+  "xạ hương": "thyme",
+  "húng quế": "basil",
+  "hương nhu": "holy basil",
+  "ớt": "cayenne",
+  "bồ công anh": "dandelion",
+  "mã đề": "plantain",
+  "giấm táo": "apple cider vinegar",
+  "dầu dừa": "coconut oil",
+  "nhân sâm": "ginseng",
+  "linh chi": "reishi",
+  "chùm ngây": "moringa",
+  "đu đủ": "papaya",
+  "dứa": "pineapple",
+  "tầm ma": "nettle",
+  "cỏ thi": "yarrow",
+  "hồi": "anise",
+  "thì là": "fennel",
+  "muối": "salt",
+  "trà xanh": "green tea",
+  "nữ lang": "valerian",
+  "nhũ hương": "frankincense",
+  "mộc dược": "myrrh"
+ },
+ "stop": {
+  "toi": 1,
+  "bi": 1,
+  "va": 1,
+  "em": 1,
+  "con": 1,
+  "minh": 1,
+  "bé": 1,
+  "be": 1,
+  "hay": 1,
+  "rat": 1,
+  "nhieu": 1,
+  "hoi": 1,
+  "cu": 1,
+  "the": 1,
+  "la": 1,
+  "co": 1,
+  "khi": 1,
+  "thi": 1,
+  "dang": 1,
+  "nay": 1,
+  "ngay": 1,
+  "dem": 1,
+  "sang": 1,
+  "toi_": 1,
+  "anh": 1,
+  "chi": 1,
+  "ong": 1,
+  "ba": 1,
+  "cua": 1,
+  "voi": 1,
+  "kem": 1,
+  "theo": 1,
+  "lai": 1,
+  "nhe": 1,
+  "nang": 1,
+  "mot": 1,
+  "chut": 1,
+  "and": 1,
+  "i": 1,
+  "have": 1,
+  "a": 1,
+  "the_": 1,
+  "my": 1,
+  "with": 1,
+  "of": 1
+ },
+ "recipe": "^(cách|trà|nước|cồn|thuốc mỡ|siro|dầu|giấm|bột|viên|súp|chiết|kem|liều|tinh dầu|đắp|hỗn hợp|công thức|xông)",
+ "warn": "^(cảnh báo|không dùng khi|lưu ý)",
+ "warnlabel": "^<strong>(Cảnh báo|Lưu ý)[^<]*<\\/strong>\\s*",
+ "lowfix": [
+  [
+   "\\bho (wood|leaf)",
+   "g",
+   "ho$1"
+  ],
+  [
+   "sốt (pesto|mè|cà|kem|chanh|bơ|miso|tiêu|cay|dầu|nấm|tỏi|vang|táo|đậu|mayo|tương|bbq)",
+   "g",
+   "xốt $1"
+  ]
+ ]
+}

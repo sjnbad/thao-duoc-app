@@ -1,6 +1,49 @@
 <!DOCTYPE html>
-<html lang="vi"><head><meta charset="utf-8">
+<html lang="vi">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Thảo Dược Chữa Bệnh</title>
-<meta http-equiv="refresh" content="0; url=app/">
-</head><body><p>Đang mở app… Nếu không tự chuyển, <a href="app/">bấm vào đây</a>.</p></body></html>
+<title>Thảo Dược Chữa Bệnh · Geneeskrachtige Kruiden</title>
+<style>
+:root{--bg:#f3efe6;--paper:#fffdf8;--ink:#23261f;--muted:#6b6a5e;--line:#e2dccd;--green:#2f4a3a;--green2:#3f6b52;--leaf:#e4ecdf;
+  --serif:"Iowan Old Style","Palatino Linotype","Palatino","Book Antiqua","Noto Serif","Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+main{width:100%;max-width:420px;text-align:center}
+.leaf{width:42px;height:42px;color:var(--green2)}
+h1{font-family:var(--serif);color:var(--green);font-size:28px;line-height:1.2;margin:8px 0 2px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 26px}
+.lang{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 12px;padding:16px 18px;border:1px solid var(--line);
+  border-radius:16px;background:var(--paper);color:var(--ink);text-decoration:none;font-size:18px;font-weight:600;text-align:left}
+.lang:hover{border-color:var(--green2);background:var(--leaf)}
+.lang small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.flag{font-size:28px;line-height:1}
+.lang.soon{opacity:.55;pointer-events:none}
+.note{font-size:12.5px;color:var(--muted);margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+  <svg class="leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 21c0-6-4-9-7-11 5-1 8 3 7 11zM12 21c0-7 3-10 8-13 0 7-4 10-8 13z"/></svg>
+  <h1>Thảo Dược Chữa Bệnh</h1>
+  <p class="sub">Geneeskrachtige Kruiden · Herbal Remedies</p>
+  <a class="lang" href="app/index.html" data-lang="vi"><span class="flag">🇻🇳</span><span>Tiếng Việt<small>Chọn ngôn ngữ</small></span></a>
+  <a class="lang" href="app/nl/index.html" data-lang="nl"><span class="flag">🇳🇱</span><span>Nederlands<small>Kies uw taal · vertaling in uitvoering</small></span></a>
+  <a class="lang soon" href="#" data-lang="en" aria-disabled="true"><span class="flag">🇺🇸</span><span>English<small>Coming soon</small></span></a>
+  <p class="note">Lựa chọn được ghi nhớ · Uw keuze wordt onthouden</p>
+</main>
+<script>
+(function () {
+  var KEY = "tdcb_lang", go = { vi: "app/index.html", nl: "app/nl/index.html" };
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  // lần sau mở app thì vào thẳng ngôn ngữ đã chọn (nút 🌐 trong app mở lại trang này với ?kies=1)
+  if (saved && go[saved] && location.search.indexOf("kies") < 0) { location.replace(go[saved]); return; }
+  document.querySelectorAll(".lang[data-lang]").forEach(function (a) {
+    a.addEventListener("click", function () { try { localStorage.setItem(KEY, a.dataset.lang); } catch (e) {} });
+  });
+})();
+</script>
+</body>
+</html>

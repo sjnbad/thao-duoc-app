@@ -26,6 +26,9 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans)
 .wrap{max-width:680px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) 16px calc(env(safe-area-inset-bottom) + 40px)}
 header h1{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.1;margin:6px 0 4px;color:var(--green);letter-spacing:-.01em}
 header p{margin:0;color:var(--muted);font-size:14px}
+header{position:relative}
+.langsw{position:absolute;top:0;right:0;font-size:13px;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--paper)}
+.langsw:hover{color:var(--green);border-color:var(--green2)}
 .leaf{display:inline-block;width:26px;height:26px;vertical-align:-3px;margin-right:6px}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:14px}
 label.lbl{font-weight:600;font-size:15px;display:block;margin-bottom:8px}
@@ -182,6 +185,7 @@ details summary{cursor:pointer;color:var(--green2);font-size:14px}
 <body>
 <div class="wrap">
 <header>
+  <a class="langsw" id="langsw" href="../index.html?kies=1" title="Đổi ngôn ngữ">🌐 Tiếng Việt</a>
   <h1><svg class="leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 21c0-6-4-9-7-11 5-1 8 3 7 11zM12 21c0-7 3-10 8-13 0 7-4 10-8 13z"/></svg>Thảo Dược Chữa Bệnh</h1>
   <p>Cách chữa bằng dược thảo, tóm tắt từ <span id="nbooks"></span> sách trong thư viện “Books of Healing”.</p>
 </header>
@@ -241,7 +245,7 @@ details summary{cursor:pointer;color:var(--green2);font-size:14px}
 <script>// Core search engine (shared by app and node tests)
 var Engine = (function () {
   var D, KW = {}, SYM = {}, HERB_RE = [], LOWER = [];
-  var EXACT = {gan:"gan",san:"sán",bong:"bỏng",tri:"trĩ",nac:"nấc",toc:"tóc",sung:"sưng",phu:"phù",viem:"viêm",met:"mệt",non:"nôn",cam:"cảm",cum:"cúm",hen:"hen",gau:"gàu",mun:"mụn",nam:"nấm",ham:"hăm",gut:"gút",oi:"ói",ngua:"ngứa",sot:"sốt",ho:"ho",giun:"giun",cham:"chàm",suyen:"suyễn",san_:""};
+  var EXACT = {}, HVM = {}, STOPM = {};;
   var REMEDY = /\b(tea|infusion|tincture|decoction|poultice|gargle|steam|inhal\w*|drops?|syrup|compress|salve|massage|bath|blend|honey|drink|teaspoons?|tablespoons?|cups?|capsules?|rub|diffuse\w*|chew|juice)\b/;
 
   function norm(s) {
@@ -253,6 +257,7 @@ var Engine = (function () {
   }
   function init(data) {
     D = data;
+    EXACT = data.exact || {}; HVM = data.hv || {}; STOPM = data.stop || {};
     Object.keys(D.kwi).forEach(function (k) { KW[k] = kwRe(k); });
     D.lex.forEach(function (s) { SYM[s.id] = s; });
     Object.keys(D.herbs).forEach(function (h) { HERB_RE.push([h, new RegExp("\\b" + esc(h) + "s?\\b", "i")]); });
@@ -284,12 +289,12 @@ var Engine = (function () {
       }
     });
     found.sort(function (a, b) { return pos[a] - pos[b]; });
-    var HV = {"gừng":"ginger","tỏi":"garlic","nghệ":"turmeric","quế":"cinnamon","sả":"lemongrass","mật ong":"honey","chanh":"lemon","bạc hà":"peppermint","oải hương":"lavender","hoa cúc":"chamomile","cúc la mã":"chamomile","nha đam":"aloe","lô hội":"aloe","tía tô đất":"lemon balm","ngải cứu":"mugwort","tràm trà":"tea tree","khuynh diệp":"eucalyptus","bạch đàn":"eucalyptus","cam thảo":"licorice","hành":"onion","tiêu":"pepper","đinh hương":"clove","hương thảo":"rosemary","xạ hương":"thyme","húng quế":"basil","hương nhu":"holy basil","ớt":"cayenne","bồ công anh":"dandelion","mã đề":"plantain","giấm táo":"apple cider vinegar","dầu dừa":"coconut oil","nhân sâm":"ginseng","linh chi":"reishi","chùm ngây":"moringa","đu đủ":"papaya","dứa":"pineapple","tầm ma":"nettle","cỏ thi":"yarrow","hồi":"anise","thì là":"fennel","muối":"salt","trà xanh":"green tea","nữ lang":"valerian","nhũ hương":"frankincense","mộc dược":"myrrh"};
+    var HV = HVM;;
     var low = " " + origTokens.join(" ") + " ", herbsEn = [];
     Object.keys(HV).sort(function (a, b) { return b.length - a.length; }).forEach(function (v) {
       if (low.indexOf(" " + v + " ") >= 0) { herbsEn.push(HV[v]); low = low.replace(" " + v + " ", "  "); }
     });
-    var STOP = {toi:1,bi:1,va:1,em:1,con:1,minh:1,bé:1,be:1,hay:1,rat:1,nhieu:1,hoi:1,cu:1,the:1,la:1,co:1,khi:1,thi:1,dang:1,nay:1,ngay:1,dem:1,sang:1,toi_:1,anh:1,chi:1,ong:1,ba:1,cua:1,voi:1,kem:1,theo:1,lai:1,nhe:1,nang:1,mot:1,chut:1,and:1,i:1,have:1,a:1,the_:1,my:1,with:1,of:1};
+    var STOP = STOPM;;
     var rest = [];
     origTokens.forEach(function (t, i) { if (!used[i] && !STOP[normTokens[i]] && normTokens[i].length > 1) rest.push(t); });
     if (herbsEn.length) rest = herbsEn.concat(rest.filter(function (t) { return low.indexOf(" " + t + " ") >= 0; }));
@@ -375,69 +380,24 @@ if (typeof module !== "undefined") module.exports = Engine;
 <script>// Thư viện tóm tắt tiếng Việt: tìm bài thuốc theo triệu chứng trong các bản tóm tắt
 var Lib = (function () {
   // Từ khoá tiếng Việt (có dấu) xuất hiện trong bản tóm tắt, theo mã triệu chứng của lexicon
-  var VT = {
-    cough: ["ho", "ho khan", "ho có đờm", "ho đờm", "giảm ho", "ho gà", "long đờm", "siro ho", "ho mãn"],
-    fever: ["sốt", "hạ sốt", "sốt cao", "ra mồ hôi"],
-    runny: ["sổ mũi", "chảy mũi", "chảy nước mũi", "đờm"],
-    stuffy: ["nghẹt mũi", "nghẹt", "sung huyết", "thông mũi", "xông hơi", "hít hơi"],
-    sinus: ["xoang", "viêm xoang", "nghẹt xoang"],
-    throat: ["đau họng", "viêm họng", "súc họng", "rát họng", "khàn tiếng", "viêm thanh quản", "viêm amidan", "amidan", "họng"],
-    cold: ["cảm", "cúm", "cảm lạnh", "cảm cúm", "chớm cảm"],
-    headache: ["đau đầu", "đau nửa đầu", "nhức đầu"],
-    bronchitis: ["viêm phế quản", "phế quản", "hen", "khó thở", "khò khè", "viêm phổi", "hô hấp", "phổi"],
-    ear: ["đau tai", "viêm tai", "nhiễm trùng tai", "tai"],
-    toothache: ["đau răng", "sâu răng", "viêm lợi", "đau lợi", "sưng lợi", "nhiệt miệng", "lở miệng", "loét miệng", "răng"],
-    indigestion: ["khó tiêu", "đầy hơi", "đầy bụng", "chướng bụng", "tiêu hóa"],
-    stomachache: ["đau bụng", "đau dạ dày", "viêm dạ dày", "loét dạ dày", "dạ dày", "đau quặn", "colic"],
-    heartburn: ["ợ nóng", "ợ chua", "trào ngược", "axit dạ dày"],
-    nausea: ["buồn nôn", "nôn", "say xe", "ốm nghén"],
-    diarrhea: ["tiêu chảy", "kiết lỵ", "lỵ"],
-    constipation: ["táo bón", "nhuận tràng"],
-    hemorrhoid: ["trĩ"],
-    insomnia: ["mất ngủ", "khó ngủ", "giấc ngủ", "an thần", "ngủ"],
-    anxiety: ["lo âu", "căng thẳng", "stress", "bồn chồn", "hồi hộp", "thần kinh", "trầm cảm"],
-    fatigue: ["mệt mỏi", "mệt", "suy nhược", "năng lượng", "sức bền", "suy thượng thận"],
-    joint: ["đau khớp", "viêm khớp", "khớp", "gút", "thấp khớp"],
-    muscle: ["đau cơ", "chuột rút", "bong gân", "căng cơ", "co thắt cơ", "đau mình"],
-    wound: ["vết thương", "vết cắt", "trầy xước", "cầm máu", "vết loét", "nhiễm trùng da"],
-    burn: ["bỏng", "cháy nắng"],
-    bruise: ["bầm", "bầm tím", "tụ máu"],
-    rash: ["phát ban", "ngứa", "mề đay", "viêm da", "chàm", "thường xuân độc", "kích ứng da", "rôm sảy"],
-    acne: ["mụn", "mụn trứng cá", "nhọt"],
-    fungal: ["nấm", "nấm chân", "nấm móng", "hắc lào", "nấm men", "candida", "nấm bẹn"],
-    insectbite: ["côn trùng cắn", "côn trùng đốt", "ong đốt", "muỗi", "vết cắn", "rắn cắn"],
-    allergy: ["dị ứng", "histamine", "sổ mũi"],
-    uti: ["tiết niệu", "bàng quang", "viêm bàng quang", "sỏi thận", "tiểu buốt", "lợi tiểu", "thận"],
-    menstrual: ["kinh nguyệt", "đau bụng kinh", "mãn kinh", "bốc hỏa", "rong kinh", "tiền kinh nguyệt", "điều kinh", "ra kinh"],
-    bloodpressure: ["huyết áp", "huyết áp cao", "cao huyết áp"],
-    cholesterol: ["cholesterol", "mỡ máu", "tim mạch", "xơ vữa", "tim", "triglyceride"],
-    diabetes: ["tiểu đường", "đường huyết", "insulin"],
-    immune: ["miễn dịch", "tăng miễn dịch", "đề kháng", "phòng cảm"],
-    liver: ["gan", "giải độc", "thải độc", "túi mật", "tiết mật", "viêm gan"],
-    dizziness: ["chóng mặt", "hoa mắt", "say độ cao"],
-    eye: ["mắt", "rửa mắt", "viêm kết mạc", "đau mắt"],
-    coldsore: ["mụn rộp", "herpes", "zona"],
-    wart: ["mụn cóc"],
-    hangover: ["say rượu", "nghiện rượu", "thèm rượu"],
-    parasite: ["giun", "sán", "ký sinh trùng", "giun kim", "giun đũa", "sán dây"],
-    poorcirc: ["tuần hoàn", "tay chân lạnh", "giãn tĩnh mạch", "cước"],
-    hair: ["rụng tóc", "gàu", "tóc", "da đầu", "chấy"],
-    nosebleed: ["chảy máu cam", "cầm máu"],
-    hiccup: ["nấc"],
-    memory: ["trí nhớ", "tập trung", "sa sút trí tuệ", "alzheimer", "não"],
-    inflammation: ["viêm", "sưng", "chống viêm", "phù"],
-    heartattack: ["đau thắt ngực", "nhồi máu", "đột quỵ", "tim"],
-    bleeding: ["cầm máu", "chảy máu", "xuất huyết"]
-  };
-  var RECIPE = /^(cách|trà|nước|cồn|thuốc mỡ|siro|dầu|giấm|bột|viên|súp|chiết|kem|liều|tinh dầu|đắp|hỗn hợp|công thức|xông)/i;
+  var VT = {}, PRE = null, WARN = null, LOWFIX = [];;
+  var RECIPE = null;
   var L, N = [], NT = [], NLI = [], LABEL = [];
 
-  function low(s) { return " " + String(s).toLowerCase().normalize("NFC").replace(/<[^>]+>/g, " ").replace(/\bho (wood|leaf)/g, "ho$1").replace(/sốt (pesto|mè|cà|kem|chanh|bơ|miso|tiêu|cay|dầu|nấm|tỏi|vang|táo|đậu|mayo|tương|bbq)/g, "xốt $1").replace(/[^\p{L}\p{N}]+/gu, " ") + " "; }
+  function low(s) {
+    s = String(s).toLowerCase().normalize("NFC").replace(/<[^>]+>/g, " ");
+    LOWFIX.forEach(function (f) { s = s.replace(f[0], f[1]); });
+    return " " + s.replace(/[^\p{L}\p{N}]+/gu, " ") + " ";
+  }
   function fold(s) { return low(s).normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d"); }
   function stripTags(s) { return String(s).replace(/<[^>]+>/g, ""); }
 
-  function init(lib) {
-    L = lib;
+  function init(lib, pack, pre) {
+    L = lib; pack = pack || {}; PRE = pre || null;
+    VT = pack.vt || {};
+    RECIPE = pack.recipe ? new RegExp(pack.recipe, "i") : /^$/;
+    WARN = pack.warn ? new RegExp(pack.warn, "i") : /^$/;
+    LOWFIX = (pack.lowfix || []).map(function (f) { return [new RegExp(f[0], f[1]), f[2]]; });
     L.E.forEach(function (e, i) {
       N[i] = low(e[2] + " " + e[5] + " " + e[6].join(" "));
       NT[i] = fold(e[2] + " " + e[1]);
@@ -453,7 +413,11 @@ var Lib = (function () {
     var res = [];
     for (var i = 0; i < L.E.length; i++) {
       var score = 0, hitLi = {}, matched = 0;
-      ids.forEach(function (id) {
+      if (PRE) ids.forEach(function (id) {          // bản dịch: điểm tính sẵn từ bản tiếng Việt
+        var h = (PRE[id] || {})[i]; if (!h) return;
+        matched++; score += h[0]; h[1].forEach(function (j) { hitLi[j] = 1; });
+      });
+      else ids.forEach(function (id) {
         var terms = (VT[id] || []).map(function (t) { return low(t); }), sc = 0;
         terms.forEach(function (t) {
           var c = count(N[i], t);
@@ -492,10 +456,21 @@ var Lib = (function () {
     return res;
   }
 
-  function isRecipe(li) { return RECIPE.test(stripTags(li)); }
-  function isWarn(li) { return /^(cảnh báo|không dùng khi|lưu ý)/i.test(stripTags(li)); }
+  // i, j = số mục, số dòng: bản dịch dùng cờ tính sẵn từ bản Việt (L.K: 1 = công thức, 2 = cảnh báo)
+  function scoreOne(i, id) {
+    var terms = (VT[id] || []).map(function (t) { return low(t); }), sc = 0, strong = {};
+    terms.forEach(function (t) {
+      var c = count(N[i], t);
+      if (!c) return;
+      sc += Math.min(c, 3) * (t.length > 6 ? 1.3 : 1);
+      LABEL[i].forEach(function (lb, j) { if (lb.indexOf(t) >= 0) { sc += 6; strong[j] = 1; } });
+    });
+    return [sc, Object.keys(strong).map(Number)];
+  }
+  function isRecipe(li, i, j) { return L.K && i != null ? L.K[i][j] === 1 : RECIPE.test(stripTags(li)); }
+  function isWarn(li, i, j) { return L.K && i != null ? L.K[i][j] === 2 : WARN.test(stripTags(li)); }
 
-  return { init: init, bySymptoms: bySymptoms, free: free, isRecipe: isRecipe, isWarn: isWarn, VT: VT, get L() { return L; } };
+  return { init: init, bySymptoms: bySymptoms, free: free, isRecipe: isRecipe, isWarn: isWarn, scoreOne: scoreOne, get L() { return L; } };
 })();
 if (typeof module !== "undefined") module.exports = Lib;
 </script>
@@ -549,10 +524,10 @@ function buildOptions(G, sym, words) {
       var name = e[2].split(" (")[0], latin = (e[2].match(/\((.*)\)\s*$/) || [, ""])[1];
       var main = x.li.slice(), rec = [], warn = [];
       lis.forEach(function (li, j) {
-        if (Lib.isWarn(li)) warn.push(li.replace(/^<strong>(Cảnh báo|Lưu ý)[^<]*<\/strong>\s*/i, ""));
-        else if (main.indexOf(j) < 0 && Lib.isRecipe(li)) rec.push(j);
+        if (Lib.isWarn(li, x.i, j)) warn.push(li.replace(new RegExp(G.L.warnlabel, "i"), ""));
+        else if (main.indexOf(j) < 0 && Lib.isRecipe(li, x.i, j)) rec.push(j);
       });
-      if (!main.length && !rec.length) main = lis.map(function (_, j) { return j; }).filter(function (j) { return !Lib.isWarn(lis[j]); });
+      if (!main.length && !rec.length) main = lis.map(function (_, j) { return j; }).filter(function (j) { return !Lib.isWarn(lis[j], x.i, j); });
       var use = main.concat(rec), prep = 3;
       use.forEach(function (j) { prep = Math.min(prep, m.r[j] || 1); });
       if (!use.length) prep = 1;
@@ -561,7 +536,7 @@ function buildOptions(G, sym, words) {
       if (m.x) { lv = 3; chips.push("⚠️ Có độc tính, cần thận trọng"); }
       var sum = main.length ? summaryOf(lis[main[0]]) : summaryOf(lis[rec[0]] || "");
       add({ id: "h-" + e[0] + "-" + slug(name), title: name, sub: latin + " · " + bookShort(bt), sum: sum,
-        body: (e[5] && !x.li.length ? '<p class="intro">' + e[5] + "</p>" : "") + "<ul>" + use.map(function (j) { return '<li class="' + (Lib.isRecipe(lis[j]) ? "rc" : "") + '">' + lis[j] + "</li>"; }).join("") + "</ul>",
+        body: (e[5] && !x.li.length ? '<p class="intro">' + e[5] + "</p>" : "") + "<ul>" + use.map(function (j) { return '<li class="' + (Lib.isRecipe(lis[j], x.i, j) ? "rc" : "") + '">' + lis[j] + "</li>"; }).join("") + "</ul>",
         warn: warn, lv: lv, chips: chips, src: src, s: x.s, tox: m.x, ei: x.i });
     } else {
       var idx = x.li.length ? x.li : [];
@@ -585,8 +560,9 @@ function buildOptions(G, sym, words) {
 
 // ---------- Ứng dụng ----------
 function main(G) {
-  Engine.init({ lex: G.lex, herbs: G.herbs, kwi: {}, P: [] });
-  Lib.init(G.lib);
+  if (G.lang && G.lang !== "vi") { var ls = document.getElementById("langsw"); if (ls) ls.setAttribute("href", "../../index.html?kies=1"); }
+  Engine.init({ lex: G.lex, herbs: G.herbs, kwi: {}, P: [], exact: G.L.exact, hv: G.L.hv, stop: G.L.stop });
+  Lib.init(G.lib, G.L, G.pre);
   $("go").disabled = false; $("go").textContent = "Tìm cách chữa";
   $("nbooks").textContent = G.lib.books.length;
   $("booklist").innerHTML = G.lib.books.map(function (b) { return "<li>" + esc(b.t) + "</li>"; }).join("");
@@ -672,7 +648,7 @@ function main(G) {
         '<div class="obody">' + o.body + "</div>" +
         (o.warn.length ? '<div class="wbox"><b>⚠️ Lưu ý</b>' + o.warn.map(function (w) { return "<div>" + w + "</div>"; }).join("") + "</div>" : "") +
         '<div class="src">Nguồn: ' + esc(o.src) + "</div>" +
-        (o.ei != null ? (full ? '<div class="full"><b>Toàn bộ mục trong sách:</b>' + (Lib.L.E[o.ei][5] ? '<p class="intro">' + Lib.L.E[o.ei][5] + "</p>" : "") + "<ul>" + Lib.L.E[o.ei][6].map(function (li) { return '<li class="' + (Lib.isWarn(li) ? "wn" : (Lib.isRecipe(li) ? "rc" : "")) + '">' + li + "</li>"; }).join("") + "</ul></div>"
+        (o.ei != null ? (full ? '<div class="full"><b>Toàn bộ mục trong sách:</b>' + (Lib.L.E[o.ei][5] ? '<p class="intro">' + Lib.L.E[o.ei][5] + "</p>" : "") + "<ul>" + Lib.L.E[o.ei][6].map(function (li, j) { return '<li class="' + (Lib.isWarn(li, o.ei, j) ? "wn" : (Lib.isRecipe(li, o.ei, j) ? "rc" : "")) + '">' + li + "</li>"; }).join("") + "</ul></div>"
           : '<button class="fullbtn">Xem toàn bộ mục “' + esc(Lib.L.E[o.ei][2].split(" (")[0]) + '” trong sách</button>') : "") +
         '<button class="copy">📋 Sao chép cách làm</button></div>' : "") +
       "</div>";
@@ -736,12 +712,12 @@ function main(G) {
   }
 
   // ---------- Thư viện tiếng Việt ----------
-  function liHtml(li) { return '<li class="' + (Lib.isWarn(li) ? "wn" : (Lib.isRecipe(li) ? "rc" : "")) + '">' + li + "</li>"; }
+  function liHtml(li, i, j) { return '<li class="' + (Lib.isWarn(li, i, j) ? "wn" : (Lib.isRecipe(li, i, j) ? "rc" : "")) + '">' + li + "</li>"; }
   function libCard(i) {
     var e = Lib.L.E[i], b = Lib.L.books[e[0]];
     return '<div class="card lib open" data-i="' + i + '"><button class="libhead" title="Bấm để thu gọn"><h3>' + e[2] +
       '</h3><span class="libx" aria-hidden="true">▲</span></button><div class="meta">' + esc(b.t) + (e[4] ? " · tr. " + esc(e[4]) : "") + "</div>" +
-      (e[5] ? '<div class="intro">' + e[5] + "</div>" : "") + "<ul>" + e[6].map(liHtml).join("") + "</ul>" +
+      (e[5] ? '<div class="intro">' + e[5] + "</div>" : "") + "<ul>" + e[6].map(function (li, j) { return liHtml(li, i, j); }).join("") + "</ul>" +
       '<button class="libfold">Thu gọn ▲</button></div>';
   }
   function titem(i) { var e = Lib.L.E[i]; return '<button class="titem" data-i="' + i + '">' + e[2] + (e[4] ? " <small>· tr. " + esc(e[4]) + "</small>" : "") + "</button>"; }
@@ -759,7 +735,7 @@ function main(G) {
   function ofold(s) { return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/<[^>]+>/g, " "); }
   var DROP = '<svg class="drop" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.7c3.6 4.5 6.3 8 6.3 11.4A6.3 6.3 0 0 1 12 20.4a6.3 6.3 0 0 1-6.3-6.3C5.7 10.7 8.4 7.2 12 2.7z"/></svg>';
   function oilBox(o, i) {
-    var risky = o.c && /tránh thai kỳ|không dùng|nhạy nắng|nhiều thuốc/i.test(o.c);
+    var risky = o.x;                       // cờ tính sẵn khi dựng app (từ bản tiếng Việt)
     return '<button class="oilbox' + (i === oilOpen ? " on" : "") + '" data-o="' + i + '">' +
       (risky ? '<span class="flag" title="Có lưu ý an toàn">▲</span>' : "") +
       (o.im ? '<img class="thumb" loading="lazy" alt="" src="' + esc(o.im) +
@@ -773,15 +749,15 @@ function main(G) {
     return Math.max(1, Math.round(parseFloat(m[1].replace(",", ".")) * 6));
   }
   function oilHow(o) {
-    var warn = [], c = (o.c || "") + " " + (o.k || "") + " " + (o.a || ""), md = maxDrops(o.d);
+    var warn = [], w = o.w || [], md = maxDrops(o.d);
     if (md) warn.push("Riêng loại này, khi bôi lên da dùng <b>tối đa khoảng " + md +
       " giọt cho mỗi 30 ml dầu nền</b> (sách ghi mức tối đa " + esc(o.d) + ").");
-    if (/nhạy nắng|ra nắng/i.test(c)) warn.push("<b>Không bôi lên da trước khi ra nắng</b> — chờ ít nhất 12 giờ, nếu không da có thể bỏng nắng nặng.");
-    if (/tránh thai kỳ|mang thai/i.test(c)) warn.push("<b>Không dùng khi mang thai.</b>");
-    if (/cho con bú/i.test(c)) warn.push("<b>Không dùng khi cho con bú.</b>");
-    if (/trẻ sơ sinh|trẻ nhỏ|trẻ em|trẻ dưới/i.test(c)) warn.push("<b>Không dùng cho trẻ nhỏ</b> hoặc không bôi gần mặt trẻ — xem phần lưu ý bên dưới.");
-    if (/bồn tắm|vòi sen/i.test(c)) warn.push("<b>Không cho loại này vào bồn tắm</b> ở dạng nguyên chất.");
-    if (/kích ứng/i.test(c)) warn.push("Dễ gây kích ứng da — thử một ít ở cổ tay trước, pha loãng hơn mức thường.");
+    if (w.indexOf("sun") >= 0) warn.push("<b>Không bôi lên da trước khi ra nắng</b> — chờ ít nhất 12 giờ, nếu không da có thể bỏng nắng nặng.");
+    if (w.indexOf("preg") >= 0) warn.push("<b>Không dùng khi mang thai.</b>");
+    if (w.indexOf("bf") >= 0) warn.push("<b>Không dùng khi cho con bú.</b>");
+    if (w.indexOf("child") >= 0) warn.push("<b>Không dùng cho trẻ nhỏ</b> hoặc không bôi gần mặt trẻ — xem phần lưu ý bên dưới.");
+    if (w.indexOf("bath") >= 0) warn.push("<b>Không cho loại này vào bồn tắm</b> ở dạng nguyên chất.");
+    if (w.indexOf("irrit") >= 0) warn.push("Dễ gây kích ứng da — thử một ít ở cổ tay trước, pha loãng hơn mức thường.");
     var h = "<h4>Cách dùng đơn giản</h4><ul class=\"how\">";
     h += QUICK.map(function (q) { return "<li><b>" + esc(q[0]) + ":</b> " + q[1] + "</li>"; }).join("");
     h += "</ul>";
@@ -801,7 +777,7 @@ function main(G) {
     h += oilHow(o);
     h += "<h4>Dùng cho bệnh gì</h4><p style=\"margin:0\">" + o.u + ".</p>";
     if (o.c || o.d || o.h || o.k || o.a) {
-      var hard = (o.c && /không dùng|tránh thai kỳ/i.test(o.c)) || o.k || o.a;
+      var hard = o.hd || o.k || o.a;
       h += "<h4>Lưu ý an toàn</h4><div class=\"safe" + (hard ? " warn" : "") + '">';
       if (o.c) h += "<p>" + o.c + "</p>";
       if (o.k) h += "<p><b>Chống chỉ định:</b> " + esc(o.k) + ".</p>";

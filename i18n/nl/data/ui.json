@@ -1,0 +1,581 @@
+{
+"_doc": "Câu chữ giao diện: [tiếng Việt, bản dịch]. Để trống = chưa dịch (app giữ tiếng Việt).",
+"pairs": [
+[
+"Thảo Dược Chữa Bệnh",
+"Geneeskrachtige Kruiden"
+],
+[
+"🌐 Tiếng Việt",
+"🌐 Nederlands"
+],
+[
+"Cách chữa bằng dược thảo, tóm tắt từ",
+"Behandelingen met geneeskrachtige kruiden, samengevat uit"
+],
+[
+"sách trong thư viện “Books of Healing”.",
+"boeken uit de bibliotheek “Books of Healing”."
+],
+[
+"Tìm theo triệu chứng",
+"Zoeken op klacht"
+],
+[
+"Tìm hiểu về tinh dầu",
+"Etherische oliën"
+],
+[
+"Thư viện tiếng Việt",
+"Bibliotheek"
+],
+[
+"Bạn đang có triệu chứng gì?",
+"Welke klachten heeft u?"
+],
+[
+"Tìm cách chữa",
+"Zoek behandelingen"
+],
+[
+"Xoá",
+"Wissen"
+],
+[
+"Bấm vào một loại tinh dầu để xem công dụng và cách dùng",
+"Tik op een olie om de werking en het gebruik te zien"
+],
+[
+"Các cách dùng tinh dầu và liều pha",
+"Toepassingen van etherische olie en verdunningen"
+],
+[
+"Bảng chung cho mọi loại tinh dầu (theo Worwood, chương 1).",
+"Algemene tabel voor alle oliën (volgens Worwood, hoofdstuk 1)."
+],
+[
+"Lưu ý chung cho mọi loại tinh dầu:",
+"Algemene waarschuwing voor alle etherische oliën:"
+],
+[
+"không uống tinh dầu nguyên chất, không nhỏ dưới lưỡi, không bôi nguyên chất lên da. Tinh dầu đậm đặc gấp hàng chục lần cây tươi; uống thẳng có thể làm bỏng niêm mạc, một số loại hại gan, thận.",
+"slik geen pure etherische olie in, druppel het niet onder de tong en breng het niet onverdund op de huid aan. Etherische olie is tientallen keren sterker dan de verse plant; onverdund innemen kan de slijmvliezen verbranden en sommige soorten beschadigen lever en nieren."
+],
+[
+"Chỉ uống sản phẩm",
+"Neem alleen producten in die"
+],
+[
+"có nhãn ghi rõ dùng được đường uống",
+"volgens het etiket uitdrukkelijk geschikt zijn om in te nemen"
+],
+[
+", đúng liều trên nhãn — hiện app ghi nhận một loại:",
+", in de dosering van het etiket — de app noemt er op dit moment één:"
+],
+[
+"(xem ở ô Oregano)",
+"(zie het vakje Oregano)"
+],
+[
+". Cuốn của Dr. Axe trong thư viện có ghi uống 1–2 giọt vài loại, nhưng sách an toàn tinh dầu (Tisserand) chỉ để việc uống cho người có chuyên môn hướng dẫn.",
+". Het boek van Dr. Axe in de bibliotheek noemt het innemen van 1–2 druppels van enkele oliën, maar het veiligheidshandboek (Tisserand) laat inname alleen over aan deskundige begeleiding."
+],
+[
+"Tìm trong bản tóm tắt tiếng Việt",
+"Zoeken in de samenvattingen"
+],
+[
+"Tất cả sách",
+"Alle boeken"
+],
+[
+"Đang tải thư viện…",
+"Bibliotheek laden…"
+],
+[
+"Các sách đã tóm tắt",
+"Samengevatte boeken"
+],
+[
+"Nội dung là bản tóm tắt viết lại bằng tiếng Việt, kèm ghi chú an toàn của app; không thay thế chẩn đoán của thầy thuốc. Thảo dược và tinh dầu cũng có tác dụng phụ — đọc kỹ phần lưu ý, thận trọng với phụ nữ mang thai, trẻ nhỏ và người đang có bệnh mãn tính. Tinh dầu luôn pha loãng trước khi bôi và không uống.",
+"De inhoud bestaat uit samenvattingen in eigen woorden (vertaald uit de Vietnamese versie), met veiligheidsopmerkingen van de app; ze vervangen geen diagnose of advies van een arts. Ook kruiden en etherische oliën hebben bijwerkingen — lees de waarschuwingen goed en wees voorzichtig bij zwangerschap, jonge kinderen en chronische ziekten. Verdun etherische olie altijd voordat u het op de huid smeert, en neem het niet in."
+],
+[
+"Đổi ngôn ngữ",
+"Taal wijzigen"
+],
+[
+"Ví dụ: ho, sốt, chảy mũi, nghẹt mũi…",
+"Bijvoorbeeld: hoest, koorts, loopneus, verstopte neus…"
+],
+[
+"Gõ tên hoặc nhu cầu: mất ngủ, cảm cúm, lọc không khí…",
+"Naam of behoefte: slecht slapen, griep, lucht zuiveren…"
+],
+[
+"Tên cây hoặc bệnh: gừng, cơm cháy, ho, mất ngủ…",
+"Plant of klacht: gember, vlier, hoest, slapeloosheid…"
+],
+[
+"Dễ",
+"Makkelijk"
+],
+[
+"Vừa",
+"Gemiddeld"
+],
+[
+"Khó",
+"Moeilijk"
+],
+[
+"Cách dễ làm",
+"Makkelijke middelen"
+],
+[
+"Cách mức vừa",
+"Middelen van gemiddeld niveau"
+],
+[
+"Cách khó hơn",
+"Moeilijkere middelen"
+],
+[
+"Nguyên liệu dễ kiếm, làm nhanh tại nhà.",
+"Ingrediënten makkelijk te krijgen, snel thuis te maken."
+],
+[
+"Cần mua thêm thảo dược, tinh dầu hoặc cần đun nấu, pha chế.",
+"U moet kruiden of oliën kopen, of iets koken of mengen."
+],
+[
+"Cây khó kiếm ở Việt Nam, cách làm cầu kỳ hoặc cần thận trọng cao.",
+"Moeilijk verkrijgbare (wilde) planten, een ingewikkelde bereiding of grote voorzichtigheid nodig."
+],
+[
+"Nguyên liệu dễ kiếm",
+"Makkelijk te krijgen"
+],
+[
+"Cần mua thêm",
+"Moet u kopen"
+],
+[
+"Cây hoang dã, khó kiếm ở VN",
+"Wilde plant, moeilijk te krijgen"
+],
+[
+"Làm nhanh",
+"Snel klaar"
+],
+[
+"Cần pha chế, đun nấu",
+"Mengen of koken nodig"
+],
+[
+"Pha chế lâu, cầu kỳ",
+"Lange, ingewikkelde bereiding"
+],
+[
+"Dễ kiếm, làm nhanh",
+"Makkelijk en snel"
+],
+[
+"Cần mua thêm hoặc pha chế",
+"Kopen of mengen nodig"
+],
+[
+"Khó kiếm hoặc cầu kỳ",
+"Moeilijk te krijgen of ingewikkeld"
+],
+[
+"Tóm tắt nhanh từ nhiều sách",
+"Snel overzicht uit meerdere boeken"
+],
+[
+", tr. ",
+", p. "
+],
+[
+"⚠️ Có độc tính, cần thận trọng",
+"⚠️ Giftig, wees voorzichtig"
+],
+[
+"Ho",
+"Hoest"
+],
+[
+"Sốt",
+"Koorts"
+],
+[
+"Chảy mũi",
+"Loopneus"
+],
+[
+"Nghẹt mũi",
+"Verstopte neus"
+],
+[
+"Đau họng",
+"Keelpijn"
+],
+[
+"Cảm cúm",
+"Griep"
+],
+[
+"Viêm xoang",
+"Bijholteontsteking"
+],
+[
+"Đau đầu",
+"Hoofdpijn"
+],
+[
+"Mất ngủ",
+"Slapeloosheid"
+],
+[
+"Đau bụng",
+"Buikpijn"
+],
+[
+"Tiêu chảy",
+"Diarree"
+],
+[
+"Táo bón",
+"Verstopping"
+],
+[
+"Ợ chua",
+"Maagzuur"
+],
+[
+"Buồn nôn",
+"Misselijkheid"
+],
+[
+"Căng thẳng",
+"Stress"
+],
+[
+"Đau khớp",
+"Gewrichtspijn"
+],
+[
+"Bỏng",
+"Brandwond"
+],
+[
+"Vết thương",
+"Wond"
+],
+[
+"Ngứa",
+"Jeuk"
+],
+[
+"Dị ứng",
+"Allergie"
+],
+[
+"Gần đây: ",
+"Recent: "
+],
+[
+"<div class=\"empty\">Chưa nhận ra triệu chứng.<br>Thử gõ “ho”, “sốt”, “đau họng”, hoặc tên cây như “gừng”.</div>",
+"<div class=\"empty\">Klacht niet herkend.<br>Probeer “hoest”, “koorts”, “keelpijn” of een plantnaam zoals “gember”.</div>"
+],
+[
+"<div class=\"alert\"><b>Cần đi khám ngay nếu có:</b><ul>",
+"<div class=\"alert\"><b>Ga direct naar een arts (of bel 112) bij:</b><ul>"
+],
+[
+"<div class=\"wbox\"><b>⚠️ Lưu ý</b>",
+"<div class=\"wbox\"><b>⚠️ Let op</b>"
+],
+[
+"<div class=\"src\">Nguồn: ",
+"<div class=\"src\">Bron: "
+],
+[
+"<div class=\"full\"><b>Toàn bộ mục trong sách:</b>",
+"<div class=\"full\"><b>Volledige tekst uit het boek:</b>"
+],
+[
+"<button class=\"fullbtn\">Xem toàn bộ mục “",
+"<button class=\"fullbtn\">Toon het hele onderdeel “"
+],
+[
+"” trong sách</button>",
+"” uit het boek</button>"
+],
+[
+"<button class=\"copy\">📋 Sao chép cách làm</button></div>",
+"<button class=\"copy\">📋 Bereiding kopiëren</button></div>"
+],
+[
+"<div class=\"empty\">Chưa có bài thuốc nào cho “",
+"<div class=\"empty\">Nog geen middelen voor “"
+],
+[
+"” trong các bản tóm tắt.</div>",
+"” in de samenvattingen.</div>"
+],
+[
+"<h2>Cách chữa: ",
+"<h2>Behandeling: "
+],
+[
+"</h2><p class=\"sub\">Sắp xếp từ dễ đến khó. Bấm vào một cách để xem chi tiết cách làm; có nút sao chép để lưu lại hoặc gửi cho người thân.</p>",
+"</h2><p class=\"sub\">Gesorteerd van makkelijk naar moeilijk. Tik op een middel voor de volledige bereiding; met de kopieerknop kunt u het bewaren of naar familie sturen.</p>"
+],
+[
+"\">+ Hiện thêm ",
+"\">+ Toon nog "
+],
+[
+" cách mức ",
+" middelen van niveau "
+],
+[
+"\">Xem thêm ",
+"\">Toon nog "
+],
+[
+" cách ",
+" middelen "
+],
+[
+"\">Ẩn mức ",
+"\">Verberg niveau "
+],
+[
+"\\n\\nLưu ý:\\n",
+"\\n\\nLet op:\\n"
+],
+[
+"\\n\\nNguồn: ",
+"\\n\\nBron: "
+],
+[
+"\\n— Thảo Dược Chữa Bệnh (chỉ để tham khảo, không thay thế thầy thuốc)",
+"\\n— Geneeskrachtige Kruiden (alleen ter informatie, vervangt geen arts)"
+],
+[
+"✓ Đã sao chép",
+"✓ Gekopieerd"
+],
+[
+"📋 Sao chép cách làm",
+"📋 Bereiding kopiëren"
+],
+[
+"Không sao chép được — hãy bôi đen để copy",
+"Kopiëren lukt niet — selecteer de tekst om te kopiëren"
+],
+[
+"\"><button class=\"libhead\" title=\"Bấm để thu gọn\"><h3>",
+"\"><button class=\"libhead\" title=\"Tik om in te klappen\"><h3>"
+],
+[
+" · tr. ",
+" · p. "
+],
+[
+"<button class=\"libfold\">Thu gọn ▲</button></div>",
+"<button class=\"libfold\">Inklappen ▲</button></div>"
+],
+[
+" <small>· tr. ",
+" <small>· p. "
+],
+[
+"<span class=\"flag\" title=\"Có lưu ý an toàn\">▲</span>",
+"<span class=\"flag\" title=\"Met veiligheidswaarschuwing\">▲</span>"
+],
+[
+"Riêng loại này, khi bôi lên da dùng <b>tối đa khoảng ",
+"Voor deze olie op de huid: <b>maximaal ongeveer "
+],
+[
+" giọt cho mỗi 30 ml dầu nền</b> (sách ghi mức tối đa ",
+" druppels per 30 ml basisolie</b> (het boek noemt maximaal "
+],
+[
+"<b>Không bôi lên da trước khi ra nắng</b> — chờ ít nhất 12 giờ, nếu không da có thể bỏng nắng nặng.",
+"<b>Niet op de huid gebruiken vlak voordat u de zon in gaat</b> — wacht minstens 12 uur, anders kan de huid ernstig verbranden."
+],
+[
+"<b>Không dùng khi mang thai.</b>",
+"<b>Niet gebruiken tijdens de zwangerschap.</b>"
+],
+[
+"<b>Không dùng khi cho con bú.</b>",
+"<b>Niet gebruiken tijdens de borstvoeding.</b>"
+],
+[
+"<b>Không dùng cho trẻ nhỏ</b> hoặc không bôi gần mặt trẻ — xem phần lưu ý bên dưới.",
+"<b>Niet gebruiken bij jonge kinderen</b> of niet bij hun gezicht aanbrengen — zie de waarschuwingen hieronder."
+],
+[
+"<b>Không cho loại này vào bồn tắm</b> ở dạng nguyên chất.",
+"<b>Deze olie niet onverdund in bad doen</b>."
+],
+[
+"Dễ gây kích ứng da — thử một ít ở cổ tay trước, pha loãng hơn mức thường.",
+"Kan de huid irriteren — test eerst een beetje op de pols en verdun sterker dan normaal."
+],
+[
+"<h4>Cách dùng đơn giản</h4><ul class=\\\"how\\\">",
+"<h4>Eenvoudig gebruik</h4><ul class=\\\"how\\\">"
+],
+[
+"<div class=\"card oildet\"><button class=\"oilclose\" aria-label=\"Đóng\">×</button>",
+"<div class=\"card oildet\"><button class=\"oilclose\" aria-label=\"Sluiten\">×</button>"
+],
+[
+"\" alt=\"Cây ",
+"\" alt=\"Plant "
+],
+[
+"ảnh: Wikimedia Commons</a></figcaption></figure>",
+"foto: Wikimedia Commons</a></figcaption></figure>"
+],
+[
+"<h4>Dùng cho bệnh gì</h4><p style=\\\"margin:0\\\">",
+"<h4>Waarvoor te gebruiken</h4><p style=\\\"margin:0\\\">"
+],
+[
+"<h4>Lưu ý an toàn</h4><div class=\\\"safe",
+"<h4>Veiligheid</h4><div class=\\\"safe"
+],
+[
+"<p><b>Chống chỉ định:</b> ",
+"<p><b>Contra-indicaties:</b> "
+],
+[
+"<p><b>Nguy cơ:</b> ",
+"<p><b>Risico’s:</b> "
+],
+[
+"<p><b>Mức tối đa khi bôi lên da:</b> ",
+"<p><b>Maximaal op de huid:</b> "
+],
+[
+"<p><b>Ghi chú của app:</b> ",
+"<p><b>Opmerking van de app:</b> "
+],
+[
+"><summary>Công thức phối nhiều loại với nhau (",
+"><summary>Mengsels met andere oliën ("
+],
+[
+"<p class=\"sub\" style=\"margin:8px 0 10px\">Đây là các công thức trong sách, dành cho người muốn tự pha. ",
+"<p class=\"sub\" style=\"margin:8px 0 10px\">Dit zijn de mengsels uit de boeken, voor wie zelf wil mengen. "
+],
+[
+"<b>Các con số là số giọt</b> của từng loại khi trộn chung thành một lọ hỗn hợp — ví dụ ",
+"<b>De getallen zijn aantallen druppels</b> van elke olie die u samen in één flesje doet — bijvoorbeeld "
+],
+[
+"“an tức hương 10 + tiêu đen 5 + phong lữ 15” nghĩa là nhỏ 10 giọt an tức hương, 5 giọt tiêu đen và ",
+"“benzoë 10 + zwarte peper 5 + geranium 15” betekent: 10 druppels benzoë, 5 druppels zwarte peper en "
+],
+[
+"15 giọt phong lữ vào cùng một lọ. Hỗn hợp đó <b>chưa dùng ngay được</b>: lấy 2–5 giọt hỗn hợp pha vào ",
+"15 druppels geranium samen in één flesje. Dat mengsel is <b>nog niet klaar voor gebruik</b>: meng 2–5 druppels ervan met "
+],
+[
+"1 thìa cà phê dầu nền để xoa, hoặc 3–5 giọt cho một bát nước xông. Không cần pha đủ các loại — ",
+"1 theelepel basisolie om in te masseren, of gebruik 3–5 druppels in een kom heet water om te stomen. U hoeft niet alle oliën te mengen — "
+],
+[
+"dùng một mình loại này theo cách ở trên vẫn được.</p>",
+"deze olie alleen gebruiken zoals hierboven beschreven kan ook.</p>"
+],
+[
+"(^|[^a-zà-ỹđ])",
+"(^|[^a-zà-ỹđ])"
+],
+[
+"(?![a-zà-ỹđ])",
+"(?![a-zà-ỹđ])"
+],
+[
+"<div class=\"empty\" style=\"grid-column:1/-1\">Không thấy tinh dầu nào. Thử tên khác.</div>",
+"<div class=\"empty\" style=\"grid-column:1/-1\">Geen olie gevonden. Probeer een andere naam.</div>"
+],
+[
+"<button class=\"omore\" id=\"omore2\" style=\"grid-column:1/-1\">Xem thêm ",
+"<button class=\"omore\" id=\"omore2\" style=\"grid-column:1/-1\">Toon nog "
+],
+[
+" loại ít liên quan hơn</button>",
+" minder passende oliën</button>"
+],
+[
+"Hiểu là: <b>",
+"Begrepen als: <b>"
+],
+[
+" loại phù hợp, loại hợp nhất xếp trước.",
+" passende oliën, de beste eerst."
+],
+[
+" loại khớp với “",
+" oliën gevonden voor “"
+],
+[
+"Chưa tìm thấy. Thử gõ: mất ngủ, cảm cúm, nghẹt mũi, trầm cảm, lọc không khí, tập trung, mệt mỏi, đau đầu…",
+"Niets gevonden. Probeer: slapeloosheid, griep, verstopte neus, somberheid, lucht zuiveren, concentratie, vermoeidheid, hoofdpijn…"
+],
+[
+" loại tinh dầu, tóm tắt từ Worwood và Essential Oil Safety ",
+" etherische oliën, samengevat uit Worwood en Essential Oil Safety "
+],
+[
+"(Tisserand & Young). ▲ = có lưu ý an toàn cần đọc trước khi dùng. Lưu ý chung ở cuối trang.",
+"(Tisserand & Young). ▲ = lees eerst de veiligheidswaarschuwing. Algemene waarschuwing onderaan de pagina."
+],
+[
+"<option value=\"\">Tất cả sách (",
+"<option value=\"\">Alle boeken ("
+],
+[
+" mục)</option>",
+" onderdelen)</option>"
+],
+[
+" sách đã có bản tóm tắt tiếng Việt · ",
+" boeken met een Nederlandse samenvatting · "
+],
+[
+" mục. Bấm vào tên để xem.",
+" onderdelen. Tik op een titel om te lezen."
+],
+[
+" mục có “",
+" onderdelen met “"
+],
+[
+"<div class=\"empty\">Không thấy mục nào. Thử tên khác (có dấu hoặc không dấu).</div>",
+"<div class=\"empty\">Niets gevonden. Probeer een andere naam.</div>"
+],
+[
+"Đang tải…",
+"Laden…"
+],
+[
+"Trình duyệt quá cũ — hãy cập nhật",
+"Browser te oud — werk hem bij"
+],
+[
+"Lỗi tải dữ liệu — tải lại trang",
+"Fout bij laden — vernieuw de pagina"
+]
+]
+}

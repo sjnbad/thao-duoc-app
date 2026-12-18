@@ -42,9 +42,10 @@ NUM = re.compile(r"\d+(?:[.,]\d+)?")
 
 def nums(ln, emerg=None):
     out = []
-    for n in NUM.findall(ln):
-        n = n.replace(".", ",")
-        if emerg and n in emerg:
+    for m in NUM.finditer(ln):
+        n = m.group(0).replace(".", ",")
+        # số cấp cứu (115 → 112), nhưng "115 g", "115–140 g" là khối lượng thì giữ nguyên
+        if emerg and n in emerg and not re.match(r"\s*(g\b|–|-)", ln[m.end():]):
             n = emerg[n]
         out.append(n)
     return Counter(out)

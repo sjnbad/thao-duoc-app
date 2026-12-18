@@ -903,7 +903,9 @@ function main(G) {
       var nv = Q.acc
         ? (n.indexOf(Q.acc) === 0 || n.indexOf(" " + Q.acc) >= 0 || (" " + Q.acc + " ").indexOf(" " + n + " ") >= 0)
         : ((pre ? o._NV.indexOf(" " + nq) >= 0 : o._NV.indexOf(" " + nq + " ") >= 0) || (" " + nq + " ").indexOf(o._NV) >= 0);
-      var ne = !Q.acc && (nq.length >= 4 ? o._NE.indexOf(" " + nq) >= 0 : o._NE.indexOf(" " + nq + " ") >= 0);
+      // cả câu chỉ là một nhu cầu ("ho") thì không so tên tiếng Anh ("Ho wood"); "ho wood" vẫn ra
+      var ne = !Q.acc && (Q.rest || !Q.intents.length) &&
+        (nq.length >= 4 ? o._NE.indexOf(" " + nq) >= 0 : o._NE.indexOf(" " + nq + " ") >= 0);
       if (nv || ne) s += 1000;
     }
     o._b = Q.intents.map(function (x) {   // điểm thô từng nhu cầu; oilRender chuẩn hoá theo loại mạnh nhất

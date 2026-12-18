@@ -523,7 +523,17 @@ def build_lang(lang, books, out_vi, payload_vi):
     chữ lấy từ i18n/<lang>/. Cuốn nào chưa dịch thì tạm giữ chữ tiếng Việt (in cảnh báo)."""
     LD = os.path.join(ROOT, "i18n", lang)
     sdir = os.path.join(LD, "summaries")
-    done = {slug for slug, _ in BOOKS if glob.glob(os.path.join(sdir, slug, "*.md"))}
+    # chỉ dùng bản dịch của cuốn đã dịch ĐỦ mọi file; cuốn dịch dở thì tạm giữ tiếng Việt
+    done, partial = set(), []
+    for slug, _ in BOOKS:
+        vi_files = sorted(os.path.basename(p) for p in glob.glob(os.path.join(ROOT, "summaries", slug, "*.md")))
+        have = [f for f in vi_files if os.path.exists(os.path.join(sdir, slug, f))]
+        if have and len(have) == len(vi_files):
+            done.add(slug)
+        elif have:
+            partial.append(f"{slug} {len(have)}/{len(vi_files)}")
+    if partial:
+        print(f"[{lang}] đang dịch dở (tạm dùng tiếng Việt): " + ", ".join(partial))
     tb, TE = read_lib(sdir, only=done)
     # gom mục bản dịch theo cuốn để ghép theo thứ tự
     by_book = {}

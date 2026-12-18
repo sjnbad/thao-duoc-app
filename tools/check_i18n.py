@@ -76,7 +76,11 @@ def check_file(vi_path, tr_path, lang):
         yy = y
         for mi, mname in enumerate(M.get("months", [])):
             yy = re.sub(r"\b" + mname + r"\b", " %d " % (mi + 1), yy, flags=re.I)
-        nx, ny = nums(x, M["emerg"]), nums(yy)
+        xs, ys = x, yy
+        if kind(x) == "h2":   # số trang đã so riêng ở trên — bỏ khỏi phép so con số (tr. 113–115 không phải số cấp cứu)
+            xs = re.sub(r"—\s+(?:tr|p)\.\s*[\d–\-, ]+\s*$", "", xs)
+            ys = re.sub(r"—\s+(?:tr|p)\.\s*[\d–\-, ]+\s*$", "", ys)
+        nx, ny = nums(xs, M["emerg"]), nums(ys)
         if nx != ny:
             lost = nx - ny
             extra = ny - nx

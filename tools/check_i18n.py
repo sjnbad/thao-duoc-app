@@ -17,6 +17,8 @@ MARK = {  # dấu hiệu bắt buộc giữ: tiếng Việt -> bản dịch
     "nl": {"app": ("Ghi chú của app", "Opmerking van de app"),
            "tip": ("Gợi ý thực hành (không có trong sách)", "Praktische tip (niet uit het boek)"),
            "emerg": {"115": "112"}, "page": "p.",
+           # số chỉ có ở bản Hà Lan (đường dây 113 Zelfmoordpreventie: 113 hoặc 0800-0113)
+           "extra_ok": {"113", "0800", "0113"},
            # "tháng 5" có số, "mei" thì không: đổi tên tháng ra số trước khi so con số
            "months": ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus",
                       "september", "oktober", "november", "december"]},
@@ -72,19 +74,22 @@ def check_file(vi_path, tr_path, lang):
         if " — tr. " in y:
             errs.append(f"dòng {i}: còn “tr.” (bản dịch dùng “{M['page']}”)")
         yy = y
-        for i, mname in enumerate(M.get("months", [])):
-            yy = re.sub(r"\b" + mname + r"\b", " %d " % (i + 1), yy, flags=re.I)
+        for mi, mname in enumerate(M.get("months", [])):
+            yy = re.sub(r"\b" + mname + r"\b", " %d " % (mi + 1), yy, flags=re.I)
         nx, ny = nums(x, M["emerg"]), nums(yy)
         if nx != ny:
             lost = nx - ny
             extra = ny - nx
+            for k in M.get("extra_ok", ()):
+                extra.pop(k, None)
+        if nx != ny and (lost or extra):
             errs.append(f"dòng {i}: con số lệch" + (f" — thiếu {dict(lost)}" if lost else "")
                         + (f" — thừa {dict(extra)}" if extra else "") + f" | {y[:80]}")
         for key in ("app", "tip"):
             if (M[key][0] in x) != (M[key][1] in y):
                 errs.append(f"dòng {i}: thiếu dấu “{M[key][1]}”")
         # chữ còn dấu tiếng Việt: chỉ được phép nếu là tên riêng chép y nguyên từ dòng tiếng Việt
-        left = [w for w in re.findall(r"[\wÀ-ỹ]+", y) if re.search(r"[ạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹđĐ]", w)
+        left = [w for w in re.findall(r"[\wÀ-ỹ]+", y) if re.search(r"[ăâêôơưàìòùỳãĩõũỹạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỵỷđĐ]", w, re.I)
                 and w not in x]
         if left:
             errs.append(f"dòng {i}: còn chữ tiếng Việt {left[:4]} | {y[:70]}")

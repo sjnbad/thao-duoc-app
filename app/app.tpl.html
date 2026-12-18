@@ -850,13 +850,22 @@ function main(G) {
     if (o._U === undefined) {
       o._U = " | " + ofold(o.u).split(/[,;.]/).map(function (s) { return s.replace(/[^a-z0-9]+/g, " ").trim(); })
         .filter(Boolean).join(" | ") + " | ";
-      o._T = " | " + (o.tg || "").split("|").join(" | ") + " | ";
+      o._Ua = " | " + String(o.u).replace(/<[^>]+>/g, " ").split(/[,;.]/).map(oacc).filter(Boolean).join(" | ") + " | ";
+      var tg = (o.tg || "").split("|");
+      o._T = " | " + tg.map(onorm).join(" | ") + " | ";
+      o._Ta = " | " + tg.map(oacc).join(" | ") + " | ";
       o._NV = " " + onorm(o.n) + " ";
       o._NE = " " + onorm((o.e || "") + " " + (o.l || "") + " " + (o.al || "")) + " ";
     }
   }
+  function oacc(s) { return String(s).toLowerCase().normalize("NFC").replace(/[^0-9a-zà-ỹđ]+/g, " ").trim(); }
   function oHas(hay, m) {
     return m.charAt(0) === "=" ? hay.indexOf(" | " + m.slice(1) + " | ") >= 0 : hay.indexOf(" " + m + " ") >= 0;
+  }
+  // chữ một âm tiết dễ lẫn khi bỏ dấu (ho/hô, lạnh/lành…): so trên chữ CÓ dấu
+  function oHasW(o, k, m) {
+    var ex = m.charAt(0) === "=", w = ex ? m.slice(1) : m, g = w.indexOf(" ") < 0 && (OS.guard || {})[w];
+    return g ? oHas(o["_" + k + "a"], (ex ? "=" : "") + g) : oHas(o["_" + k], m);
   }
   function oCut(q, p) { return q.replace(new RegExp(" " + p + "(?= )", "g"), " "); }
   function oilQuery(raw) {
@@ -901,8 +910,8 @@ function main(G) {
       var b = 0;
       x.m.forEach(function (m, k) {      // từ đứng đầu danh sách là trọng tâm, nặng ký hơn
         var w = k < 2 ? 3 : k < 5 ? 2 : 1;
-        if (oHas(o._U, m)) b += 4 * w;
-        if (oHas(o._T, m)) b += 2 * w;     // nhãn công thức trong sách
+        if (oHasW(o, "U", m)) b += 4 * w;
+        if (oHasW(o, "T", m)) b += 2 * w;  // nhãn công thức trong sách
       });
       return b;
     });

@@ -333,7 +333,7 @@ def oil_tags(oil, out, books):
                     continue
                 m = re.match(r"\s*<(?:b|strong)>(.*?)</(?:b|strong)>", fr)
                 for tag in (e[2], m.group(1) if m else ""):
-                    f = fold(plain(tag))
+                    f = re.sub(r"[^\w]+", " ", unicodedata.normalize("NFC", plain(tag).lower())).strip()
                     if f and f not in tags:
                         tags.append(f)
     return "|".join(tags)

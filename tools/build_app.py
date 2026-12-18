@@ -305,6 +305,40 @@ def oil_recipes(oil, out, books):
     return hits
 
 
+def fold(s):
+    """Bỏ dấu, chữ thường, chỉ giữ chữ-số và khoảng trắng — để so khớp khi tìm kiếm."""
+    s = s.lower().replace("đ", "d")
+    s = "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")
+    return re.sub(r"[^a-z0-9]+", " ", s).strip()
+
+
+def oil_tags(oil, out, books):
+    """Nhãn công dụng cho ô tìm kiếm: tiêu đề mục + nhãn đầu dòng của MỌI dòng trong thư viện
+    có nhắc loại tinh dầu này (kể cả dòng không ghi số giọt, vd. "Xông và khuếch tán: …")."""
+    names = [n for n in (oil.get("v"), oil.get("e")) if n and len(n) >= 3]
+    if not names:
+        return ""
+    rx = re.compile(r"(?<![0-9A-Za-zÀ-ỹ])(?:" + "|".join(re.escape(n) for n in names) +
+                    r")(?![0-9A-Za-zÀ-ỹ])", re.I)
+    tags = []
+    for e in out:
+        slug = books[e[0]]["s"]
+        # Tisserand là hồ sơ an toàn (không phải công dụng); chương 20 Worwood đã có trong o["u"]
+        if slug in NO_OPTION_BOOKS or slug == "tisserand" or e[1].startswith("Chương 20"):
+            continue
+        for li in e[6]:
+            for fr in li.split("<br>"):
+                t = plain(fr)
+                if not rx.search(t) or not (slug == "worwood" or "tinh dầu" in t.lower()):
+                    continue
+                m = re.match(r"\s*<(?:b|strong)>(.*?)</(?:b|strong)>", fr)
+                for tag in (e[2], m.group(1) if m else ""):
+                    f = fold(plain(tag))
+                    if f and f not in tags:
+                        tags.append(f)
+    return "|".join(tags)
+
+
 # Cách dùng gọn cho người mới: rút từ bảng 2 của Worwood, ghi rõ liều và lượng nước/dầu.
 QUICK_METHODS = [
     ["Xông hơi (bát nước nóng)", "3–5 giọt vào bát nước vừa sôi (khoảng 0,5 lít). Trùm khăn kín đầu, "
@@ -359,6 +393,7 @@ def build_oils(out, books):
                 o.update(d)
                 break
         o["r"] = oil_recipes(o, out, books)
+        o["tg"] = oil_tags(o, out, books)
         for k in ("u", "c", "a"):
             if o.get(k):
                 o[k] = md2html(o[k])
@@ -383,7 +418,7 @@ def build_oils(out, books):
         for k in ("v", "e", "c", "a", "f"):
             if not o.get(k):
                 o.pop(k, None)
-    oils.sort(key=lambda x: x["n"].lower())
+    oils.sort(key=lambda x: (fold(x["n"]), x["n"].lower()))   # thứ tự chữ cái kiểu Việt: "Đàn hương" cạnh chữ D
     return oils
 
 
@@ -410,7 +445,8 @@ def main():
     payload = {"lib": {"books": [{"t": b["t"]} for b in books], "E": out},
                "guide": guide["guide"], "gbooks": guide["books"], "redflag": guide["redflag"],
                "lex": lex["lex"], "herbs": lex["herbs"],
-               "oils": oils, "omethods": read_methods(), "oquick": QUICK_METHODS}
+               "oils": oils, "omethods": read_methods(), "oquick": QUICK_METHODS,
+               "osearch": json.load(open(os.path.join(DATA, "oil_search.json"), encoding="utf-8"))}
     raw = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     c = zlib.compressobj(9, zlib.DEFLATED, -15)
     z = c.compress(raw) + c.flush()

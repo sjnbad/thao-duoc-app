@@ -130,7 +130,9 @@ details summary{cursor:pointer;color:var(--green2);font-size:14px}
 .rxbox summary{cursor:pointer;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
 .oildet .rx{border-left:2px solid var(--line);padding:2px 0 2px 10px;margin:6px 0;font-size:15px}
 .oildet .rx b{color:var(--green);font-weight:600}
-.onote{margin-top:12px;font-size:14px}
+.onotice{display:block;background:var(--clay-soft);border-radius:10px;padding:8px 10px;margin:0 0 8px;color:var(--ink)}
+.omore{border:1px dashed var(--line);background:transparent;color:var(--green2);border-radius:12px;padding:12px;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.onote{margin:14px 0 0;font-size:14px}
 .onote a{color:inherit}
 .safe.oral{background:var(--leaf);border:1px solid var(--green2)}
 .safe{background:var(--leaf);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:15px}
@@ -200,12 +202,8 @@ details summary{cursor:pointer;color:var(--green2);font-size:14px}
 <div id="pane-oil" class="hidden">
 <div class="card">
   <label class="lbl" for="oq">Bấm vào một loại tinh dầu để xem công dụng và cách dùng</label>
-  <input id="oq" class="libin" placeholder="Lọc theo tên hoặc công dụng: oải hương, ho, mất ngủ…" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <input id="oq" class="libin" placeholder="Gõ tên hoặc nhu cầu: mất ngủ, cảm cúm, lọc không khí…" autocomplete="off" autocapitalize="off" spellcheck="false">
   <p class="sub" style="margin:10px 0 0" id="ostat"></p>
-  <div class="safe warn onote">
-    <p><b>Lưu ý chung cho mọi loại tinh dầu:</b> không uống tinh dầu nguyên chất, không nhỏ dưới lưỡi, không bôi nguyên chất lên da. Tinh dầu đậm đặc gấp hàng chục lần cây tươi; uống thẳng có thể làm bỏng niêm mạc, một số loại hại gan, thận.</p>
-    <p>Chỉ uống sản phẩm <b>có nhãn ghi rõ dùng được đường uống</b>, đúng liều trên nhãn — hiện app ghi nhận một loại: <a href="#" class="olink" data-oil="Oregano"><b>Oreganol P73</b> (xem ở ô Oregano)</a>. Cuốn của Dr. Axe trong thư viện có ghi uống 1–2 giọt vài loại, nhưng sách an toàn tinh dầu (Tisserand) chỉ để việc uống cho người có chuyên môn hướng dẫn.</p>
-  </div>
 </div>
 <div id="odet"></div>
 <div class="oilgrid" id="ogrid"></div>
@@ -215,6 +213,10 @@ details summary{cursor:pointer;color:var(--green2);font-size:14px}
     <ul id="omlist" style="margin:0;padding-left:18px"></ul>
   </details>
 </div>
+<div class="safe warn onote">
+    <p><b>Lưu ý chung cho mọi loại tinh dầu:</b> không uống tinh dầu nguyên chất, không nhỏ dưới lưỡi, không bôi nguyên chất lên da. Tinh dầu đậm đặc gấp hàng chục lần cây tươi; uống thẳng có thể làm bỏng niêm mạc, một số loại hại gan, thận.</p>
+    <p>Chỉ uống sản phẩm <b>có nhãn ghi rõ dùng được đường uống</b>, đúng liều trên nhãn — hiện app ghi nhận một loại: <a href="#" class="olink" data-oil="Oregano"><b>Oreganol P73</b> (xem ở ô Oregano)</a>. Cuốn của Dr. Axe trong thư viện có ghi uống 1–2 giọt vài loại, nhưng sách an toàn tinh dầu (Tisserand) chỉ để việc uống cho người có chuyên môn hướng dẫn.</p>
+  </div>
 </div>
 
 <div id="pane-lib" class="hidden">
@@ -815,18 +817,133 @@ function main(G) {
     }
     return h + "</div>";
   }
+  // ---- Tìm kiếm theo nhu cầu: hiểu "chống trầm cảm", "phòng cảm cúm", "lọc không khí"… ----
+  var OS = G.osearch || { pre: [], stop: [], intents: [] }, OINT = null;
+  function onorm(s) { return ofold(s).replace(/[^a-z0-9]+/g, " ").trim(); }
+  function oilIntents() {
+    if (OINT) return OINT;
+    var ids = {};
+    OINT = OS.intents.map(function (x) { ids[x.id] = 1; return { id: x.id, label: x.label, q: x.q, m: x.m }; });
+    (G.lex || []).forEach(function (c) {           // từ điển triệu chứng của tab 1
+      if (ids[c.id]) return;
+      var w = c.vi.split("/").concat(c.alias || []);
+      OINT.push({ id: c.id, label: c.vi, q: w, m: w });
+    });
+    OINT.forEach(function (x) {
+      x.q = x.q.map(onorm).filter(Boolean);
+      x.m = x.m.map(function (s) { return s.charAt(0) === "=" ? "=" + onorm(s.slice(1)) : onorm(s); })
+        .filter(function (s) { return s && s !== "="; });
+    });
+    return OINT;
+  }
+  function oilHay(o) {
+    if (o._U === undefined) {
+      o._U = " | " + ofold(o.u).split(/[,;.]/).map(function (s) { return s.replace(/[^a-z0-9]+/g, " ").trim(); })
+        .filter(Boolean).join(" | ") + " | ";
+      o._T = " | " + (o.tg || "").split("|").join(" | ") + " | ";
+      o._NV = " " + onorm(o.n) + " ";
+      o._NE = " " + onorm((o.e || "") + " " + (o.l || "") + " " + (o.al || "")) + " ";
+    }
+  }
+  function oHas(hay, m) {
+    return m.charAt(0) === "=" ? hay.indexOf(" | " + m.slice(1) + " | ") >= 0 : hay.indexOf(" " + m + " ") >= 0;
+  }
+  function oCut(q, p) { return q.replace(new RegExp(" " + p + "(?= )", "g"), " "); }
+  function oilQuery(raw) {
+    var q = " " + onorm(raw) + " ", hit = [], cand = [], notes = [];
+    var lo = raw.toLowerCase().normalize("NFC"), accd = /[^\u0000-\u007f]/.test(raw);
+    function guardOK(p) {                   // gõ có dấu: "muối" không phải "muỗi", "trị" không phải "trĩ"
+      var g = (OS.guard || {})[p];
+      return !accd || !g || new RegExp("(^|[^a-zà-ỹđ])" + g + "(?![a-zà-ỹđ])").test(lo);
+    }
+    (OS.notes || []).forEach(function (nt) {
+      nt.q.forEach(function (p) { if (q.indexOf(" " + p + " ") >= 0) { if (notes.indexOf(nt.msg) < 0) notes.push(nt.msg); q = oCut(q, p); } });
+    });
+    (OS.pre || []).forEach(function (s) { q = oCut(q, s); });
+    var nameQ = q.replace(/\s+/g, " ").trim();
+    oilIntents().forEach(function (x) { x.q.forEach(function (p) { cand.push([p, x]); }); });
+    cand.sort(function (a, b) { return b[0].length - a[0].length; });
+    cand.forEach(function (c) {
+      if (q.indexOf(" " + c[0] + " ") >= 0 && guardOK(c[0])) { if (hit.indexOf(c[1]) < 0) hit.push(c[1]); q = oCut(q, c[0]); }
+    });
+    if (/(^|[^a-zà-ỹđ])cảm(?![a-zà-ỹđ])/.test(lo) && !/trầm cảm|cảm (xúc|giác|thấy|ơn|nhận|hứng|tình)/.test(lo)) {
+      var cold = oilIntents().filter(function (x) { return x.id === "cold"; })[0];
+      if (cold && hit.indexOf(cold) < 0) hit.push(cold);
+      q = oCut(q, "cam");
+    }
+    (OS.stop || []).slice().sort(function (a, b) { return b.length - a.length; })
+      .forEach(function (s) { q = oCut(q, s); });
+    // tên có dấu thì so có dấu, để "cảm" không ra "cam ngọt"
+    var acc = /[^\u0000-\u007f]/.test(raw) ? raw.toLowerCase().normalize("NFC").replace(/tinh dầu/g, " ").replace(/\s+/g, " ").trim() : "";
+    return { intents: hit, rest: q.replace(/\s+/g, " ").trim(), nameQ: nameQ, acc: acc, notes: notes };
+  }
+  function oilScore(o, Q) {
+    oilHay(o);
+    var s = 0, n = o.n.toLowerCase(), nq = Q.nameQ, pre = nq.length >= 4 || (!Q.intents.length && nq.length >= 3);
+    if (nq) {
+      var nv = Q.acc
+        ? (n.indexOf(Q.acc) === 0 || n.indexOf(" " + Q.acc) >= 0 || (" " + Q.acc + " ").indexOf(" " + n + " ") >= 0)
+        : ((pre ? o._NV.indexOf(" " + nq) >= 0 : o._NV.indexOf(" " + nq + " ") >= 0) || (" " + nq + " ").indexOf(o._NV) >= 0);
+      var ne = !Q.acc && (nq.length >= 4 ? o._NE.indexOf(" " + nq) >= 0 : o._NE.indexOf(" " + nq + " ") >= 0);
+      if (nv || ne) s += 1000;
+    }
+    Q.intents.forEach(function (x) {
+      var b = 0;
+      x.m.forEach(function (m, k) {      // từ đứng đầu danh sách là trọng tâm, nặng ký hơn
+        var w = k < 2 ? 3 : k < 5 ? 2 : 1;
+        if (oHas(o._U, m)) b += 4 * w;
+        if (oHas(o._T, m)) b += w;
+      });
+      s += Math.min(b, 40);
+    });
+    if (Q.rest) {
+      if (oHas(o._U, Q.rest)) s += 12;
+      else if (oHas(o._T, Q.rest)) s += 4;
+      else {
+        var w = Q.rest.split(" ");
+        if (w.length > 1 && w.every(function (x) { return x.length > 1 && (oHas(o._U, x) || oHas(o._T, x)); })) s += 3;
+      }
+    }
+    return s;
+  }
   function oilRender() {
-    var q = ofold($("oq").value.trim()), list = OILS.map(function (o, i) { return [o, i]; });
-    if (q) list = list.filter(function (x) { return ofold(x[0].n + " " + (x[0].e || "") + " " + (x[0].l || "") + " " + (x[0].al || "") + " " + x[0].u).indexOf(q) >= 0; });
-    $("ogrid").innerHTML = list.length ? list.map(function (x) { return oilBox(x[0], x[1]); }).join("")
-      : '<div class="empty" style="grid-column:1/-1">Không thấy tinh dầu nào. Thử tên khác.</div>';
-    $("ostat").textContent = q ? list.length + " loại khớp với “" + $("oq").value.trim() + "”."
-      : OILS.length + " loại tinh dầu, tóm tắt từ Worwood và Essential Oil Safety (Tisserand & Young). ▲ = có lưu ý an toàn cần đọc trước khi dùng.";
+    var raw = $("oq").value.trim(), list = OILS.map(function (o, i) { return [o, i, 0]; }), Q = null;
+    if (raw) {
+      Q = oilQuery(raw);
+      list.forEach(function (x) { x[2] = oilScore(x[0], Q); });
+      list = list.filter(function (x) { return x[2] > 0; })
+        .sort(function (a, b) { return b[2] - a[2] || a[1] - b[1]; });
+      if (list.length && list[0][2] >= 1000 && !Q.intents.length)       // gõ tên: chỉ hiện tên khớp
+        list = list.filter(function (x) { return x[2] >= 1000; });
+      if (!list.length && Q.notes.length && !Q.intents.length && !Q.rest) { // chỉ có dòng nhắc an toàn
+        list = OILS.map(function (o, i) { return [o, i, 0]; }); Q.only = true;
+      }
+    }
+    var more = [];
+    if (Q && Q.intents.length && list.length > 12) {
+      var top = list[0][2] % 1000, cut = Math.max(8, top * 0.45);
+      var k = list.findIndex(function (x) { return x[2] < 1000 && x[2] < cut; });
+      if (k > 0 && k < list.length) { more = list.slice(k); if (!oilAll) list = list.slice(0, k); }
+    }
+    $("ogrid").innerHTML = (list.length ? list.map(function (x) { return oilBox(x[0], x[1]); }).join("")
+      : '<div class="empty" style="grid-column:1/-1">Không thấy tinh dầu nào. Thử tên khác.</div>') +
+      (more.length && !oilAll ? '<button class="omore" id="omore2" style="grid-column:1/-1">Xem thêm ' + more.length +
+        " loại ít liên quan hơn</button>" : "");
+    if (raw) {
+      var st = Q.notes.map(function (m) { return '<span class="onotice">' + esc(m) + "</span>"; }).join("");
+      if (list.length && !Q.only) st += Q.intents.length
+        ? "Hiểu là: <b>" + Q.intents.map(function (x) { return esc(x.label); }).join("</b> + <b>") + "</b> — " +
+          list.length + " loại phù hợp, loại hợp nhất xếp trước."
+        : list.length + " loại khớp với “" + esc(raw) + "”.";
+      else if (!list.length) st += "Chưa tìm thấy. Thử gõ: mất ngủ, cảm cúm, nghẹt mũi, trầm cảm, lọc không khí, tập trung, mệt mỏi, đau đầu…";
+      $("ostat").innerHTML = st;
+    } else $("ostat").textContent = OILS.length + " loại tinh dầu, tóm tắt từ Worwood và Essential Oil Safety " +
+      "(Tisserand & Young). ▲ = có lưu ý an toàn cần đọc trước khi dùng. Lưu ý chung ở cuối trang.";
     $("odet").innerHTML = oilOpen >= 0 ? oilDetail(oilOpen) : "";
   }
   function oilsInit() {
     $("omlist").innerHTML = OMETH.map(function (m) { return "<li>" + m + "</li>"; }).join("");
-    var ot; $("oq").addEventListener("input", function () { clearTimeout(ot); ot = setTimeout(function () { oilOpen = -1; oilRender(); }, 180); });
+    var ot; $("oq").addEventListener("input", function () { clearTimeout(ot); ot = setTimeout(function () { oilOpen = -1; oilAll = false; oilRender(); }, 180); });
     $("pane-oil").addEventListener("click", function (e) {
       var a = e.target.closest(".olink"); if (!a) return;
       e.preventDefault();
@@ -835,6 +952,7 @@ function main(G) {
       $("odet").scrollIntoView({ behavior: "smooth", block: "start" });
     });
     $("ogrid").addEventListener("click", function (e) {
+      if (e.target.closest("#omore2")) { oilAll = true; oilRender(); return; }
       var b = e.target.closest(".oilbox"); if (!b) return;
       var i = +b.dataset.o; oilOpen = (oilOpen === i ? -1 : i); oilAll = false; oilRender();
       if (oilOpen >= 0) $("odet").scrollIntoView({ behavior: "smooth", block: "start" });

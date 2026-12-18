@@ -1,0 +1,768 @@
+{
+"An tức hương": {
+"n": "Benzoë",
+"u": "slijm, bronchitis, hoest, verkoudheid, littekens, stress, emotionele crisis",
+"c": "[huidtest]",
+"h": "huidallergie (laag risico)"
+},
+"Bạc hà": {
+"n": "Pepermunt",
+"u": "hoofdpijn, migraine, slechte spijsvertering, misselijkheid, koliek, winderigheid, darmontsteking, prikkelbare darm, verstopte bijholtes, spierpijn, spierblessures, ischias, verstuiking, reuma, menstruatiepijn, zenuwpijn, uitputting, lusteloosheid",
+"c": "[niet bij zwangerschap], [niet bij borstvoeding]; <strong>niet onverdund in bad of onder de douche gebruiken</strong>",
+"h": "kan de galproductie verhogen; neurotoxisch; irritatie van slijmvliezen (laag risico)",
+"k": "hartritmestoornissen, G6PD-deficiëntie. Niet op of bij het gezicht van baby's en jonge kinderen aanbrengen",
+"a": "niet bij het gezicht van kinderen onder 6 jaar gebruiken.",
+"al": "munt"
+},
+"Bạc hà lục": {
+"n": "Groene munt",
+"u": "koliek, slechte spijsvertering, misselijkheid, winderigheid, maagpijn, zenuwpijn, rugpijn, spierpijn, migraine door spanning, geestelijke vermoeidheid",
+"c": "geen contra-indicaties bekend. <em>Milder dan pepermunt.</em>",
+"h": "huidallergie (laag risico); irritatie van slijmvliezen (laag risico)"
+},
+"Bách": {
+"n": "Cipres",
+"u": "spataderen, vochtophoping, aambeien, zware vermoeide benen, oedeem, reuma, menstruatiepijn, vermoeidheid in de overgang, opvliegers, cellulite, droge hoest, kramp van de luchtwegen, astma",
+"c": "niet langdurig gebruiken; [niet bij zwangerschap], [niet bij borstvoeding]",
+"h": "kan huidallergie geven als de olie geoxideerd is"
+},
+"Bạch đậu khấu": {
+"n": "Kardemom",
+"u": "slechte spijsvertering, darmkrampen, winderigheid, misselijkheid, migraine door de maag, verstopping, prikkelbare darm, spierkramp, verstopte luchtwegen, geestelijke vermoeidheid; versterkend",
+"c": "geen contra-indicaties bekend",
+"h": "oliën met veel 1,8-cineol kunnen bij jonge kinderen het centrale zenuwstelsel en de ademhaling verstoren",
+"k": "niet op of bij het gezicht van baby's en jonge kinderen aanbrengen"
+},
+"Bạch dương ngọt": {
+"n": "Zoete berk",
+"u": "spierpijn, reuma, artritis, rugpijn, zenuwpijn, oedeem",
+"c": "[wisselwerking met medicijnen]; <strong>niet aanbevolen voor leken</strong>; niet gebruiken bij zwangerschap of borstvoeding",
+"h": "wisselwerking met medicijnen; remt de bloedstolling; giftig; kan aangeboren afwijkingen veroorzaken",
+"k": "gebruik van bloedverdunners, kort voor of na een grote operatie, hemofilie en andere bloedingsstoornissen (zie de groep \"bloedverdunnend\"). Zwangerschap, borstvoeding. In geen enkele vorm bij kinderen gebruiken. Niet bij mensen die gevoelig zijn voor salicylaten (komt vaak voor bij kinderen met ADHD)",
+"a": "bevat veel methylsalicylaat — gevaarlijk bij inslikken, altijd buiten bereik van kinderen houden; mensen met een aspirine-allergie vermijden het.",
+"d": "2,5%"
+},
+"Bài hương decumbens": {
+"n": "Hysop decumbens",
+"u": "hoest, verkoudheid, griep, bronchitis, slijm, astma, blauwe plekken, wonden, artritis, reuma, spierpijn, slechte spijsvertering",
+"c": "[niet bij zwangerschap], [niet bij borstvoeding]",
+"a": "dit is een milde hysop; gewone hysop (Hyssopus officinalis) kan stuipen veroorzaken — vermijden bij epilepsie."
+},
+"Bưởi": {
+"n": "Grapefruit",
+"u": "vermoeide en zwakke spieren, cellulite, migraine, hoofdpijn, vochtophoping, prikkelbare darm, ontgifting, lichamelijke en geestelijke uitputting, depressie, stress",
+"c": "[wisselwerking met medicijnen]; licht lichtgevoelig — niet aanbrengen vlak voordat u de zon in gaat",
+"h": "fototoxisch (laag risico); kan huidallergie geven als de olie geoxideerd is",
+"k": "bij gebruik boven het maximum: de huid 12 uur niet blootstellen aan zon of zonnebank",
+"d": "4% (volgens IFRA)"
+},
+"Cam bergamot": {
+"n": "Bergamot",
+"u": "infecties, koorts, slechte spijsvertering, blaasontsteking, wonden, acne, koortslip, depressie, stress, slapeloosheid, angst, herstel na ziekte",
+"c": "[lichtgevoelig] — <strong>bergamot FCF</strong> maakt niet lichtgevoelig",
+"h": "fototoxisch (gemiddeld risico); kan in de zon huidkanker bevorderen",
+"k": "bij gebruik boven het maximum: de huid 12 uur niet blootstellen aan zon of zonnebank",
+"d": "0,4% (om fototoxiciteit te voorkomen)"
+},
+"Cẩm chướng": {
+"n": "Anjer",
+"u": "stress, slapeloosheid, een onrustig hoofd, eenzaamheid, moeite met het uiten van gevoelens; ontspanning",
+"c": "geen contra-indicaties bekend"
+},
+"Cam ngọt": {
+"n": "Zoete sinaasappel",
+"u": "angst, verstopping, darmkrampen, vochtophoping, ontgifting, zware benen, cellulite, slapeloosheid, depressie, stress, herstel na ziekte",
+"c": "geen contra-indicaties bekend. <em>Mild, geschikt voor kinderen.</em>",
+"h": "kan huidallergie geven als de olie geoxideerd is"
+},
+"Cam tùng": {
+"n": "Nardus",
+"u": "slapeloosheid, menstruatiestoornissen, spierkramp, zenuwpijn, ischias, rijpere huid, uitslag, netelroos, angst; kalmerend",
+"c": "geen contra-indicaties bekend"
+},
+"Chanh": {
+"n": "Citroen",
+"u": "slechte spijsvertering, gebrek aan eetlust, ontgifting, cellulite, luchtwegen, griep, keelpijn, strottenhoofdontsteking, spataderen, aambeien, acne, huidinfecties, koortslip, abcessen, uitputting, vermoeidheid, angst en depressie, slechte concentratie",
+"c": "koudgeperste citroen [lichtgevoelig] (gedestilleerde niet); [huidtest]",
+"h": "kan huidallergie geven als de olie geoxideerd is"
+},
+"Chanh roi": {
+"n": "Citroenverbena",
+"u": "spijsverteringsklachten door stress, buikpijn, spierkramp, prikkelbare darm, slapeloosheid, stress, depressie, nerveuze astma, angst, rusteloosheid",
+"c": "[lichtgevoelig], [huidtest]",
+"h": "huidallergie (gemiddeld risico)"
+},
+"Chanh xanh": {
+"n": "Limoen",
+"u": "slechte spijsvertering, gebrek aan eetlust, ontgifting, cellulite, zware pijnlijke benen, keelontsteking, amandelontsteking, luchtwegen, griep, lusteloosheid, chronische vermoeidheid, darmwormen",
+"c": "koudgeperste limoen [lichtgevoelig] (gedestilleerde niet)",
+"h": "kan huidallergie geven als de olie geoxideerd is"
+},
+"Chanh yuzu": {
+"n": "Yuzu",
+"u": "versterkend, maagkrampen door stress, cellulite, zenuwpijn, griep, verkoudheid, herstel na virusinfecties, huidklachten door stress, angst, zenuwuitputting",
+"c": "kan irriteren, [huidtest]",
+"h": "kan huidallergie geven als de olie geoxideerd is",
+"a": "koudgeperste yuzu kan lichtgevoelig maken."
+},
+"Cistus": {
+"n": "Cistus (labdanum)",
+"u": "virusinfecties, griep, luchtwegen, gewrichtspijn, spierpijn, snijwonden, acne, <strong>bloeding stelpen</strong>, littekens, stress",
+"c": "[niet bij zwangerschap]",
+"h": "kan huidallergie geven als de olie geoxideerd is"
+},
+"Cỏ hương bài": {
+"n": "Vetiver",
+"u": "stressklachten, spanning, spierkramp en spierpijn, menstruatiepijn, premenstrueel syndroom, rusteloosheid, rusteloze benen, werkverslaving, uitputting, prikkelbaarheid, depressie",
+"c": "geen contra-indicaties bekend",
+"h": "kan isoeugenol bevatten"
+},
+"Cỏ thi": {
+"n": "Duizendblad",
+"u": "reuma, artritis, ontstekingen, spierblessures, menstruatiepijn, wonden, littekens",
+"c": "[wisselwerking met medicijnen], [huidtest]",
+"h": "wisselwerking met medicijnen; licht neurotoxisch",
+"a": "voorzichtig bij allergie voor composieten."
+},
+"Cỏ xạ hương": {
+"n": "Tijm",
+"u": "bacteriële en virusinfecties van de huid, luchtweginfecties, slijm, bronchitis, spierkramp, natte wonden, koortslip, chronische vermoeidheid, geestelijke vermoeidheid",
+"c": "niet langdurig gebruiken; kan irriteren, [huidtest]; [niet bij zwangerschap]",
+"h": "wisselwerking met medicijnen; kan de bloedstolling remmen; huidirritatie (laag risico); irritatie van slijmvliezen (gemiddeld risico)",
+"a": "het thymoltype is heel sterk — niet bij kinderen gebruiken; voor kinderen tijm linalool."
+},
+"Cỏ xạ hương linalol": {
+"n": "Tijm linalool",
+"u": "griep, hoest, verkoudheid, bronchitis, bijholteontsteking, neusslijmvliesontsteking, strottenhoofdontsteking, keelontsteking, vastzittend slijm, bacteriële en virusinfecties van de huid, slechte doorbloeding, koude handen en voeten, gevoelloosheid, spierpijn, peesontsteking, artritis, reuma, acne, wratten, lusteloosheid, slechte concentratie",
+"c": "geen contra-indicaties bekend. <em>Milde tijmsoort.</em>"
+},
+"Copaiba": {
+"n": "Copaiba",
+"u": "bronchitis, keelontsteking, amandelontsteking, spataderen, aambeien, urineweginfecties, darmkrampen, H. pylori, spierpijn, ontstoken huid, huidschimmel, nagelschimmel",
+"c": "geen contra-indicaties bekend"
+},
+"Cúc bất tử": {
+"n": "Strobloem (helichrysum)",
+"u": "pijnstillend, <strong>blauwe plekken</strong>, wonden, hoest, verstopte luchtwegen, neusslijmvliesontsteking, buikpijn, spierkramp, reuma, artritis, carpaal tunnelsyndroom, peesontsteking, oedeem, spataderen, aambeien, zweren, acne, eczeem, psoriasis",
+"c": "niet langdurig gebruiken; [niet bij zwangerschap]",
+"h": "huidirritatie (gemiddeld risico)",
+"a": "werkt bloedverdunnend — wie bloedverdunners gebruikt of een operatie krijgt, overlegt eerst met de arts."
+},
+"Cúc Đức": {
+"n": "Duitse kamille",
+"u": "pijnstillend, ontstekingsremmend, koorts, reuma, spierkramp, zenuwpijn, endometriose, menstruatiepijn, maagpijn, ontstoken of geïnfecteerde huid, wonden, psoriasis, eczeem, acne, wintertenen",
+"c": "geen contra-indicaties bekend",
+"h": "wisselwerking met medicijnen",
+"a": "bij allergie voor composieten eerst een huidtest doen."
+},
+"Cúc La Mã": {
+"n": "Roomse kamille",
+"u": "spierkramp, reuma, menstruatiepijn, uitslag, acne, eczeem, psoriasis, geïrriteerde huid, zonnebrand, doorkomende tandjes, slapeloosheid, angst, depressie, insectenbeten",
+"c": "geen contra-indicaties bekend"
+},
+"Cúc Maroc": {
+"n": "Marokkaanse kamille",
+"u": "spierkramp, menstruatiepijn, darmkrampen, hoofdpijn, prikkelbaarheid, angst",
+"c": "geen contra-indicaties bekend",
+"h": "wisselwerking met medicijnen"
+},
+"Cúc vạn thọ Pháp": {
+"n": "Tagetes",
+"u": "voetschimmel, enkels, eelt, parasieten, hardnekkige schimmel",
+"c": "[lichtgevoelig], [huidtest], [niet bij zwangerschap], [niet bij borstvoeding]",
+"h": "fototoxisch",
+"k": "bij gebruik boven het maximum: de huid 12 uur niet blootstellen aan zon of zonnebank",
+"d": "0,01% (zie de regelgeving, IFRA)"
+},
+"Damiana": {
+"n": "Damiana",
+"u": "slijm, geïrriteerde luchtwegen, menstruatiepijn, overgang, hoofdpijn, seksuele zwakte, weinig zin in seks, zenuwzwakte",
+"c": "[niet bij zwangerschap], [niet bij borstvoeding]",
+"h": "kan estragol bevatten",
+"d": "30% (EU: geen limiet; IFRA: 2,5%)"
+},
+"Đàn hương": {
+"n": "Sandelhout",
+"u": "hoest, keelontsteking, urineweginfecties, blaasontsteking, vaginale infecties, zware benen, littekens, slapeloosheid, angst, zenuwuitputting, depressie",
+"c": "geen contra-indicaties bekend",
+"h": "zelden, maar heeft wel eens huidreacties gegeven"
+},
+"Đàn hương Thái Bình Dương": {
+"n": "Pacifisch sandelhout",
+"u": "slapeloosheid, stress, baarmoederkrampen, depressie, angst",
+"c": "geen contra-indicaties bekend"
+},
+"Davana": {
+"n": "Davana",
+"u": "bacteriële infecties, verstopte luchtwegen, hoest, verkoudheid, griep, gespannen maag, slechte spijsvertering, misselijkheid, menstruatiepijn, overgang, zwakte, angst, prikkelbaarheid",
+"c": "[niet bij zwangerschap]"
+},
+"Elemi": {
+"n": "Elemi",
+"u": "luchtweginfecties, chronische hoest, slijm, luchtwegklachten door stress, vermoeide spieren, bacteriële huidinfecties, wonden, vermoeidheid; kalmerend",
+"c": "geen contra-indicaties bekend",
+"h": "kan methyleugenol bevatten; kan huidallergie geven als de olie geoxideerd is",
+"d": "geen limiet (EU: 0,07%; IFRA: 0,13%)"
+},
+"Fragonia": {
+"n": "Fragonia",
+"u": "luchtwegen, bronchitis, slijm, verstopte bijholtes, verkoudheid, bacteriële en schimmelinfecties, huidinfecties, acne, spierpijn en spierontsteking",
+"c": "geen contra-indicaties bekend",
+"h": "kan huidallergie geven als de olie geoxideerd is"
+},
+"Galbanum": {
+"n": "Galbanum",
+"u": "huidinfecties, huidontsteking, acne, wonden, littekens, bronchitis, hoest, kortademigheid, ontstoken spieren, reumatoïde artritis, slechte spijsvertering, stressklachten",
+"c": "geen contra-indicaties bekend",
+"h": "kan huidallergie geven als de olie geoxideerd is"
+},
+"Gỗ đàn hương Tây Ấn": {
+"n": "Amyris (West-Indisch sandelhout)",
+"u": "hoest, benauwde borst, rusteloosheid, stress; ontspanning; huidverzorging",
+"c": "geen contra-indicaties bekend"
+},
+"Gỗ hồng": {
+"n": "Rozenhout",
+"u": "luchtweginfecties, amandelontsteking, hoest, hoofdpijn door stress, herstel na ziekte, acne, eczeem, psoriasis, littekens, insectenbeten, depressie, angst; versterkend",
+"c": "geen contra-indicaties bekend. <em>(Rozenhout wordt overmatig gekapt — u kunt ho-hout als vervanging gebruiken.)</em>"
+},
+"Gỗ long não linalol": {
+"n": "Ho-hout (kamferboom linalool)",
+"u": "griep, verkoudheid, koude rillingen, bacteriële en virusinfecties van de luchtwegen, menstruatiepijn, vaginale infecties, huidparasieten, wonden, eczeem, acne, stress, angst",
+"c": "geen contra-indicaties bekend"
+},
+"Gừng": {
+"n": "Gember",
+"u": "botbreuken, reuma, artritis, vermoeide en zwakke spieren, gevoelloosheid, menstruatiepijn, maag- en darmkrampen, slechte spijsvertering, winderigheid, prikkelbare darm, verstopping, misselijkheid, wagenziekte, verkoudheid, koude rillingen, griep, verstopte bijholtes, chronisch slijm, stimuleert de doorbloeding, syndroom van Raynaud, koude handen en voeten, uitputting",
+"c": "geen contra-indicaties bekend"
+},
+"Hạt bạch chỉ châu Âu": {
+"n": "Engelwortelzaad",
+"u": "menstruatiestoornissen, hoest, verkoudheid, koorts, slechte spijsvertering, winderigheid, angst; kalmerend",
+"c": "geen contra-indicaties bekend"
+},
+"Hạt cà rốt": {
+"n": "Wortelzaad",
+"u": "artritis, reuma, slechte spijsvertering, vochtophoping, urineweginfecties, ontgifting, eczeem, zweren, psoriasis, acne",
+"c": "[niet bij zwangerschap], [niet bij borstvoeding]",
+"h": "kan de zwangerschap beïnvloeden",
+"k": "zwangerschap, borstvoeding"
+},
+"Hạt cần tây": {
+"n": "Selderijzaad",
+"u": "spataderen, zware benen, verstopping, aambeien, ontgifting, spijsverteringsklachten door stress, depressie",
+"c": "geen contra-indicaties bekend",
+"h": "kan huidallergie geven als de olie geoxideerd is"
+},
+"Hạt carum": {
+"n": "Karwij",
+"u": "spijsverteringsklachten, koliek, winderigheid, prikkelbare darm, darmontsteking, allergische rinitis, bronchitis, hoest",
+"c": "geen contra-indicaties bekend",
+"h": "kan huidallergie geven als de olie geoxideerd is"
+},
+"Hạt mùi": {
+"n": "Korianderzaad",
+"u": "slechte spijsvertering, winderigheid, opgeblazen buik, prikkelbare darm, ontgifting, spanning, vermoeide spieren, geestelijke en emotionele vermoeidheid",
+"c": "geen contra-indicaties bekend"
+},
+"Hạt thì là": {
+"n": "Dillezaad",
+"u": "koliek, slechte spijsvertering, winderigheid, maag- en darmkrampen, prikkelbare darm, verstopping, ontgifting, hoofdpijn, gespannen maag, menstruatiepijn",
+"c": "[wisselwerking met medicijnen]",
+"h": "wisselwerking met medicijnen; kan huidallergie geven als de olie geoxideerd is"
+},
+"Hoa bia": {
+"n": "Hop",
+"u": "zenuwpijn, blauwe plekken, menstruatiestoornissen, overgang, slapeloosheid, hoest, astma door stress, spijsverteringsklachten door stress, spanning",
+"c": "[niet bij zwangerschap], [niet bij borstvoeding]"
+},
+"Hoa cam đắng": {
+"n": "Neroli (oranjebloesem)",
+"u": "slapeloosheid, herstel na ziekte, slechte spijsvertering, buikkrampen, stressklachten, littekens, huidvernieuwing, acne, striae, angst in de overgang, depressie, emotionele uitputting",
+"c": "geen contra-indicaties bekend"
+},
+"Hoa đoạn": {
+"n": "Lindebloesem",
+"u": "zenuwspanning, spierkramp, slapeloosheid, emotionele crisis, angst; kalmerend",
+"c": "[niet bij zwangerschap]"
+},
+"Hoa huệ": {
+"n": "Tuberoos",
+"u": "spierkramp, stressklachten, lichamelijke spanning, slapeloosheid, rusteloosheid, prikkelbaarheid, angst, depressie",
+"c": "[huidtest], [niet bij zwangerschap], [niet bij borstvoeding]",
+"h": "kan methyleugenol bevatten; huidallergie (gemiddeld risico)"
+},
+"Hoa mộc lan": {
+"n": "Magnoliabloesem",
+"u": "littekens, wonden, spierpijn, buikpijn, darmkrampen, angst door vrees, slapeloosheid, moeite met uiten, depressie",
+"c": "geen contra-indicaties bekend"
+},
+"Hoắc hương": {
+"n": "Patchoeli",
+"u": "schimmel, huidparasieten, ringworm, schurft, mijten, infecties van de hoofdhuid, probleemhuid, zweren, abcessen, snijwonden; verjaagt insecten; premenstrueel syndroom, depressie, stemmingswisselingen, prikkelbaarheid",
+"c": "geen contra-indicaties bekend",
+"h": "wisselwerking met medicijnen; kan de bloedstolling remmen"
+},
+"Hồi": {
+"n": "Anijs",
+"u": "hoest, bronchitis, slijm, winderigheid, darmkrampen, hoofdpijn door de spijsvertering",
+"c": "[huidtest], [niet bij zwangerschap], [niet bij borstvoeding]",
+"h": "mogelijk kankerverwekkend (door estragol); beïnvloedt de voortplantingshormonen; kan de bloedstolling remmen",
+"k": "zwangerschap, borstvoeding, endometriose, oestrogeenafhankelijke kanker, kinderen onder 5 jaar",
+"d": "2,4% (EU: geen limiet; IFRA: 0,2%)"
+},
+"Hồng": {
+"n": "Roos (absolue)",
+"u": "onvruchtbaarheid, menstruatiestoornissen, endometriose, menstruatiepijn, doorbloeding, depressie, angst, fobieën, spanning, littekens",
+"c": "geen contra-indicaties bekend"
+},
+"Hồng otto": {
+"n": "Roos otto",
+"u": "vrouwelijke voortplantingsklachten, onvruchtbaarheid, onregelmatige menstruatie, endometriose, menstruatiepijn, doorbloeding, acne, uitgedroogde huid, littekens, vroegtijdige huidveroudering, depressie, angst, spanning",
+"c": "geen contra-indicaties bekend"
+},
+"Húng quế Ấn Độ": {
+"n": "Tulsi (heilige basilicum)",
+"u": "spierkramp, luchtwegen, blaasontsteking, parasieten, hoofdpijn, vermoeidheid",
+"c": "[huidtest]; niet in bad gebruiken; altijd verdunnen; [niet bij zwangerschap], [niet bij borstvoeding]",
+"h": "kan methyleugenol bevatten; wisselwerking met medicijnen; kan de bloedstolling remmen; huidallergie (gemiddeld risico); irritatie van slijmvliezen (laag risico)"
+},
+"Húng quế linalol": {
+"n": "Basilicum linalool",
+"u": "spierkramp, luchtwegen, menstruatiepijn, hoofdpijn, darmkrampen, misselijkheid, blaasontsteking, vermoeidheid, stress",
+"c": "[niet bij zwangerschap]"
+},
+"Húng quế ngọt": {
+"n": "Zoete basilicum",
+"u": "spierkramp, reuma, slechte spijsvertering, misselijkheid, menstruatiepijn, hoofdpijn, uitputting",
+"c": "[huidtest]; niet in bad gebruiken; altijd verdunnen; [niet bij zwangerschap], [niet bij borstvoeding]"
+},
+"Húng savory mùa đông": {
+"n": "Winterbonenkruid",
+"u": "virusinfecties, bacteriële infecties, luchtweginfecties, bronchitis, schimmel, spier- en botpijn, slechte spijsvertering, wonden, abcessen",
+"c": "zoals zomerbonenkruid",
+"al": "bonenkruid"
+},
+"Húng savory mùa hè": {
+"n": "Zomerbonenkruid",
+"u": "luchtweginfecties, slijm, griep, spierpijn, schimmel, insectenbeten",
+"c": "kan de huid irriteren, [huidtest]; [niet bij zwangerschap], [niet bij borstvoeding], [wisselwerking met medicijnen]",
+"al": "bonenkruid"
+},
+"Hương thảo": {
+"n": "Rozemarijn",
+"u": "spierpijn, reuma, artritis, zwakke spieren, spierblessures, hoofdpijn, migraine, maagklachten, luchtwegen, verstopte bijholtes, vochtophoping, zware benen, oedeem, cellulite, ontgifting, <strong>beter geheugen</strong>, zwakte, acne, steenpuisten, abcessen, roos, haaruitval",
+"c": "[niet bij zwangerschap]",
+"h": "kan neurotoxisch zijn (door kamfer)",
+"k": "niet op of bij het gezicht van baby's en jonge kinderen aanbrengen",
+"a": "vermijden bij epilepsie of onbehandelde hoge bloeddruk; niet bij het gezicht van jonge kinderen gebruiken."
+},
+"Khuynh diệp bạc hà": {
+"n": "Pepermunteucalyptus",
+"u": "luchtweginfecties, bijholteontsteking, hoofdpijn door de bijholtes, griep, koorts, migraine, reuma, spierpijn, kramp in de benen, menstruatiepijn, zenuwpijn, cellulite, hoofdluis, vermoeidheid, acne",
+"c": "[huidtest], [niet bij zwangerschap], [niet bij borstvoeding]",
+"h": "oliën met veel 1,8-cineol kunnen bij jonge kinderen het centrale zenuwstelsel en de ademhaling verstoren",
+"k": "niet op of bij het gezicht van baby's en kinderen onder 10 jaar aanbrengen"
+},
+"Khuynh diệp chanh": {
+"n": "Citroeneucalyptus",
+"u": "spierblessures, huidschimmel, bacteriële huidinfecties, zweren, wonden, luchtwegen, astma, koorts, candida, insectenbeten; <strong>verjaagt insecten</strong>",
+"c": "geen contra-indicaties bekend",
+"al": "eucalyptus citriodora"
+},
+"Khuynh diệp globulus": {
+"n": "Eucalyptus globulus",
+"u": "luchtweginfecties, bronchitis, koorts, slijm, bijholteontsteking, spierpijn, reuma, artritis, urineweginfecties, parasieten",
+"c": "ouderen en herstellende zieken kunnen beter eucalyptus radiata gebruiken; [niet bij zwangerschap], [niet bij borstvoeding]",
+"a": "niet bij het gezicht van jonge kinderen gebruiken."
+},
+"Khuynh diệp radiata": {
+"n": "Eucalyptus radiata",
+"u": "luchtweginfecties, bronchitis, slijm, bijholteontsteking, neusslijmvliesontsteking, verkoudheid, griep, koorts, astma, reuma, spierpijn, zenuwpijn, buikpijn, menstruatiepijn, hoofdpijn, vermoeidheid; insectensteken",
+"c": "geen contra-indicaties bekend. <em>Dit is de mildste eucalyptus.</em>"
+},
+"Kinh giới ngọt": {
+"n": "Marjolein",
+"u": "spierontspanning, spierkramp, spierpijn, pijn, gevoelloosheid, stijfheid, buikpijn, menstruatiepijn, overgang, blauwe plekken, hoofdpijn, spijsverteringsklachten, verstopping, prikkelbare darm, slapeloosheid, angst",
+"c": "geen contra-indicaties bekend"
+},
+"Lá cam đắng": {
+"n": "Petitgrain (blad van bittere sinaasappel)",
+"u": "stressklachten, zenuw- en spierkramp, pijn, <strong>hoge bloeddruk</strong>, astma door spanning, slapeloosheid, depressie, zwakte, prikkelbaarheid",
+"c": "geen contra-indicaties bekend"
+},
+"Lá quế": {
+"n": "Kaneelblad",
+"u": "bacteriële, virus-, parasitaire en schimmelinfecties, darm- en luchtweginfecties, koorts, griep, spierpijn, reuma, koude handen en voeten, zwakte, vermoeidheid",
+"c": "[wisselwerking met medicijnen], [huidtest]",
+"h": "wisselwerking met medicijnen; kan de bloedstolling remmen; kan safrol bevatten; huidallergie (gemiddeld risico); irritatie van slijmvliezen (laag risico)"
+},
+"Lá violet": {
+"n": "Viooltjesblad",
+"u": "vochtophoping, oedeem, cellulite, acne door stress, vroegtijdig verouderde huid, blauwe plekken, pijnlijke branderige huid, zenuwuitputting",
+"c": "geen contra-indicaties bekend"
+},
+"Linh sam bạc": {
+"n": "Zilverspar",
+"u": "slijm, bijholteontsteking, bronchitis, droge hoest, reuma, spierpijn, lichte koorts, angst; versterkend",
+"c": "vermijden bij luchtwegaandoeningen"
+},
+"Long não trắng": {
+"n": "Witte kamfer",
+"u": "spierpijn, reuma, blessures, slijmhoest, bronchitis, bijholtes, acne, blauwe plekken; verjaagt insecten",
+"c": "[niet bij zwangerschap], [niet bij borstvoeding]; <strong>geen bruine of gele kamfer gebruiken</strong>",
+"h": "kan huidallergie geven als de olie geoxideerd is",
+"a": "niet voor jonge kinderen en mensen met epilepsie."
+},
+"Màng tang": {
+"n": "Litsea (may chang)",
+"u": "cellulite, maagpijn, slechte spijsvertering, spierpijn, peesontsteking, artritis, reuma, probleemhuid (acne, steenpuisten), doorbloeding, stress; verjaagt insecten",
+"c": "[huidtest], [niet bij zwangerschap]",
+"h": "wisselwerking met medicijnen; kan aangeboren afwijkingen veroorzaken; huidallergie"
+},
+"Manuka": {
+"n": "Manuka",
+"u": "luchtweginfecties, slijm, hoest, griep, huidinfecties, wonden, blauwe plekken, zweren, H. pylori, huidschimmel, voetschimmel, ringworm, mijten, hoofdluis, schurft",
+"c": "geen contra-indicaties bekend"
+},
+"Mimosa": {
+"n": "Mimosa",
+"u": "zenuwspanning, vermoeidheid door stress, depressie, darminfecties, diarree",
+"c": "[niet bij zwangerschap], [niet bij borstvoeding]"
+},
+"Một dược": {
+"n": "Mirre",
+"u": "hoest, slijm, bronchitis, wonden, zweren, eczeem, huidinfecties, ringworm, schurft, insectenbeten, tandvleesaandoeningen, mondzweren, nagelschimmel",
+"c": "[niet bij zwangerschap], [niet bij borstvoeding]",
+"h": "kan schadelijk zijn voor het ongeboren kind (door b-elemeen en furanodieen)",
+"k": "zwangerschap, borstvoeding"
+},
+"Ngải giấm": {
+"n": "Dragon",
+"u": "slechte spijsvertering, winderigheid, darmkrampen, verstopping, misselijkheid, spierkramp, reuma, opgeblazen buik",
+"c": "[wisselwerking met medicijnen]; niet langdurig gebruiken; [huidtest]; [niet bij zwangerschap], [niet bij borstvoeding]",
+"h": "mogelijk kankerverwekkend (door estragol en methyleugenol); remt de bloedstolling",
+"k": "niet innemen"
+},
+"Nghệ": {
+"n": "Kurkuma",
+"u": "spijsverteringsklachten, slechte spijsvertering, maagkrampen, pijn, reuma, reumatoïde artritis",
+"c": "niet langdurig gebruiken; [huidtest], [niet bij zwangerschap], [wisselwerking met medicijnen]"
+},
+"Ngọc lan": {
+"n": "Cananga",
+"u": "doorbloeding, ontstoken huid, uitputting, stress, angst; parfum, huidverzorging",
+"c": "geen contra-indicaties bekend",
+"h": "kan methyleugenol bevatten; huidallergie (gemiddeld risico)"
+},
+"Ngọc lan tây": {
+"n": "Ylang-ylang",
+"u": "<strong>hoge bloeddruk</strong>, doorbloeding, spierkramp, menstruatiepijn, darmkrampen, slapeloosheid, spanning, stress, depressie, uitputting",
+"c": "[huidtest]. <em>Zeer sterke geur — gebruik weinig; te veel kan hoofdpijn en misselijkheid geven.</em>",
+"h": "huidallergie (gemiddeld risico)"
+},
+"Nguyệt quế": {
+"n": "Laurier",
+"u": "griep, reuma, spierpijn, zenuwpijn, candida, luchtwegen, spijsvertering, uitslag, tandinfecties, voetschimmel, vermoeidheid",
+"c": "bij snel allergische reacties: [huidtest]; [niet bij zwangerschap]"
+},
+"Nguyệt quế Tây Ấn": {
+"n": "Bay (West-Indische laurier)",
+"u": "spierpijn, zenuwpijn, artritis, doorbloeding, luchtwegen, spijsvertering",
+"c": "kan de huid irriteren, [huidtest]; voor acute klachten; [niet bij zwangerschap]"
+},
+"Nhài": {
+"n": "Jasmijn",
+"u": "vruchtbaarheid, menstruatiepijn, buikkrampen, spanning, onverschilligheid, vermoeidheid, gebrek aan zelfvertrouwen, minderwaardigheidsgevoel, angst, depressie",
+"c": "geen contra-indicaties bekend",
+"h": "huidallergie (gemiddeld risico)"
+},
+"Nhũ hương": {
+"n": "Wierook",
+"u": "hoest, verkoudheid, bronchitis, astma door spanning, huidinfecties, littekens, wonden, urineweginfecties, geestelijke vermoeidheid, depressie, stress, moeite met uiten",
+"c": "geen contra-indicaties bekend",
+"h": "kan huidallergie geven als de olie geoxideerd is"
+},
+"Nhựa mastic": {
+"n": "Mastiek",
+"u": "luchtwegen, hoest, verkoudheid, artritis, reuma, spataderen, doorbloeding, H. pylori, zweren, wonden, aambeien, zware benen, koude gevoelloze benen, mondhygiëne",
+"c": "geen contra-indicaties bekend",
+"h": "kan methyleugenol bevatten"
+},
+"Nhựa thơm Peru": {
+"n": "Perubalsem",
+"u": "huidaandoeningen, uitslag, wonden, schurft, schimmel, doorligwonden, aambeien, hoest, hoofdluis, roos",
+"c": "[huidtest]",
+"h": "huidallergie (gemiddeld risico)"
+},
+"Nhục đậu khấu": {
+"n": "Nootmuskaat",
+"u": "maag- en darmkrampen, misselijkheid, reuma, artritis, spierpijn, spierblessures, menstruatiepijn, slapeloosheid, rusteloosheid",
+"c": "[wisselwerking met medicijnen], [niet bij zwangerschap], [niet bij borstvoeding]",
+"h": "mogelijk kankerverwekkend (door safrol en methyleugenol); kan bij hoge doses psychoactief werken",
+"a": "hoge doses geven hallucinaties en zijn giftig — alleen kleine hoeveelheden gebruiken."
+},
+"Nụ đinh hương": {
+"n": "Kruidnagel (knop)",
+"u": "pijnstillend, bacteriële infecties, schimmel, wratten, kiespijn, tandvleesaandoeningen, spierpijn, reuma, griep, misselijkheid, winderigheid, schurft, ringworm",
+"c": "niet langdurig gebruiken; <strong>niet onverdund aanbrengen</strong>; [huidtest]; [niet bij zwangerschap]",
+"h": "wisselwerking met medicijnen; kan methyleugenol bevatten; kan de bloedstolling remmen; schadelijk voor het embryo; huidallergie (gemiddeld risico); irritatie van slijmvliezen (gemiddeld risico)",
+"a": "vermijden bij gebruik van bloedverdunners."
+},
+"Nữ lang": {
+"n": "Valeriaan",
+"u": "slapeloosheid, spanning, spanningshoofdpijn, migraine door stress, spierkramp, kramp, rusteloosheid, rusteloze benen, trillen",
+"c": "<strong>vermijden als u kalmeringsmiddelen of antidepressiva gebruikt</strong>; [niet bij zwangerschap], [niet bij borstvoeding]"
+},
+"Oải hương": {
+"n": "Lavendel",
+"u": "ontstekingen, huidinfecties, wonden, snijwonden, schaafwonden, uitslag, jeuk, eczeem en psoriasis door spanning, zonnebrand, <strong>brandwonden</strong>, spierkramp, buikpijn, hoofdpijn, migraine, slapeloosheid, acne, insectenbeten, stress, angst, paniek; verjaagt insecten",
+"c": "geen contra-indicaties bekend. <em>Dit is de veelzijdigste en mildste etherische olie.</em>",
+"h": "huidallergie (gemiddeld risico)"
+},
+"Oải hương lai": {
+"n": "Lavandin",
+"u": "huidinfecties, wonden, menstruatiepijn, spierkramp, spierblessures, migraine, stress, luchtweginfecties, uitslag, acne; pijnstillend",
+"c": "geen contra-indicaties bekend",
+"h": "huidallergie (gemiddeld risico)",
+"al": "lavendel"
+},
+"Oải hương spike": {
+"n": "Spijklavendel",
+"u": "spierpijn, kramp, spierblessures, migraine, slijm, verstopte luchtwegen, hoofdpijn, acne, uitslag, insectenbeten",
+"c": "geen contra-indicaties bekend",
+"h": "kan neurotoxisch zijn (door kamfer)",
+"a": "bevat kamfer — niet voor jonge kinderen, mensen met epilepsie en zwangere vrouwen.",
+"al": "lavendel spica"
+},
+"Oregano": {
+"n": "Oregano",
+"u": "virusinfecties, bacteriële infecties, luchtweginfecties, spierpijn",
+"c": "kan de huid irriteren, [huidtest]; [niet bij zwangerschap], [niet bij borstvoeding], [wisselwerking met medicijnen]",
+"h": "wisselwerking met medicijnen; remt de bloedstolling; schadelijk voor het embryo; huidirritatie (laag risico); irritatie van slijmvliezen (gemiddeld risico)",
+"k": "zwangerschap, borstvoeding",
+"a": "zeer sterk — altijd sterk verdunnen, niet bij kinderen gebruiken.",
+"oral": "<p><b>Uitzondering voor inname: Oreganol P73</b> (van North American Herb &amp; Spice). Dit is <b>geen pure etherische olie</b>: wilde oregano-olie is <b>al verdund in olijfolie</b> en wordt verkocht als voedingssupplement; volgens het etiket mag het worden ingenomen (natuurlijk carvacrol 73%, “Healthy immune support”).</p><p><b>Gebruik volgens het etiket:</b> dagelijks 2 druppels onder de tong of in water/vruchtensap. Zeer heet en scherp — begin met <b>1 druppel</b>. De <i>Super Strength</i>-versie is 3 keer zo sterk als de gewone. Het etiket dat in Europa wordt verkocht vermeldt: voor volwassenen en kinderen boven 12 jaar; niet in de ogen of bij de geslachtsdelen, buiten bereik van jonge kinderen houden.</p><p><b>Niet gebruiken</b> bij zwangerschap of borstvoeding. <b>Overleg eerst met uw arts</b> als u diabetesmedicijnen of bloedverdunners gebruikt, kort voor of na een grote operatie, of bij een maagzweer of een stollingsstoornis (volgens Tisserand).</p><p><b>Een flesje pure oregano-olie</b> (om te stomen of te verdampen) mag u <b>niet innemen</b>, ook geen 1 druppel.</p>"
+},
+"Oregano Hy Lạp": {
+"n": "Griekse oregano",
+"u": "virusinfecties, bacteriële infecties, parasieten, luchtweg- en darminfecties, bronchitis, verkoudheid, griep, reuma, spierpijn, acne, abcessen",
+"c": "[huidtest], [niet bij zwangerschap], [niet bij borstvoeding]",
+"oral": "<p><b>Uitzondering voor inname: Oreganol P73</b> (van North American Herb &amp; Spice). Dit is <b>geen pure etherische olie</b>: wilde oregano-olie is <b>al verdund in olijfolie</b> en wordt verkocht als voedingssupplement; volgens het etiket mag het worden ingenomen (natuurlijk carvacrol 73%, “Healthy immune support”).</p><p><b>Gebruik volgens het etiket:</b> dagelijks 2 druppels onder de tong of in water/vruchtensap. Zeer heet en scherp — begin met <b>1 druppel</b>. De <i>Super Strength</i>-versie is 3 keer zo sterk als de gewone. Het etiket dat in Europa wordt verkocht vermeldt: voor volwassenen en kinderen boven 12 jaar; niet in de ogen of bij de geslachtsdelen, buiten bereik van jonge kinderen houden.</p><p><b>Niet gebruiken</b> bij zwangerschap of borstvoeding. <b>Overleg eerst met uw arts</b> als u diabetesmedicijnen of bloedverdunners gebruikt, kort voor of na een grote operatie, of bij een maagzweer of een stollingsstoornis (volgens Tisserand).</p><p><b>Een flesje pure oregano-olie</b> (om te stomen of te verdampen) mag u <b>niet innemen</b>, ook geen 1 druppel.</p>"
+},
+"Phong lữ": {
+"n": "Geranium",
+"u": "vrouwelijke voortplantingsklachten, menstruatiepijn, onvruchtbaarheid, endometriose, premenstrueel syndroom, overgang, doorbloedingsstoornissen, syndroom van Raynaud, spataderen, aambeien, zenuwpijn, huidklachten door de zenuwen, depressie, vermoeidheid, emotionele crisis, stressklachten",
+"c": "geen contra-indicaties bekend",
+"h": "wisselwerking met medicijnen; huidallergie (laag risico)"
+},
+"Phong lữ Bulgaria": {
+"n": "Bulgaarse geranium (zdravetz)",
+"u": "menstruatiestoornissen, overgang, onvruchtbaarheid, slapeloosheid, depressie, vermoeidheid; geïrriteerde huid, probleemhuid",
+"c": "geen contra-indicaties bekend"
+},
+"Plai": {
+"n": "Plai",
+"u": "artritis, gewrichtspijn, spierpijn, spierblessures, gescheurde gewrichtsbanden, spierkramp, peesontsteking, menstruatiepijn, buikkrampen, darmontsteking",
+"c": "geen contra-indicaties bekend"
+},
+"Quả bách xù": {
+"n": "Jeneverbes",
+"u": "vochtophoping, blaasontsteking, urineweginfecties, opgeblazen buik, menstruatiepijn, zware benen, ontgifting, cellulite, jicht, reuma, artritis, acne, zweren, eczeem, uitputting, chronische vermoeidheid, angst",
+"c": "<strong>vermijden bij nierziekte</strong>; [niet bij zwangerschap]",
+"h": "kan huidallergie geven als de olie geoxideerd is"
+},
+"Quýt": {
+"n": "Mandarijn",
+"u": "slechte spijsvertering, darmkrampen, prikkelbare darm, maagpijn, verstopping, cellulite, slapeloosheid, spanning, prikkelbaarheid, herstel na ziekte, probleemhuid",
+"c": "geen contra-indicaties bekend. <em>Mild, geschikt voor kinderen.</em>",
+"h": "kan huidallergie geven als de olie geoxideerd is"
+},
+"Quýt hồng": {
+"n": "Tangerine",
+"u": "slapeloosheid door stress, zenuwuitputting, lichte spierkramp, cellulite, slechte spijsvertering, winderigheid, verstopping, altijd moe, prikkelbaarheid, neerslachtigheid, angst",
+"c": "geen contra-indicaties bekend",
+"h": "kan huidallergie geven als de olie geoxideerd is"
+},
+"Ravensara": {
+"n": "Ravensara",
+"u": "verkoudheid, griep, bacteriële infecties, virusinfecties, koortslip, <strong>gordelroos</strong>, bronchitis, luchtweginfecties, neusslijmvliesontsteking, bijholteontsteking, spierpijn",
+"c": "[niet bij zwangerschap]",
+"h": "mogelijk kankerverwekkend; kan de bloedstolling remmen",
+"k": "niet innemen",
+"d": "0,1% (EU: geen limiet; IFRA: 0,01%)"
+},
+"Ravintsara": {
+"n": "Ravintsara",
+"u": "bronchitis, verstopte luchtwegen, verkoudheid, bijholteontsteking, neusslijmvliesontsteking, veel slijm, strottenhoofdontsteking, luchtweginfecties, virusinfecties",
+"c": "[niet bij zwangerschap]",
+"a": "bevat veel 1,8-cineol — niet bij het gezicht van jonge kinderen gebruiken."
+},
+"Rễ bạch chỉ châu Âu": {
+"n": "Engelwortel (wortel)",
+"u": "hoest, bijholteontsteking, virusinfecties, reuma, jicht, vermoeidheid, stressklachten",
+"c": "[lichtgevoelig], [niet bij zwangerschap]",
+"h": "fototoxisch",
+"k": "bij gebruik boven het maximum: de huid 12 uur niet blootstellen aan zon of zonnebank",
+"d": "0,8% (om fototoxiciteit te voorkomen)"
+},
+"Rễ ngải tiên": {
+"n": "Gemberlelie",
+"u": "snijwonden, wonden, luchtwegen, slapeloosheid, misselijkheid, hoest, geestelijke vermoeidheid, angst, chronische vermoeidheid",
+"c": "[huidtest]",
+"h": "huidallergie (gemiddeld risico)"
+},
+"Rêu Greenland": {
+"n": "Labradorthee",
+"u": "doorbloedingsstoornissen, ontsteking van weke delen, leveraandoeningen, ontgifting, vochtophoping, oedeem, zwelling, blessures, spierpijn, angst",
+"c": "niet langdurig gebruiken; [huidtest]; [niet bij zwangerschap], [niet bij borstvoeding]"
+},
+"Rosalina": {
+"n": "Rosalina",
+"u": "luchtweginfecties, bijholteontsteking, hoofdpijn door de bijholtes, hoest, verkoudheid, rusteloosheid, prikkelbaarheid, acne, insectenbeten",
+"c": "geen contra-indicaties bekend. <em>Mild, geschikt voor kinderen.</em>"
+},
+"Sả chanh": {
+"n": "Citroengras",
+"u": "spierpijn, blessures aan gewrichtsbanden en pezen, spijsverteringsklachten, darmontsteking, vochtafdrijvend, ontgifting, cellulite, koorts, infecties, uitputting, acne, insectenbeten; verjaagt insecten",
+"c": "[huidtest], [niet bij zwangerschap], [wisselwerking met medicijnen]",
+"h": "wisselwerking met medicijnen; kan aangeboren afwijkingen veroorzaken; huidallergie"
+},
+"Sả hoa hồng": {
+"n": "Palmarosa",
+"u": "bijholteontsteking, veel slijm, blaasontsteking, urineweginfecties, bacteriële infecties, spijsverteringsklachten, littekens, wonden, acne, steenpuisten, schimmel, vermoeidheid, spierpijn door overbelasting, prikkelbaarheid, insectenbeten",
+"c": "[niet bij zwangerschap]",
+"h": "wisselwerking met medicijnen; huidallergie (laag risico)"
+},
+"Sả java": {
+"n": "Citronella",
+"u": "spierpijn, bacteriële huidinfecties, koorts, warmte-uitslag, overmatig zweten, voetschimmel, vermoeidheid; <strong>verjaagt insecten</strong>, insectenbeten",
+"c": "[huidtest]; niet op de huid aanbrengen tijdens de zwangerschap",
+"h": "wisselwerking met medicijnen; kan methyleugenol bevatten; huidallergie (laag risico)"
+},
+"Saro": {
+"n": "Saro (mandravasarotra)",
+"u": "bronchitis, slijm, hoest, verkoudheid, griep, bijholteontsteking, spierpijn, spierblessures, cellulite, uitputting",
+"c": "[niet bij zwangerschap]",
+"h": "oliën met veel 1,8-cineol kunnen bij jonge kinderen het centrale zenuwstelsel en de ademhaling verstoren",
+"k": "niet op of bij het gezicht van baby's en jonge kinderen aanbrengen"
+},
+"Sim": {
+"n": "Mirte",
+"u": "bronchitis, bijholteontsteking, strottenhoofdontsteking, hoest, verkoudheid, blaasontsteking, urineweginfecties, zware benen, slapeloosheid, vermoeidheid, psoriasis, acne, steenpuisten, hoofdluis, mijten, uitputting",
+"c": "[niet bij zwangerschap], [niet bij borstvoeding], [wisselwerking met medicijnen]",
+"h": "wisselwerking met medicijnen; mogelijk kankerverwekkend (door estragol en methyleugenol)"
+},
+"Thì là ngọt": {
+"n": "Zoete venkel",
+"u": "spijsverteringsklachten, koliek, winderigheid, misselijkheid, verstopping, prikkelbare darm, menstruatiestoornissen, premenstrueel syndroom, onvruchtbaarheid, endometriose, overgang, ontgifting, cellulite, vochtophoping, bronchitis, parasieten",
+"c": "[wisselwerking met medicijnen], [niet bij zwangerschap], [niet bij borstvoeding]",
+"h": "wisselwerking met medicijnen; beïnvloedt de voortplantingshormonen; mogelijk kankerverwekkend (door estragol); kan de bloedstolling remmen; kan huidallergie geven als de olie geoxideerd is",
+"k": "zwangerschap, borstvoeding, endometriose, oestrogeenafhankelijke kanker, kinderen onder 5 jaar",
+"a": "vermijden bij oestrogeengerelateerde aandoeningen en epilepsie.",
+"d": "2,5% (EU: geen limiet; IFRA: 0,2%)"
+},
+"Thông": {
+"n": "Den",
+"u": "reuma, pijnlijke en vermoeide spieren, zware vermoeide benen, jicht, luchtweginfecties, verstopte bijholtes, zwakte, uitputting",
+"c": "[huidtest]; vermijden bij luchtwegaandoeningen",
+"h": "kan huidallergie geven als de olie geoxideerd is"
+},
+"Thủy tiên": {
+"n": "Narcis",
+"u": "stress, angst, slapeloosheid, spierkramp, niet kunnen ontspannen, verward hoofd",
+"c": "kan bij gevoelige mensen hoofdpijn geven; [niet bij zwangerschap]",
+"h": "huidallergie (gemiddeld risico)"
+},
+"Tía tô đất": {
+"n": "Melisse (citroenmelisse)",
+"u": "slapeloosheid, slechte spijsvertering, misselijkheid, schimmel, candida, virusinfecties van de huid, <strong>koortslip</strong>, overgang, ontgifting, angst, depressie",
+"c": "[wisselwerking met medicijnen], [huidtest], [niet bij zwangerschap], [niet bij borstvoeding]",
+"h": "wisselwerking met medicijnen; kan aangeboren afwijkingen veroorzaken; huidallergie"
+},
+"Tiêu đen": {
+"n": "Zwarte peper",
+"u": "pijn, maagkrampen, slechte spijsvertering, reuma, slechte doorbloeding, koude handen en voeten, uitputting, herstel na ziekte",
+"c": "[huidtest]",
+"h": "kan huidallergie geven als de olie geoxideerd is"
+},
+"Tràm gió": {
+"n": "Cajeput",
+"u": "artritis, reuma, ischias, keelpijn, bijholteontsteking, bronchitis, hoest, verkoudheid, bacteriële huidinfecties, hoofdluis, insectenbeten",
+"c": "geen contra-indicaties bekend",
+"h": "oliën met veel 1,8-cineol kunnen bij jonge kinderen het centrale zenuwstelsel en de ademhaling verstoren",
+"k": "niet op of bij het gezicht van baby's en jonge kinderen aanbrengen"
+},
+"Tràm năm gân": {
+"n": "Niaouli",
+"u": "bronchitis, luchtwegen, griep, verstopte bijholtes, keelpijn, slijm, hoest, verkoudheid, baarmoederinfecties, reuma, spierblessures, uitslag, acne, koortslip, wonden",
+"c": "geen contra-indicaties bekend",
+"h": "oliën met veel 1,8-cineol kunnen bij jonge kinderen het centrale zenuwstelsel en de ademhaling verstoren",
+"k": "niet op of bij het gezicht van baby's en jonge kinderen aanbrengen"
+},
+"Tràm trà": {
+"n": "Theeboom (tea tree)",
+"u": "bacteriële en parasitaire huidinfecties, luchtweginfecties, bijholteontsteking, neusslijmvliesontsteking, wonden, zweren, acne, abcessen, hoofdluis en luizen, voetschimmel, wratten",
+"c": "[huidtest]",
+"h": "huidallergie (laag risico)",
+"a": "oude, geoxideerde tea tree-olie geeft makkelijk huidallergie — goed afsluiten en binnen de houdbaarheid gebruiken."
+},
+"Tuyết tùng Atlas": {
+"n": "Atlasceder",
+"u": "borstinfecties, slijm, ontgifting, cellulite, angst, stress, uitputting, acne, hoofdhuidaandoeningen",
+"c": "geen contra-indicaties bekend",
+"h": "matig giftig",
+"al": "ceder"
+},
+"Tuyết tùng Virginia": {
+"n": "Virginiaceder",
+"u": "luchtweginfecties, slijm, hoest, urineweginfecties, cellulite",
+"c": "[huidtest], [niet bij zwangerschap]",
+"h": "matig giftig",
+"al": "ceder"
+},
+"Vân sam": {
+"n": "Spar",
+"u": "bronchitis, luchtwegen, lichamelijke en geestelijke vermoeidheid, reuma, pijn, acne, angst",
+"c": "[huidtest], [niet bij zwangerschap]",
+"h": "kan huidallergie geven als de olie geoxideerd is"
+},
+"Vân sam đen": {
+"n": "Zwarte spar",
+"u": "luchtweginfecties, slijm, verstopte bijholtes, artritis, reuma, jicht, overbelaste spieren, stijve gewrichten, gespannen spieren, peesontsteking, cellulite",
+"c": "[huidtest], [niet bij zwangerschap]",
+"h": "kan huidallergie geven als de olie geoxideerd is"
+},
+"Vani": {
+"n": "Vanille",
+"u": "stressklachten, angst, slapeloosheid, rusteloosheid, gespannen maag, niet kunnen ontspannen",
+"c": "[huidtest]"
+},
+"Xô thơm": {
+"n": "Salie",
+"u": "artritis, reuma, spierpijn, peesontsteking, gewrichtspijn, menstruatiepijn, overgang, opvliegers, overmatig zweten, spataderen, zware vermoeide benen",
+"c": "<strong>voorzichtig gebruiken, sterk verdunnen, niet langdurig; niet gebruiken bij epilepsie, stuipen of hoge bloeddruk; absoluut niet gebruiken bij zwangerschap of borstvoeding.</strong>",
+"h": "neurotoxisch",
+"k": "niet innemen"
+},
+"Xô thơm Hy Lạp": {
+"n": "Griekse salie",
+"u": "spierpijn, blessures, gewrichtspijn, hoofdpijn, maagpijn, keelontsteking, menstruatiepijn, acne",
+"c": "alleen kort en in lage dosering gebruiken; [niet bij zwangerschap], [niet bij borstvoeding]",
+"h": "oliën met veel 1,8-cineol kunnen bij jonge kinderen het centrale zenuwstelsel en de ademhaling verstoren",
+"k": "niet op of bij het gezicht van baby's en jonge kinderen aanbrengen"
+},
+"Xô thơm lâm": {
+"n": "Scharlei (muskaatsalie)",
+"u": "menstruatiestoornissen, menstruatiepijn, endometriose, premenstrueel syndroom, overgang, opvliegers, pijnlijke vermoeide spieren, overmatig zweten, hoofdpijn, slechte concentratie, slapeloosheid, depressie, angst, stress",
+"c": "[niet bij zwangerschap]",
+"h": "huidallergie (gemiddeld risico)",
+"a": "niet samen met alcohol gebruiken.",
+"al": "salie"
+},
+"Xoan Ấn Độ": {
+"n": "Neem",
+"u": "psoriasis, eczeem, huidparasieten, ringworm, schurft, zweren, bacteriële infecties van huid en hoofdhuid, roos, hoofdluis, acne, insectenbeten",
+"c": "kan een gevoelige huid irriteren; [niet bij zwangerschap]"
+}
+}

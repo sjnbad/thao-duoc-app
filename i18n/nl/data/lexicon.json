@@ -1,0 +1,1280 @@
+{
+"_doc": "Từ điển triệu chứng tiếng Hà Lan: cùng mã (id) với bản Việt; 'vi' = nhãn hiển thị (tiếng Hà Lan), 'alias' = cách gõ (không dấu, chữ thường).",
+"lex": [
+{
+"id": "cough",
+"vi": "Hoest",
+"alias": [
+"hoest",
+"hoesten",
+"droge hoest",
+"vastzittende hoest",
+"slijmhoest",
+"kriebelhoest",
+"blafhoest",
+"kinkhoest",
+"aanhoudende hoest",
+"slijm",
+"cough",
+"chronische hoest"
+],
+"en": [
+"cough",
+"expectorant",
+"phlegm",
+"mucus in the chest",
+"chesty"
+]
+},
+{
+"id": "fever",
+"vi": "Koorts",
+"alias": [
+"koorts",
+"verhoging",
+"hoge koorts",
+"koortsig",
+"fever"
+],
+"en": [
+"fever",
+"feverish",
+"febrile",
+"high temperature",
+"febrifuge",
+"sweat out"
+]
+},
+{
+"id": "runny",
+"vi": "Loopneus",
+"alias": [
+"loopneus",
+"snotneus",
+"druppelneus",
+"neus loopt",
+"loopt mijn neus",
+"snot",
+"runny nose"
+],
+"en": [
+"runny nose",
+"running nose",
+"nasal discharge",
+"catarrh",
+"rhinitis",
+"sneez",
+"common cold",
+"colds"
+]
+},
+{
+"id": "stuffy",
+"vi": "Verstopte neus",
+"alias": [
+"verstopte neus",
+"neus verstopt",
+"dichte neus",
+"neus zit dicht",
+"stuffy nose",
+"congestion"
+],
+"en": [
+"nasal congestion",
+"congestion",
+"congested",
+"stuffy nose",
+"blocked nose",
+"decongestant",
+"sinus congestion",
+"catarrh",
+"common cold",
+"colds"
+]
+},
+{
+"id": "sinus",
+"vi": "Bijholteontsteking",
+"alias": [
+"bijholteontsteking",
+"sinusitis",
+"voorhoofdsholteontsteking",
+"bijholtes",
+"sinus"
+],
+"en": [
+"sinusitis",
+"sinus",
+"sinuses",
+"catarrh"
+]
+},
+{
+"id": "throat",
+"vi": "Keelpijn / keelontsteking",
+"alias": [
+"keelpijn",
+"zere keel",
+"keelontsteking",
+"pijnlijke keel",
+"pijn in de keel",
+"schorre stem",
+"schor",
+"stem kwijt",
+"amandelontsteking",
+"sore throat",
+"strottenhoofdontsteking"
+],
+"en": [
+"sore throat",
+"throat",
+"tonsillitis",
+"tonsil",
+"laryngitis",
+"hoarse",
+"gargle",
+"strep"
+]
+},
+{
+"id": "cold",
+"vi": "Verkoudheid / griep",
+"alias": [
+"verkoudheid",
+"verkouden",
+"griep",
+"griepje",
+"influenza",
+"flu",
+"cold"
+],
+"en": [
+"common cold",
+"colds",
+"cold and flu",
+"colds and flu",
+"influenza",
+"flu",
+"chill"
+]
+},
+{
+"id": "headache",
+"vi": "Hoofdpijn",
+"alias": [
+"hoofdpijn",
+"migraine",
+"spanningshoofdpijn",
+"headache"
+],
+"en": [
+"headache",
+"migraine",
+"head pain",
+"tension headache"
+]
+},
+{
+"id": "bronchitis",
+"vi": "Bronchitis / kortademigheid",
+"alias": [
+"bronchitis",
+"kortademig",
+"kortademigheid",
+"benauwd",
+"benauwdheid",
+"astma",
+"piepende ademhaling",
+"asthma",
+"benauwde borst"
+],
+"en": [
+"bronchitis",
+"bronchial",
+"asthma",
+"wheez",
+"shortness of breath",
+"respiratory infection",
+"lungs",
+"chest congestion"
+]
+},
+{
+"id": "ear",
+"vi": "Oorpijn / oorontsteking",
+"alias": [
+"oorpijn",
+"oorontsteking",
+"middenoorontsteking",
+"oorsuizen",
+"earache"
+],
+"en": [
+"earache",
+"ear infection",
+"ear ache",
+"otitis",
+"ear pain"
+]
+},
+{
+"id": "toothache",
+"vi": "Kiespijn / tandvlees",
+"alias": [
+"kiespijn",
+"tandpijn",
+"tandvleesontsteking",
+"bloedend tandvlees",
+"aften",
+"mondzweer",
+"mondzweertjes",
+"toothache",
+"tandvleesaandoeningen",
+"tandvlees",
+"tandinfecties"
+],
+"en": [
+"toothache",
+"tooth ache",
+"gum",
+"gingivitis",
+"mouth ulcer",
+"canker sore",
+"teeth"
+]
+},
+{
+"id": "indigestion",
+"vi": "Slechte spijsvertering / winderigheid",
+"alias": [
+"slechte spijsvertering",
+"winderigheid",
+"winderig",
+"opgeblazen gevoel",
+"opgeblazen",
+"boeren",
+"indigestie",
+"indigestion",
+"bloating",
+"spijsverteringsklachten",
+"spijsvertering",
+"opgeblazen buik",
+"koliek",
+"maagklachten"
+],
+"en": [
+"indigestion",
+"bloating",
+"bloated",
+"flatulence",
+"dyspepsia",
+"digestion",
+"digestive"
+]
+},
+{
+"id": "stomachache",
+"vi": "Buikpijn / maagpijn",
+"alias": [
+"buikpijn",
+"maagpijn",
+"maagontsteking",
+"maagzweer",
+"buikkrampen",
+"darmkrampen",
+"stomach ache",
+"maagkrampen",
+"krampen in de buik"
+],
+"en": [
+"stomach ache",
+"stomachache",
+"stomach pain",
+"abdominal pain",
+"ulcer",
+"gastritis",
+"colic",
+"cramps",
+"stomach upset",
+"upset stomach"
+]
+},
+{
+"id": "heartburn",
+"vi": "Maagzuur / reflux",
+"alias": [
+"maagzuur",
+"brandend maagzuur",
+"zuurbranden",
+"reflux",
+"oprispingen",
+"heartburn"
+],
+"en": [
+"heartburn",
+"acid reflux",
+"reflux",
+"gerd",
+"acidity"
+]
+},
+{
+"id": "nausea",
+"vi": "Misselijkheid / overgeven",
+"alias": [
+"misselijk",
+"misselijkheid",
+"overgeven",
+"braken",
+"wagenziekte",
+"reisziekte",
+"zeeziekte",
+"ochtendmisselijkheid",
+"nausea",
+"vomit"
+],
+"en": [
+"nausea",
+"nauseous",
+"vomit",
+"motion sickness",
+"travel sickness",
+"morning sickness",
+"seasickness"
+]
+},
+{
+"id": "diarrhea",
+"vi": "Diarree",
+"alias": [
+"diarree",
+"buikloop",
+"dunne ontlasting",
+"diarrhea"
+],
+"en": [
+"diarrhea",
+"diarrhoea",
+"dysentery",
+"loose stool"
+]
+},
+{
+"id": "constipation",
+"vi": "Verstopping",
+"alias": [
+"verstopping",
+"obstipatie",
+"verstopt",
+"moeilijke stoelgang",
+"constipation"
+],
+"en": [
+"constipation",
+"constipated",
+"laxative",
+"bowel movement"
+]
+},
+{
+"id": "hemorrhoid",
+"vi": "Aambeien",
+"alias": [
+"aambeien",
+"aambei",
+"hemorrhoids"
+],
+"en": [
+"hemorrhoid",
+"haemorrhoid",
+"piles"
+]
+},
+{
+"id": "insomnia",
+"vi": "Slapeloosheid",
+"alias": [
+"slapeloosheid",
+"slecht slapen",
+"slecht geslapen",
+"niet kunnen slapen",
+"kan niet slapen",
+"slaapproblemen",
+"doorslapen",
+"inslapen",
+"wakker liggen",
+"insomnia"
+],
+"en": [
+"insomnia",
+"sleep",
+"sleepless",
+"restless"
+]
+},
+{
+"id": "anxiety",
+"vi": "Stress / angst",
+"alias": [
+"stress",
+"angst",
+"angstig",
+"onrustig",
+"nerveus",
+"gespannen",
+"piekeren",
+"somber",
+"somberheid",
+"depressie",
+"depressief",
+"anxiety",
+"depression"
+],
+"en": [
+"anxiety",
+"anxious",
+"stress",
+"nervous",
+"nervousness",
+"depression",
+"panic"
+]
+},
+{
+"id": "fatigue",
+"vi": "Vermoeidheid / uitputting",
+"alias": [
+"moe",
+"vermoeid",
+"vermoeidheid",
+"uitgeput",
+"uitputting",
+"futloos",
+"lusteloos",
+"geen energie",
+"fatigue"
+],
+"en": [
+"fatigue",
+"exhaustion",
+"tiredness",
+"tired",
+"lack of energy",
+"weakness",
+"adaptogen"
+]
+},
+{
+"id": "joint",
+"vi": "Gewrichtspijn / artritis",
+"alias": [
+"gewrichtspijn",
+"pijnlijke gewrichten",
+"artritis",
+"artrose",
+"reuma",
+"jicht",
+"knieklachten",
+"pijnlijke knie",
+"arthritis"
+],
+"en": [
+"arthritis",
+"joint pain",
+"rheumatism",
+"rheumatoid",
+"gout",
+"osteoarthritis",
+"joints",
+"inflammation"
+]
+},
+{
+"id": "muscle",
+"vi": "Spierpijn / kramp / verstuiking",
+"alias": [
+"spierpijn",
+"kramp",
+"spierkramp",
+"verstuiking",
+"verstuikt",
+"verrekking",
+"verrekt",
+"stijve spieren",
+"rugpijn",
+"nekpijn",
+"schouderpijn",
+"muscle pain",
+"back pain",
+"spierblessure",
+"spierblessures",
+"vermoeide spieren",
+"overbelaste spieren",
+"gespannen spieren",
+"pijnlijke spieren",
+"spieren",
+"sportblessure"
+],
+"en": [
+"muscle pain",
+"sore muscles",
+"aching muscles",
+"muscle ache",
+"cramp",
+"sprain",
+"back pain",
+"stiff neck",
+"muscle spasm"
+]
+},
+{
+"id": "wound",
+"vi": "Wond / snijwond",
+"alias": [
+"wond",
+"wondje",
+"snijwond",
+"schaafwond",
+"bloeding",
+"ontstoken wond",
+"wound",
+"cut",
+"wonden",
+"snijwonden",
+"schaafwonden"
+],
+"en": [
+"wound",
+"cuts",
+"bleeding",
+"scrape",
+"graze",
+"antiseptic",
+"infection",
+"styptic"
+]
+},
+{
+"id": "burn",
+"vi": "Brandwond / zonnebrand",
+"alias": [
+"brandwond",
+"verbranding",
+"verbrand",
+"zonnebrand",
+"verbrand door de zon",
+"burn",
+"sunburn",
+"brandwonden"
+],
+"en": [
+"burn",
+"burns",
+"sunburn",
+"scald"
+]
+},
+{
+"id": "bruise",
+"vi": "Blauwe plek",
+"alias": [
+"blauwe plek",
+"blauwe plekken",
+"kneuzing",
+"gekneusd",
+"bruise"
+],
+"en": [
+"bruise",
+"bruising",
+"contusion"
+]
+},
+{
+"id": "rash",
+"vi": "Uitslag / jeuk / netelroos",
+"alias": [
+"uitslag",
+"jeuk",
+"jeukt",
+"netelroos",
+"galbulten",
+"huiduitslag",
+"eczeem",
+"psoriasis",
+"luieruitslag",
+"rash",
+"itch"
+],
+"en": [
+"rash",
+"itch",
+"itching",
+"hives",
+"eczema",
+"dermatitis",
+"psoriasis",
+"poison ivy",
+"skin irritation"
+]
+},
+{
+"id": "acne",
+"vi": "Acne / puistjes",
+"alias": [
+"acne",
+"puistjes",
+"puistje",
+"pukkels",
+"mee-eters",
+"mee eters",
+"steenpuist",
+"acne",
+"steenpuisten"
+],
+"en": [
+"acne",
+"pimple",
+"blemish",
+"spots",
+"boils"
+]
+},
+{
+"id": "fungal",
+"vi": "Schimmelinfectie / voetschimmel",
+"alias": [
+"schimmel",
+"schimmelinfectie",
+"voetschimmel",
+"zwemmerseczeem",
+"kalknagel",
+"nagelschimmel",
+"candida",
+"fungus",
+"huidschimmel",
+"ringworm",
+"schimmelinfecties"
+],
+"en": [
+"fungal",
+"fungus",
+"athlete's foot",
+"ringworm",
+"candida",
+"yeast infection",
+"thrush",
+"nail fungus"
+]
+},
+{
+"id": "insectbite",
+"vi": "Insectenbeet / muggenbeet",
+"alias": [
+"insectenbeet",
+"muggenbeet",
+"muggenbult",
+"muggenbulten",
+"wespensteek",
+"bijensteek",
+"insect bite",
+"sting",
+"insectenbeten",
+"insectensteken",
+"muggenbeten",
+"muggensteken"
+],
+"en": [
+"insect bite",
+"bites",
+"sting",
+"stings",
+"mosquito",
+"bee sting",
+"spider bite"
+]
+},
+{
+"id": "allergy",
+"vi": "Allergie / hooikoorts",
+"alias": [
+"allergie",
+"allergisch",
+"hooikoorts",
+"niezen",
+"niesbuien",
+"jeukende neus",
+"kriebel in de neus",
+"jeukende ogen",
+"tranende ogen",
+"pollen",
+"huisstofmijt",
+"allergy",
+"hay fever"
+],
+"en": [
+"allergy",
+"allergies",
+"allergic",
+"hay fever",
+"histamine",
+"antihistamine",
+"sneez"
+]
+},
+{
+"id": "uti",
+"vi": "Blaasontsteking / urineweginfectie",
+"alias": [
+"blaasontsteking",
+"urineweginfectie",
+"branderig plassen",
+"pijn bij het plassen",
+"vaak plassen",
+"nierstenen",
+"uti",
+"urineweginfecties"
+],
+"en": [
+"urinary tract infection",
+"uti",
+"bladder infection",
+"cystitis",
+"urinary",
+"kidney stone",
+"kidney",
+"diuretic"
+]
+},
+{
+"id": "menstrual",
+"vi": "Menstruatiepijn / cyclusklachten",
+"alias": [
+"menstruatiepijn",
+"menstruatie",
+"menstruatieklachten",
+"ongesteld",
+"buikpijn bij menstruatie",
+"onregelmatige cyclus",
+"pms",
+"overgang",
+"opvliegers",
+"menstrual",
+"menstruatiestoornissen",
+"premenstrueel syndroom",
+"endometriose"
+],
+"en": [
+"menstrual",
+"menstruation",
+"period pain",
+"pms",
+"premenstrual",
+"menopause",
+"hot flash",
+"cramps"
+]
+},
+{
+"id": "bloodpressure",
+"vi": "Hoge bloeddruk",
+"alias": [
+"bloeddruk",
+"hoge bloeddruk",
+"hypertensie",
+"hypertension",
+"blood pressure"
+],
+"en": [
+"high blood pressure",
+"blood pressure",
+"hypertension"
+]
+},
+{
+"id": "cholesterol",
+"vi": "Cholesterol / hart en vaten",
+"alias": [
+"cholesterol",
+"hart en vaten",
+"hartziekte",
+"aderverkalking",
+"heart"
+],
+"en": [
+"cholesterol",
+"heart disease",
+"cardiovascular",
+"circulation",
+"atherosclerosis",
+"heart health"
+]
+},
+{
+"id": "diabetes",
+"vi": "Diabetes / bloedsuiker",
+"alias": [
+"diabetes",
+"suikerziekte",
+"bloedsuiker",
+"blood sugar"
+],
+"en": [
+"diabetes",
+"blood sugar",
+"insulin",
+"glucose",
+"diabetic"
+]
+},
+{
+"id": "immune",
+"vi": "Weerstand verhogen",
+"alias": [
+"weerstand",
+"weerstand verhogen",
+"immuunsysteem",
+"afweer",
+"vaak ziek",
+"immune"
+],
+"en": [
+"immune system",
+"immunity",
+"immune",
+"boost the immune"
+]
+},
+{
+"id": "liver",
+"vi": "Lever / ontgiften",
+"alias": [
+"lever",
+"ontgiften",
+"ontgifting",
+"detox",
+"galblaas",
+"liver"
+],
+"en": [
+"liver",
+"detox",
+"detoxif",
+"gallbladder",
+"jaundice",
+"bile"
+]
+},
+{
+"id": "dizziness",
+"vi": "Duizeligheid",
+"alias": [
+"duizelig",
+"duizeligheid",
+"draaierig",
+"licht in het hoofd",
+"vertigo",
+"dizziness"
+],
+"en": [
+"dizziness",
+"dizzy",
+"vertigo",
+"fainting",
+"lightheaded"
+]
+},
+{
+"id": "eye",
+"vi": "Oogklachten / oogontsteking",
+"alias": [
+"oogpijn",
+"oogontsteking",
+"rode ogen",
+"droge ogen",
+"bindvliesontsteking",
+"eye"
+],
+"en": [
+"conjunctivitis",
+"pink eye",
+"eye infection",
+"sore eyes",
+"eyewash",
+"eye"
+]
+},
+{
+"id": "coldsore",
+"vi": "Koortslip / herpes",
+"alias": [
+"koortslip",
+"herpes",
+"gordelroos",
+"cold sore",
+"shingles"
+],
+"en": [
+"cold sore",
+"herpes",
+"shingles",
+"fever blister"
+]
+},
+{
+"id": "wart",
+"vi": "Wratten",
+"alias": [
+"wrat",
+"wratten",
+"wart"
+],
+"en": [
+"wart",
+"warts",
+"verruca"
+]
+},
+{
+"id": "hangover",
+"vi": "Kater",
+"alias": [
+"kater",
+"katerig",
+"hangover"
+],
+"en": [
+"hangover",
+"drunk",
+"intoxication"
+]
+},
+{
+"id": "parasite",
+"vi": "Wormen / parasieten",
+"alias": [
+"wormen",
+"aarsmaden",
+"lintworm",
+"parasieten",
+"parasite",
+"worms",
+"darmwormen",
+"huidparasieten"
+],
+"en": [
+"parasite",
+"worms",
+"intestinal worms",
+"pinworm",
+"tapeworm",
+"anthelmintic",
+"vermifuge"
+]
+},
+{
+"id": "poorcirc",
+"vi": "Koude handen en voeten / slechte doorbloeding",
+"alias": [
+"koude handen",
+"koude voeten",
+"slechte doorbloeding",
+"doorbloeding",
+"tintelende vingers",
+"circulation"
+],
+"en": [
+"poor circulation",
+"circulation",
+"cold hands",
+"cold feet",
+"numbness"
+]
+},
+{
+"id": "hair",
+"vi": "Haaruitval / roos",
+"alias": [
+"haaruitval",
+"roos",
+"kaal worden",
+"vet haar",
+"hair loss",
+"dandruff"
+],
+"en": [
+"hair loss",
+"dandruff",
+"scalp",
+"baldness"
+]
+},
+{
+"id": "nosebleed",
+"vi": "Bloedneus",
+"alias": [
+"bloedneus",
+"neusbloeding",
+"nosebleed"
+],
+"en": [
+"nosebleed",
+"nose bleed",
+"epistaxis"
+]
+},
+{
+"id": "hiccup",
+"vi": "Hik",
+"alias": [
+"hik",
+"de hik",
+"hiccup"
+],
+"en": [
+"hiccup",
+"hiccough"
+]
+},
+{
+"id": "memory",
+"vi": "Geheugen / concentratie",
+"alias": [
+"geheugen",
+"vergeetachtig",
+"concentratie",
+"concentreren",
+"dementie",
+"memory"
+],
+"en": [
+"memory",
+"concentration",
+"cognitive",
+"dementia",
+"alzheimer"
+]
+},
+{
+"id": "inflammation",
+"vi": "Ontsteking / zwelling",
+"alias": [
+"ontsteking",
+"zwelling",
+"gezwollen",
+"opgezwollen",
+"inflammation",
+"swelling",
+"ontstekingen",
+"ontstekingsremmend"
+],
+"en": [
+"inflammation",
+"anti-inflammatory",
+"swelling",
+"swollen",
+"edema",
+"oedema"
+]
+},
+{
+"id": "heartattack",
+"vi": "Pijn op de borst / beroerte (eerste hulp)",
+"alias": [
+"pijn op de borst",
+"hartaanval",
+"beroerte",
+"heart attack",
+"stroke"
+],
+"en": [
+"heart attack",
+"stroke",
+"angina",
+"chest pain",
+"cardiac"
+]
+},
+{
+"id": "bleeding",
+"vi": "Bloeding stelpen",
+"alias": [
+"bloeding stelpen",
+"bloedverlies",
+"bloeden",
+"bleeding"
+],
+"en": [
+"bleeding",
+"hemorrhage",
+"haemorrhage",
+"stop bleeding",
+"styptic",
+"blood loss"
+]
+}
+],
+"herbs": {
+"ginger": "Gember",
+"garlic": "Knoflook",
+"onion": "Ui",
+"honey": "Honing",
+"lemon": "Citroen",
+"lime": "Limoen",
+"cayenne": "Cayennepeper",
+"chili": "Chilipeper",
+"turmeric": "Kurkuma",
+"cinnamon": "Kaneel",
+"clove": "Kruidnagel",
+"peppermint": "Pepermunt",
+"mint": "Munt",
+"spearmint": "Groene munt",
+"thyme": "Tijm",
+"oregano": "Oregano",
+"sage": "Salie",
+"rosemary": "Rozemarijn",
+"basil": "Basilicum",
+"holy basil": "Heilige basilicum",
+"tulsi": "Heilige basilicum",
+"chamomile": "Kamille",
+"lavender": "Lavendel",
+"eucalyptus": "Eucalyptus",
+"tea tree": "Theeboom",
+"echinacea": "Zonnehoed",
+"elderberry": "Vlierbes",
+"elder": "Vlier",
+"elderflower": "Vlierbloesem",
+"licorice": "Zoethout",
+"marshmallow": "Heemst",
+"mullein": "Toorts",
+"plantain": "Weegbree",
+"yarrow": "Duizendblad",
+"dandelion": "Paardenbloem",
+"nettle": "Brandnetel",
+"stinging nettle": "Brandnetel",
+"calendula": "Goudsbloem",
+"comfrey": "Smeerwortel",
+"aloe": "Aloë vera",
+"aloe vera": "Aloë vera",
+"fennel": "Venkel",
+"anise": "Anijs",
+"dill": "Dille",
+"cardamom": "Kardemom",
+"black pepper": "Zwarte peper",
+"apple cider vinegar": "Appelciderazijn",
+"vinegar": "Azijn",
+"coconut oil": "Kokosolie",
+"olive oil": "Olijfolie",
+"valerian": "Valeriaan",
+"lemon balm": "Citroenmelisse",
+"passionflower": "Passiebloem",
+"passion flower": "Passiebloem",
+"st. john's wort": "Sint-janskruid",
+"hawthorn": "Meidoorn",
+"ginseng": "Ginseng",
+"ashwagandha": "Ashwagandha",
+"goldenseal": "Geelwortel",
+"slippery elm": "Iepenbast",
+"feverfew": "Moederkruid",
+"willow": "Wilg",
+"white willow": "Witte wilgenbast",
+"boneset": "Boneset",
+"horehound": "Malrove",
+"hyssop": "Hysop",
+"burdock": "Grote klis",
+"chickweed": "Vogelmuur",
+"rose hip": "Rozenbottel",
+"rosehip": "Rozenbottel",
+"cranberry": "Cranberry",
+"blueberry": "Bosbes",
+"green tea": "Groene thee",
+"cabbage": "Kool",
+"horseradish": "Mierikswortel",
+"mustard": "Mosterd",
+"cumin": "Komijn",
+"coriander": "Koriander",
+"parsley": "Peterselie",
+"celery": "Selderij",
+"pine": "Den",
+"frankincense": "Wierook",
+"myrrh": "Mirre",
+"juniper": "Jeneverbes",
+"cedarwood": "Cederhout",
+"sandalwood": "Sandelhout",
+"bergamot": "Bergamot",
+"orange": "Sinaasappel",
+"grapefruit": "Grapefruit",
+"marjoram": "Marjolein",
+"clary sage": "Scharlei",
+"geranium": "Geranium",
+"rose": "Roos",
+"neroli": "Neroli",
+"ylang ylang": "Ylang-ylang",
+"lemongrass": "Citroengras",
+"ravensara": "Ravensara",
+"niaouli": "Niaouli",
+"cajuput": "Cajeput",
+"camphor": "Kamfer",
+"oats": "Haver",
+"oatmeal": "Havermout",
+"bone broth": "Bottenbouillon",
+"salt": "Zout",
+"baking soda": "Zuiveringszout",
+"yogurt": "Yoghurt",
+"kombucha": "Kombucha",
+"sauerkraut": "Zuurkool",
+"reishi": "Reishi",
+"chaga": "Chaga",
+"shiitake": "Shiitake",
+"turkey tail": "Elfenbankje",
+"lion's mane": "Pruikzwam",
+"astragalus": "Astragalus",
+"moringa": "Moringa",
+"neem": "Neem",
+"papaya": "Papaja",
+"pineapple": "Ananas",
+"bromelain": "Bromelaïne",
+"beet": "Rode biet",
+"carrot": "Wortel",
+"pumpkin seed": "Pompoenpitten",
+"flaxseed": "Lijnzaad",
+"chia": "Chiazaad",
+"witch hazel": "Toverhazelaar",
+"arnica": "Arnica",
+"st john's wort": "Sint-janskruid",
+"wild cherry": "Wilde kers",
+"lobelia": "Lobelia",
+"usnea": "Baardmos",
+"catnip": "Kattenkruid",
+"skullcap": "Glidkruid",
+"milk thistle": "Mariadistel",
+"artichoke": "Artisjok",
+"barberry": "Zuurbes",
+"oregon grape": "Mahonie",
+"black walnut": "Zwarte walnoot",
+"wormwood": "Alsem",
+"mugwort": "Bijvoet",
+"raspberry leaf": "Frambozenblad",
+"red clover": "Rode klaver",
+"evening primrose": "Teunisbloem",
+"black cohosh": "Zilverkaars",
+"vitex": "Monnikspeper",
+"uva ursi": "Berendruif",
+"corn silk": "Maïsbaard",
+"cornsilk": "Maïsbaard",
+"horsetail": "Heermoes",
+"pau d'arco": "Pau d'arco",
+"cat's claw": "Kattenklauw",
+"bee balm": "Bergamotplant",
+"self-heal": "Brunel",
+"pine needle": "Dennennaalden",
+"sumac": "Sumak",
+"prickly pear": "Cactusvijg",
+"yerba santa": "Yerba santa",
+"grindelia": "Grindelia",
+"osha": "Osha",
+"bayberry": "Wasgagel",
+"cayenne pepper": "Cayennepeper",
+"sea salt": "Zeezout"
+}
+}

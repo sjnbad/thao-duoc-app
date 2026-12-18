@@ -560,6 +560,7 @@ function buildOptions(G, sym, words) {
 
 // ---------- Ứng dụng ----------
 function main(G) {
+  var RECENT_KEY = "thaoduoc_recent" + (G.lang && G.lang !== "vi" ? "_" + G.lang : "");
   if (G.lang && G.lang !== "vi") { var ls = document.getElementById("langsw"); if (ls) ls.setAttribute("href", "../../index.html?kies=1"); }
   Engine.init({ lex: G.lex, herbs: G.herbs, kwi: {}, P: [], exact: G.L.exact, hv: G.L.hv, stop: G.L.stop });
   Lib.init(G.lib, G.L, G.pre);
@@ -591,7 +592,7 @@ function main(G) {
   $("clear").addEventListener("click", function () { $("q").value = ""; syncChips(); $("out").innerHTML = ""; $("q").focus(); });
 
   function renderRecent() {
-    var r = store("thaoduoc_recent") || [];
+    var r = store(RECENT_KEY) || [];
     $("recent").innerHTML = r.length ? "Gần đây: " + r.map(function (x) { return '<a href="#" data-q="' + esc(x) + '">' + esc(x) + "</a>"; }).join("") : "";
   }
   $("recent").addEventListener("click", function (e) { var a = e.target.closest("a"); if (!a) return; e.preventDefault(); $("q").value = a.dataset.q; syncChips(); run(); });
@@ -611,7 +612,7 @@ function main(G) {
       if (S.words.length) ids = ["_q"];
     }
     S.syms = ids; S.cur = ids[0] || null; S.q = q; S.opts = {}; S.show = {}; S.more = {}; S.open = {}; S.full = {};
-    var r = (store("thaoduoc_recent") || []).filter(function (x) { return x !== input; }); r.unshift(input); store("thaoduoc_recent", r.slice(0, 6)); renderRecent();
+    var r = (store(RECENT_KEY) || []).filter(function (x) { return x !== input; }); r.unshift(input); store(RECENT_KEY, r.slice(0, 6)); renderRecent();
     render();
     if (document.activeElement) document.activeElement.blur();
     setTimeout(function () { $("out").scrollIntoView({ behavior: "smooth", block: "start" }); }, 30);
@@ -657,7 +658,7 @@ function main(G) {
   function renderOpts() {
     var box = $("opts"); if (!box || !S.cur) return;
     var sym = S.cur, all = optsOf(sym);
-    if (!all.length) { box.innerHTML = '<div class="empty">Chưa có bài thuốc nào cho “' + esc(symName(sym)) + '” trong các bản tóm tắt.</div>'; return; }
+    if (!all.length) { box.innerHTML = '<div class="empty">Chưa có bài thuốc nào cho “' + esc(symName(sym)).replace(/^“|”$/g, "") + '” trong các bản tóm tắt.</div>'; return; }
     var sorted = all.slice().sort(function (a, b) { return ((b.g || 0) - (a.g || 0)) || (b.s - a.s); });
     var byLv = { 1: [], 2: [], 3: [] };
     sorted.forEach(function (o) { byLv[o.lv].push(o); });

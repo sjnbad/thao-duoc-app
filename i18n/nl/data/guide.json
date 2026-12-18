@@ -1,0 +1,932 @@
+{
+"books": [
+"The Lost Book of Herbal Remedies",
+"The Complete Book of Essential Oils and Aromatherapy",
+"Ancient Remedies",
+"Curing With Cayenne",
+"Survival Herbal Remedies",
+"The Lost Book of Remedies",
+"The Autoimmune Protocol",
+"The Lost Book of a Disease-Free Life",
+"The Lost Book of a Healthy Life",
+"The Lost Book of Youth",
+"The Lost Book of Superfoods",
+"The Lost Garden of Eden",
+"Bijholteontsteking zelf genezen zonder medicijnen"
+],
+"redflag": {
+"fever": "Koorts van 39,5°C of hoger, koorts langer dan 3 dagen, koorts bij een baby jonger dan 3 maanden, stuipen, een stijve nek, verwardheid of uitslag die niet wegtrekt als u erop drukt.",
+"cough": "Bloed ophoesten, kortademigheid, blauwe lippen, pijn op de borst, of hoest die langer dan 3 weken duurt.",
+"bronchitis": "Kortademigheid, ernstig piepende ademhaling, blauwe lippen of pijn op de borst.",
+"headache": "Plotselinge hoofdpijn, de hevigste ooit, met koorts + een stijve nek, zwakte/verlamming, moeite met praten, of na een hoofdletsel.",
+"diarrhea": "Bloed in de ontlasting, uitdroging (droge mond, heel weinig plassen, slapte), diarree bij een jong kind die langer dan 1 dag duurt.",
+"stomachache": "Hevige buikpijn, een harde buik, bloed overgeven, zwarte ontlasting.",
+"burn": "Een brandwond groter dan een handpalm, brandwonden in het gezicht, aan de handen of de geslachtsdelen, elektrische of chemische brandwonden of diepe brandwonden (witte/zwarte huid).",
+"heartattack": "Pijn op de borst en een beroerte zijn spoedgevallen — bel direct 112.",
+"throat": "Moeite met het slikken van speeksel, kortademigheid, de mond niet open kunnen doen.",
+"wound": "Een diepe wond, een bloeding die na 10 minuten stevig drukken niet stopt, een dierenbeet.",
+"bleeding": "Een bloeding die na 10 minuten stevig drukken niet stopt.",
+"sinus": "Rode zwelling rond de ogen, wazig zien, hevige hoofdpijn of hoge koorts.",
+"ear": "Pus of bloed uit het oor, hoge koorts, hevige pijn bij een jong kind.",
+"uti": "Koorts, pijn in de flank of onderrug, bloed in de urine.",
+"dizziness": "Duizeligheid met een scheve mond, zwakte aan één kant van het lichaam, moeite met praten (tekenen van een beroerte)."
+},
+"guide": {
+"cold": {
+"t": "Verkoudheid / griep",
+"items": [
+{
+"t": "Kippenbouillon met gember en knoflook",
+"d": "Kook bottenbouillon van kip met verwarmende kruiden zoals knoflook en gember; drink veel warm water.",
+"lv": 1,
+"src": [
+[
+2,
+216
+]
+]
+},
+{
+"t": "Warm water + honing + kaneel + citroen",
+"d": "Meng heet water met honing, een beetje kaneel en een paar druppels citroensap; verspreid over de dag drinken.",
+"lv": 1,
+"src": [
+[
+2,
+216
+]
+]
+},
+{
+"t": "Zonnehoed (echinacea)",
+"d": "Het boek noemt: 5 ml, 2 keer per dag, 10 dagen lang om verkoudheid te voorkomen en te behandelen.",
+"lv": 2,
+"src": [
+[
+2,
+216
+]
+],
+"w": "Opmerking van de app: mensen met een auto-immuunziekte, die afweeronderdrukkende medicijnen gebruiken of allergisch zijn voor composieten, overleggen eerst met hun arts."
+},
+{
+"t": "Vlierbes (elderberry)",
+"d": "Helpt de ziekteduur te verkorten; gebruik vlierbessensiroop.",
+"lv": 2,
+"src": [
+[
+2,
+216
+],
+[
+0,
+229
+]
+]
+},
+{
+"t": "Etherische olie verdampen",
+"d": "Verdamp 3 druppels tijm, citroen, eucalyptus of kruidnagel in de kamer.",
+"lv": 2,
+"src": [
+[
+2,
+216
+]
+]
+},
+{
+"t": "Voldoende slaap, lichte beweging",
+"d": "Slaap 9–10 uur per nacht, wandel of doe lichte yoga. Vermijd suiker, vruchtensap, zuivel en bewerkt voedsel.",
+"lv": 1,
+"src": [
+[
+2,
+216
+]
+]
+}
+]
+},
+"cough": {
+"t": "Hoest",
+"items": [
+{
+"t": "Droge hoest – borst- en rugolie",
+"d": "Meng 3 druppels eucalyptus radiata + 2 druppels tijm (thyme linalool); neem 4–5 druppels van dit mengsel op 1 theelepel (5 ml) basisolie en wrijf dit minstens 2 keer per dag op borst en rug.",
+"lv": 2,
+"src": [
+[
+1,
+92
+]
+]
+},
+{
+"t": "Stomen",
+"d": "Doe 3 druppels lavendel + 3 druppels eucalyptus in een kom heet water, leg een handdoek over uw hoofd en adem de damp in (ogen dicht).",
+"lv": 2,
+"src": [
+[
+1,
+92
+]
+]
+},
+{
+"t": "Slijmhoest",
+"d": "Stomen zoals hierboven; wrijf borst en rug in met een mengsel van eucalyptus 2 druppels, tijm 2, theeboom 1, geranium 1 (6 druppels op 5 ml basisolie).",
+"lv": 3,
+"src": [
+[
+1,
+92
+]
+]
+},
+{
+"t": "Thee van tijm, toorts (mullein), zoethout",
+"d": "Tijmthee tegen keelpijn en hoest; toorts en zoethout worden genoemd bij bronchitis.",
+"lv": 2,
+"src": [
+[
+0,
+141
+],
+[
+0,
+116
+],
+[
+2,
+211
+]
+]
+},
+{
+"t": "Stomen met eucalyptus (bronchitis)",
+"d": "10 druppels eucalyptusolie in een pan kokend water, handdoek over het hoofd en 5–10 minuten inademen. Gebruik 's nachts een luchtbevochtiger om het slijm los te maken.",
+"lv": 2,
+"src": [
+[
+2,
+211
+]
+]
+}
+]
+},
+"bronchitis": {
+"ref": "cough"
+},
+"fever": {
+"t": "Koorts",
+"items": [
+{
+"t": "Duizendbladthee (yarrow)",
+"d": "Drink duizendbladthee of -tinctuur om te zweten en de koorts snel te laten dalen; verkort verkoudheid en koorts.",
+"lv": 2,
+"src": [
+[
+0,
+151
+]
+]
+},
+{
+"t": "Boneset",
+"d": "Bekend kruid tegen koorts, verkoudheid op de borst en griep (als thee).",
+"lv": 3,
+"src": [
+[
+0,
+50
+]
+]
+},
+{
+"t": "Witte-wilgenbastthee",
+"d": "1–2 g wilgenbast ~10 minuten zacht laten koken in 1 kop water; bevat een stof die op aspirine lijkt, werkt pijnstillend en koortsverlagend. NIET voor kinderen of mensen met een aspirine-allergie, niet langdurig gebruiken.",
+"lv": 3,
+"src": [
+[
+0,
+265
+]
+],
+"w": "Opmerking van de app: niet voor kinderen, mensen met een aspirine-allergie of mensen die bloedverdunners gebruiken; niet langdurig gebruiken."
+},
+{
+"t": "Het lichaam koel afnemen",
+"d": "Houd het lichaam koel door het af te nemen of te deppen met lauwwarm water; u kunt een paar druppels etherische olie (lavendel) aan het water toevoegen.",
+"lv": 1,
+"src": [
+[
+1,
+250
+]
+]
+},
+{
+"t": "Genoeg drinken",
+"d": "Blijf vocht aanvullen; bij kinderen benadrukt het boek: veel laten drinken en de temperatuur in de gaten houden.",
+"lv": 1,
+"src": [
+[
+1,
+250
+]
+]
+}
+]
+},
+"runny": {
+"t": "Loopneus / snotneus",
+"items": [
+{
+"t": "Brandnetel (nettle)",
+"d": "Werkt als een natuurlijk antihistaminicum en helpt tegen loopneus en niezen.",
+"lv": 2,
+"src": [
+[
+2,
+205
+]
+]
+},
+{
+"t": "Lokale honing",
+"d": "Dagelijks 1–2 theelepels lokale honing (en stuifmeel), zodat het lichaam langzaam went aan het stuifmeel uit uw eigen streek.",
+"lv": 1,
+"src": [
+[
+2,
+205
+]
+]
+},
+{
+"t": "Neus spoelen met een neti-potje",
+"d": "Maakt het slijm dunner en reinigt de neusholte.",
+"lv": 2,
+"src": [
+[
+2,
+205
+]
+]
+},
+{
+"t": "Etherische olie verdampen",
+"d": "3 druppels pepermunt, eucalyptus, citroen of theeboom.",
+"lv": 2,
+"src": [
+[
+2,
+205
+]
+]
+}
+]
+},
+"stuffy": {
+"t": "Verstopte neus",
+"items": [
+{
+"t": "Stomen met etherische olie",
+"d": "Meng rozemarijn 2 druppels, pepermunt 1, theeboom 1, eucalyptus radiata 1, kardemom 2; doe 3–4 druppels in een kom heet water en adem minstens 10 minuten de damp in (ogen goed dicht).",
+"lv": 3,
+"src": [
+[
+1,
+85
+]
+]
+},
+{
+"t": "Borst- en rugolie",
+"d": "Theeboom 2, rozemarijn 2, eucalyptus radiata 5, tijm 1 druppel; meng 3–5 druppels met 5 ml basisolie of aloë-veragel.",
+"lv": 3,
+"src": [
+[
+1,
+85
+]
+]
+},
+{
+"t": "Zakdoekje met etherische olie",
+"d": "Doe 2 druppels van het mengsel op een papieren zakdoekje en snuif eraan wanneer nodig.",
+"lv": 2,
+"src": [
+[
+1,
+85
+]
+]
+},
+{
+"t": "Cayennepeperthee",
+"d": "Een lezer vertelt dat hij begon met 1/4 theelepel cayennepeper per kop heet water en dat langzaam opbouwde tot 1 theelepel 3 keer per dag; na een paar dagen gingen de bijholtes open (persoonlijk verhaal).",
+"lv": 1,
+"src": [
+[
+3,
+82
+]
+],
+"w": "Opmerking van de app: pepers prikken; niet gebruiken bij maagpijn, reflux of bij jonge kinderen."
+},
+{
+"t": "Eucalyptus / pepermunt verdampen",
+"d": "Verdamp 5 druppels in de kamer om de bijholtes vrij te maken; gebruik een luchtbevochtiger.",
+"lv": 2,
+"src": [
+[
+2,
+254
+]
+]
+}
+]
+},
+"sinus": {
+"t": "Bijholteontsteking",
+"items": [
+{
+"t": "Ademoefening met adem inhouden (Vietnamees krantenartikel)",
+"d": "Oefen 3 keer per dag op een lege maag, op een frisse, rustige plek, telkens ~15 minuten: adem 10 keer diep in, adem dan diep in en houd de adem in met gesloten mond; stel u voor dat de lucht naar de onderbuik (dantian) gaat en daarna naar armen en benen stroomt. De schrijver vertelt dat zijn bijholteontsteking na ongeveer een halve winter regelmatig oefenen over was.",
+"lv": 2,
+"src": [
+[
+12,
+1
+]
+],
+"w": "Opmerking van de app: mensen met hart- en vaatziekten, hoge bloeddruk of astma en zwangere vrouwen moeten de adem niet lang inhouden; stop direct bij duizeligheid of een benauwd gevoel op de borst."
+},
+{
+"t": "Neus spoelen met een neti-potje, luchtbevochtiger",
+"d": "Reinigt de bijholtes; slaap 9–10 uur, beweeg licht.",
+"lv": 2,
+"src": [
+[
+2,
+254
+]
+]
+},
+{
+"t": "Zonnehoed, brandnetel, bromelaïne + quercetine",
+"d": "Zonnehoed 1.000 mg 2 keer per dag; brandnetel 300–500 mg 3 keer per dag (antihistaminicum); bromelaïne en quercetine werken ontstekingsremmend.",
+"lv": 2,
+"src": [
+[
+2,
+254
+]
+]
+},
+{
+"t": "Stomen met etherische olie",
+"d": "Zie het onderdeel Verstopte neus: rozemarijn, pepermunt, theeboom, eucalyptus.",
+"lv": 2,
+"src": [
+[
+1,
+85
+]
+]
+},
+{
+"t": "Voeding",
+"d": "Eet groene bladgroenten, bottenbouillon, knoflook, ui, tijm, gember; vermijd suiker, zuivel en vet eten.",
+"lv": 1,
+"src": [
+[
+2,
+254
+]
+]
+}
+]
+},
+"throat": {
+"t": "Keelpijn / keelontsteking",
+"items": [
+{
+"t": "Warme citroen + honing",
+"d": "Pers verse citroen uit in een kop, voeg honing toe (manuka als u die hebt), giet er heet water op, laat afkoelen tot het warm is en drink het op.",
+"lv": 1,
+"src": [
+[
+1,
+303
+]
+]
+},
+{
+"t": "Gorgelen met citroenwater / cayennepeper",
+"d": "Iemand vertelt dat hij gorgelde met warm citroenwater en warm water met cayennepeper, cayennethee dronk en vitamine C nam, waarna zijn amandelontsteking verdween (persoonlijk verhaal).",
+"lv": 1,
+"src": [
+[
+3,
+79
+]
+],
+"w": "Opmerking van de app: geen cayennepeper bij maagpijn; kinderen alleen laten gorgelen met lauw zoutwater."
+},
+{
+"t": "Gorgelen met kruidenthee",
+"d": "Salie- of andere kruidenthee als gorgelwater, meerdere keren per dag, verlicht de pijn en werkt antibacterieel.",
+"lv": 2,
+"src": [
+[
+0,
+150
+],
+[
+0,
+132
+]
+]
+},
+{
+"t": "Keel stomen (strottenhoofdontsteking)",
+"d": "Roomse kamille 2 druppels, lavendel 3, tijm 2; 3–4 druppels in een kom heet water, inademen door de neus.",
+"lv": 2,
+"src": [
+[
+1,
+105
+]
+]
+},
+{
+"t": "Olie voor de hals",
+"d": "Roomse kamille 5 druppels, tijm 1, citroen 2; meng 3–5 druppels met 5 ml basisolie en breng aan op de hals en achter de oren.",
+"lv": 2,
+"src": [
+[
+1,
+105
+]
+]
+}
+]
+},
+"headache": {
+"t": "Hoofdpijn / migraine",
+"items": [
+{
+"t": "Lavendel + pepermunt",
+"d": "Wrijf 3 druppels van elk op de nek en de slapen.",
+"lv": 2,
+"src": [
+[
+2,
+242
+]
+]
+},
+{
+"t": "Moederkruid (feverfew)",
+"d": "Dagelijks gebruiken om migraine te voorkomen (thee of tinctuur). Niet gebruiken tijdens de zwangerschap.",
+"lv": 3,
+"src": [
+[
+0,
+80
+]
+],
+"w": "Opmerking van de app: niet gebruiken bij zwangerschap, allergie voor composieten of gebruik van bloedverdunners."
+},
+{
+"t": "Spanningshoofdpijn",
+"d": "Masseer rond de schedelbasis en langs de haargrens met een verdund lavendelmengsel.",
+"lv": 2,
+"src": [
+[
+1,
+102
+]
+]
+},
+{
+"t": "Marjolein (marjoram)",
+"d": "Opsnuiven of 2–3 druppels in de verdamper of het bad helpt de spieren te ontspannen en spanningshoofdpijn te verlichten.",
+"lv": 2,
+"src": [
+[
+0,
+139
+]
+]
+},
+{
+"t": "Magnesium, vaste slaaptijden",
+"d": "Het boek raadt 500 mg magnesium per dag aan; houd vaste slaaptijden aan en vermijd alcohol, cafeïne en suiker.",
+"lv": 2,
+"src": [
+[
+2,
+242
+]
+]
+}
+]
+},
+"diarrhea": {
+"t": "Diarree",
+"items": [
+{
+"t": "Vocht aanvullen",
+"d": "Het grootste probleem bij diarree is uitdroging — drink kokoswater, bottenbouillon, dunne rijstepap.",
+"lv": 1,
+"src": [
+[
+1,
+251
+],
+[
+2,
+219
+]
+]
+},
+{
+"t": "Gember",
+"d": "Remt darmontsteking: 500 mg 1–3 keer per dag als thee of capsule.",
+"lv": 1,
+"src": [
+[
+2,
+219
+]
+]
+},
+{
+"t": "Thee van wilde-aardbeienblad",
+"d": "Blad en wortel van de aardbei werken samentrekkend; gebruik de thee bij diarree en dysenterie.",
+"lv": 3,
+"src": [
+[
+0,
+208
+]
+]
+},
+{
+"t": "Geschikt eten",
+"d": "Banaan, appelmoes, rijstepap, pompoen, gekookte wortel.",
+"lv": 1,
+"src": [
+[
+2,
+219
+]
+]
+},
+{
+"t": "Buikolie",
+"d": "2–3 druppels kruidnagel- of gemberolie gemengd met 1 theelepel kokosolie, op de buik wrijven.",
+"lv": 2,
+"src": [
+[
+2,
+219
+]
+]
+}
+]
+},
+"constipation": {
+"t": "Verstopping",
+"items": [
+{
+"t": "Chiazaad / lijnzaad",
+"d": "2–3 eetlepels per dag met water om de dikke darm te smeren.",
+"lv": 1,
+"src": [
+[
+2,
+217
+]
+]
+},
+{
+"t": "Iepenbast & heemst (slippery elm, marshmallow)",
+"d": "Bevochtigen de dikke darm; gebruiken volgens de aanwijzingen.",
+"lv": 3,
+"src": [
+[
+2,
+217
+]
+]
+},
+{
+"t": "Warm water + beweging",
+"d": "Drink verspreid over de dag veel warm water; stevig wandelen, yoga.",
+"lv": 1,
+"src": [
+[
+2,
+217
+]
+]
+},
+{
+"t": "Veel vezels eten",
+"d": "Groene bladgroenten, okra, appels, bananen, gedroogde pruimen, vijgen, zoete aardappel.",
+"lv": 1,
+"src": [
+[
+2,
+217
+]
+]
+},
+{
+"t": "Gember- / venkelolie",
+"d": "1–2 druppels met water, 2 keer per dag (volgens het boek).",
+"lv": 2,
+"src": [
+[
+2,
+217
+]
+],
+"w": "Opmerking van de app: etherische olie innemen brengt risico's mee, ook in kleine doses — gebruik alleen olie die duidelijk geschikt is verklaard voor voeding, niet voor kinderen en zwangere vrouwen; vraag liefst eerst een arts."
+}
+]
+},
+"heartburn": {
+"t": "Maagzuur / reflux",
+"items": [
+{
+"t": "Zoethout",
+"d": "Kalmeert de maag: 500–1.000 mg per dag.",
+"lv": 2,
+"src": [
+[
+2,
+202
+]
+],
+"w": "Opmerking van de app: zoethout kan bij langdurig gebruik de bloeddruk verhogen en het kalium verlagen — mensen met hoge bloeddruk, hart- of nierziekte en zwangere vrouwen vermijden het."
+},
+{
+"t": "Gember",
+"d": "Brengt het zuur in balans: 500 mg of 1 kop thee, 2 keer per dag.",
+"lv": 1,
+"src": [
+[
+2,
+202
+]
+]
+},
+{
+"t": "Appelciderazijn of zuiveringszout",
+"d": "1 eetlepel appelciderazijn in water, of 1/4 theelepel zuiveringszout in water; probeer wat beter helpt.",
+"lv": 1,
+"src": [
+[
+2,
+202
+]
+]
+},
+{
+"t": "Gewoontes",
+"d": "Eet kleine porties, kauw goed, eet niet in de 3 uur voor het slapengaan; vermijd chocolade, alcohol, pittig en gefrituurd eten.",
+"lv": 1,
+"src": [
+[
+2,
+202
+]
+]
+}
+]
+},
+"indigestion": {
+"ref": "heartburn"
+},
+"insomnia": {
+"t": "Slapeloosheid",
+"items": [
+{
+"t": "Roomse-kamillethee",
+"d": "Een kop voor het slapengaan helpt tegen angst.",
+"lv": 1,
+"src": [
+[
+2,
+237
+]
+]
+},
+{
+"t": "Valeriaanwortel (valerian)",
+"d": "300–900 mg voor het slapengaan.",
+"lv": 2,
+"src": [
+[
+2,
+237
+]
+],
+"w": "Opmerking van de app: niet combineren met alcohol of slaapmiddelen; niet autorijden na gebruik."
+},
+{
+"t": "Lavendel / Roomse kamille verdampen",
+"d": "5 druppels in de slaapkamer.",
+"lv": 2,
+"src": [
+[
+2,
+237
+]
+]
+},
+{
+"t": "Gewoontes",
+"d": "Ochtendzon opzoeken, sporten, geen beeldschermen in de 3 uur voor het slapengaan, een donkere en stille slaapkamer, een vaste bedtijd.",
+"lv": 1,
+"src": [
+[
+2,
+237
+]
+]
+}
+]
+},
+"anxiety": {
+"t": "Stress / angst",
+"items": [
+{
+"t": "Roomse-kamillethee",
+"d": "1–2 koppen per dag kalmeren de zenuwen.",
+"lv": 1,
+"src": [
+[
+2,
+207
+]
+]
+},
+{
+"t": "Ashwagandha",
+"d": "300–500 mg per dag helpt het cortisol onder controle te houden.",
+"lv": 2,
+"src": [
+[
+2,
+207
+]
+],
+"w": "Opmerking van de app: niet gebruiken bij zwangerschap, een te snel werkende schildklier of gebruik van kalmeringsmiddelen."
+},
+{
+"t": "Citroenmelisse, valeriaan",
+"d": "Extra ondersteunende kruiden die het boek noemt.",
+"lv": 2,
+"src": [
+[
+2,
+207
+]
+]
+},
+{
+"t": "Etherische olie verdampen",
+"d": "Lavendel, Roomse kamille of ylang-ylang om te ontspannen.",
+"lv": 2,
+"src": [
+[
+2,
+207
+]
+]
+},
+{
+"t": "Leefstijl",
+"d": "Meditatie, gebed, yoga, wandelen in de natuur, 8 uur slapen.",
+"lv": 1,
+"src": [
+[
+2,
+207
+]
+]
+}
+]
+},
+"burn": {
+"t": "Brandwond (1e–2e graad, klein)",
+"items": [
+{
+"t": "Koel water",
+"d": "Laat 20 minuten koel (niet koud) water over de brandwond lopen en was daarna met zeep.",
+"lv": 1,
+"src": [
+[
+2,
+212
+]
+]
+},
+{
+"t": "Aloë-veragel",
+"d": "Breng dagelijks een dun laagje pure aloë vera aan tot de wond genezen is.",
+"lv": 1,
+"src": [
+[
+2,
+212
+]
+]
+},
+{
+"t": "Lavendelolie",
+"d": "2–5 druppels, 3 keer per dag, helpt sneller genezen.",
+"lv": 2,
+"src": [
+[
+2,
+212
+]
+]
+},
+{
+"t": "Manukahoning",
+"d": "Breng dagelijks een dun laagje aan; werkt natuurlijk antibacterieel. Prik blaren niet door.",
+"lv": 2,
+"src": [
+[
+2,
+212
+]
+]
+}
+]
+},
+"joint": {
+"t": "Gewrichtspijn / artritis",
+"items": [
+{
+"t": "Kurkuma + zwarte peper",
+"d": "1.000–3.000 mg kurkuma per dag, samen met zwarte peper voor een betere opname.",
+"lv": 1,
+"src": [
+[
+2,
+208
+]
+]
+},
+{
+"t": "Wierook (boswellia)",
+"d": "500–1.500 mg per dag tegen ontsteking.",
+"lv": 2,
+"src": [
+[
+2,
+208
+]
+]
+},
+{
+"t": "Wrijfolie van wierook + mirre",
+"d": "3 druppels van elk gemengd met 1/4 theelepel kokosolie, op de pijnlijke plek wrijven.",
+"lv": 2,
+"src": [
+[
+2,
+208
+]
+]
+},
+{
+"t": "Smeerwortelzalf (comfrey)",
+"d": "Op de huid aanbrengen bij kniepijn, rugpijn, verstuiking. Niet innemen, niet gebruiken tijdens de zwangerschap.",
+"lv": 3,
+"src": [
+[
+0,
+66
+]
+],
+"w": "Opmerking van de app: smeerwortel alleen op een gave huid gebruiken, niet op open wonden en niet langer dan 10 dagen achter elkaar."
+}
+]
+},
+"allergy": {
+"ref": "runny"
+}
+}
+}

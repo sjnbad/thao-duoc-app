@@ -579,6 +579,7 @@ def build_lang(lang, books, out_vi, payload_vi):
     payload.update({
         "lib": {"books": [{"t": ui_books.get(b["s"], b["t"])} for b in books], "E": out, "K": K},
         "guide": guide.get("guide", payload_vi["guide"]), "redflag": guide.get("redflag", payload_vi["redflag"]),
+        "gbooks": guide.get("books", payload_vi["gbooks"]),
         "lex": lexd.get("lex", payload_vi["lex"]), "herbs": lexd.get("herbs", payload_vi["herbs"]),
         "oils": oils, "omethods": methods,
         "oquick": load(os.path.join(LD, "data", "quick.json"), payload_vi["oquick"]),

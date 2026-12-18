@@ -84,6 +84,9 @@ details summary{cursor:pointer;color:var(--green2);font-size:14px}
 .tabs button{flex:1;border:0;background:transparent;color:var(--muted);font:inherit;font-size:15px;font-weight:600;padding:10px 6px;border-radius:10px;cursor:pointer}
 .tabs button.on{background:var(--green);color:var(--paper)}
 .lib h3{font-family:var(--serif);font-size:17px;margin:0;line-height:1.3}
+.libhead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;width:100%;border:0;background:none;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.libx{flex:0 0 auto;color:var(--muted);font-size:13px;line-height:1.8}
+.libfold{display:block;margin:12px 0 0 auto;border:1px solid var(--line);background:transparent;color:var(--green2);border-radius:10px;padding:7px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .lib .meta{font-size:12.5px;color:var(--muted);margin-top:2px}
 .lib ul{margin:8px 0 0;padding-left:18px;font-size:15px}
 .lib li{margin:5px 0}
@@ -736,13 +739,20 @@ function main(G) {
   function liHtml(li) { return '<li class="' + (Lib.isWarn(li) ? "wn" : (Lib.isRecipe(li) ? "rc" : "")) + '">' + li + "</li>"; }
   function libCard(i) {
     var e = Lib.L.E[i], b = Lib.L.books[e[0]];
-    return '<div class="card lib open"><h3>' + e[2] + '</h3><div class="meta">' + esc(b.t) + (e[4] ? " · tr. " + esc(e[4]) : "") + "</div>" +
-      (e[5] ? '<div class="intro">' + e[5] + "</div>" : "") + "<ul>" + e[6].map(liHtml).join("") + "</ul></div>";
+    return '<div class="card lib open" data-i="' + i + '"><button class="libhead" title="Bấm để thu gọn"><h3>' + e[2] +
+      '</h3><span class="libx" aria-hidden="true">▲</span></button><div class="meta">' + esc(b.t) + (e[4] ? " · tr. " + esc(e[4]) : "") + "</div>" +
+      (e[5] ? '<div class="intro">' + e[5] + "</div>" : "") + "<ul>" + e[6].map(liHtml).join("") + "</ul>" +
+      '<button class="libfold">Thu gọn ▲</button></div>';
   }
   function titem(i) { var e = Lib.L.E[i]; return '<button class="titem" data-i="' + i + '">' + e[2] + (e[4] ? " <small>· tr. " + esc(e[4]) + "</small>" : "") + "</button>"; }
   $("lout").addEventListener("click", function (e) {
-    var ti = e.target.closest(".titem"); if (!ti) return;
-    var d = document.createElement("div"); d.innerHTML = libCard(+ti.dataset.i); ti.replaceWith(d.firstChild);
+    var ti = e.target.closest(".titem"), d = document.createElement("div");
+    if (ti) { d.innerHTML = libCard(+ti.dataset.i); ti.replaceWith(d.firstChild); return; }
+    var f = e.target.closest(".libhead, .libfold"); if (!f) return;      // thu gọn lại thành dòng tên
+    var card = f.closest(".lib"), fromBottom = f.classList.contains("libfold");
+    d.innerHTML = titem(+card.dataset.i); var row = d.firstChild; card.replaceWith(row);
+    if (fromBottom) row.scrollIntoView({ block: "nearest" });
+    row.focus({ preventScroll: true });
   });
   // ---------- tab "Tìm hiểu về tinh dầu" ----------
   var OILS = G.oils || [], OMETH = G.omethods || [], QUICK = G.oquick || [], oilOpen = -1, oilAll = false;
@@ -887,14 +897,14 @@ function main(G) {
       var ne = !Q.acc && (nq.length >= 4 ? o._NE.indexOf(" " + nq) >= 0 : o._NE.indexOf(" " + nq + " ") >= 0);
       if (nv || ne) s += 1000;
     }
-    Q.intents.forEach(function (x) {
+    o._b = Q.intents.map(function (x) {   // điểm thô từng nhu cầu; oilRender chuẩn hoá theo loại mạnh nhất
       var b = 0;
       x.m.forEach(function (m, k) {      // từ đứng đầu danh sách là trọng tâm, nặng ký hơn
         var w = k < 2 ? 3 : k < 5 ? 2 : 1;
         if (oHas(o._U, m)) b += 4 * w;
-        if (oHas(o._T, m)) b += w;
+        if (oHas(o._T, m)) b += 2 * w;     // nhãn công thức trong sách
       });
-      s += Math.min(b, 40);
+      return b;
     });
     if (Q.rest) {
       if (oHas(o._U, Q.rest)) s += 12;
@@ -911,6 +921,10 @@ function main(G) {
     if (raw) {
       Q = oilQuery(raw);
       list.forEach(function (x) { x[2] = oilScore(x[0], Q); });
+      Q.intents.forEach(function (_, k) {   // mỗi nhu cầu tối đa 40 điểm, chia theo loại mạnh nhất
+        var mx = Math.max.apply(null, list.map(function (x) { return x[0]._b[k]; }));
+        if (mx > 0) list.forEach(function (x) { x[2] += 40 * x[0]._b[k] / mx; });
+      });
       list = list.filter(function (x) { return x[2] > 0; })
         .sort(function (a, b) { return b[2] - a[2] || a[1] - b[1]; });
       if (list.length && list[0][2] >= 1000 && !Q.intents.length)       // gõ tên: chỉ hiện tên khớp
@@ -921,7 +935,7 @@ function main(G) {
     }
     var more = [];
     if (Q && Q.intents.length && list.length > 12) {
-      var top = list[0][2] % 1000, cut = Math.max(8, top * 0.45);
+      var top = list[0][2] % 1000, cut = Math.max(6, top * 0.4);
       var k = list.findIndex(function (x) { return x[2] < 1000 && x[2] < cut; });
       if (k > 0 && k < list.length) { more = list.slice(k); if (!oilAll) list = list.slice(0, k); }
     }

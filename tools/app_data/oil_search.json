@@ -290,6 +290,42 @@
    ]
   },
   {
+   "id": "allergy",
+   "label": "Dị ứng, viêm mũi dị ứng",
+   "q": [
+    "viem mui di ung",
+    "di ung mui",
+    "mui di ung",
+    "di ung thoi tiet",
+    "di ung phan hoa",
+    "di ung bui",
+    "so mui di ung",
+    "hat xi hoi",
+    "hat xi",
+    "hat hoi",
+    "ngua mui",
+    "ngua mat",
+    "chay nuoc mat",
+    "phan hoa",
+    "viem mui",
+    "di ung",
+    "hay fever",
+    "allergy"
+   ],
+   "m": [
+    "viem mui di ung",
+    "di ung phan hoa",
+    "hat hoi",
+    "di ung",
+    "viem mui",
+    "so mui",
+    "nghet mui",
+    "viem xoang",
+    "nghet xoang",
+    "hen"
+   ]
+  },
+  {
    "id": "cold",
    "label": "Cảm lạnh, cảm cúm",
    "q": [
@@ -331,7 +367,9 @@
     "kho tho bang mui",
     "thong mui",
     "so mui",
-    "chay mui"
+    "chay mui",
+    "chay nuoc mui",
+    "nuoc mui"
    ],
    "m": [
     "nghet mui",
@@ -547,7 +585,26 @@
   "cum": "cúm",
   "sot": "sốt",
   "seo": "sẹo",
-  "phu": "phù"
+  "phu": "phù",
+  "nam": "nấm",
+  "gan": "gan",
+  "san": "sán",
+  "bong": "bỏng",
+  "nac": "nấc",
+  "toc": "tóc",
+  "sung": "sưng",
+  "viem": "viêm",
+  "non": "nôn",
+  "hen": "hen",
+  "gau": "gàu",
+  "mun": "mụn",
+  "ham": "hăm",
+  "gut": "gút",
+  "oi": "ói",
+  "ngua": "ngứa",
+  "giun": "giun",
+  "cham": "chàm",
+  "suyen": "suyễn"
  },
  "notes": [
   {

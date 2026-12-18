@@ -23,16 +23,30 @@
 
 ## Chạy app
 
-- **Trên mạng:** https://sjnbad.github.io/thao-duoc-app/ (GitHub Pages, tự cập nhật mỗi lần đẩy lên nhánh `main`).
-- **Cách nhanh nhất:** mở `app/index.html` bằng trình duyệt (máy tính hoặc điện thoại). File này đã gộp sẵn toàn bộ dữ liệu, chạy được không cần mạng, không cần máy chủ.
+- **Trên mạng:** https://sjnbad.github.io/thao-duoc-app/ (GitHub Pages, tự cập nhật mỗi lần đẩy lên nhánh `main`). Trang đầu cho chọn ngôn ngữ.
+- **Cách nhanh nhất:** mở `app/index.html` (tiếng Việt) hoặc `app/nl/index.html` (tiếng Hà Lan) bằng trình duyệt (máy tính hoặc điện thoại). File này đã gộp sẵn toàn bộ dữ liệu, chạy được không cần mạng, không cần máy chủ.
+
+## Nhiều ngôn ngữ
+
+- `index.html` ở gốc kho là **trang chọn ngôn ngữ**; nó nhớ lựa chọn của người dùng (localStorage) và lần sau vào thẳng app đúng ngôn ngữ.
+- **Tiếng Việt** (`app/index.html`) là bản gốc. **Tiếng Hà Lan** (`app/nl/index.html`) đã dịch xong toàn bộ 13 cuốn (91 file tóm tắt, 687 mục, 125 loại tinh dầu, cả 3 tab). **Tiếng Anh** chưa làm.
+- Bản dịch nằm ở `i18n/<mã ngôn ngữ>/`:
+  - `summaries/<sách>/*.md` — bản dịch từng file tóm tắt, **thẳng hàng từng dòng** với bản tiếng Việt (cùng số dòng, cùng kiểu dòng, cùng số liệu).
+  - `data/*.json` — giao diện (`ui.json`, `lang.json`), tên sách (`books.json`), từ điển triệu chứng (`lexicon.json`), tóm tắt nhanh (`quick.json`), hướng dẫn và cờ đỏ (`guide.json`), tinh dầu (`oils.json`), từ điển nhu cầu cho ô tìm tinh dầu (`oil_search.json`).
+  - `GLOSSARY.md` — quy ước dịch: tên cây và tinh dầu, số 112 thay cho 115, ghi chú app sửa cho người Hà Lan, xưng hô "u".
+- Kiểm tra bản dịch: `python3 tools/check_i18n.py nl [mã sách]` — so từng dòng với bản tiếng Việt (kiểu dòng, số trang `tr.` ↔ `p.`, các con số, các nhãn `Ghi chú của app` ↔ `Opmerking van de app`, dấu tiếng Việt còn sót).
+- Dựng cả hai bản: `python3 tools/build_app.py vi nl`. Cuốn nào chưa dịch thì bản dịch tự dùng tiếng Việt cho cuốn đó và báo ra màn hình.
 
 ## Cấu trúc
 
 | Thư mục | Nội dung |
 |---|---|
-| `app/` | `index.html` (app đã dựng) và `app.tpl.html` (mẫu giao diện, chưa có dữ liệu) |
+| `index.html` (gốc kho) | Trang chọn ngôn ngữ |
+| `app/` | `index.html` (bản tiếng Việt đã dựng), `nl/index.html` (bản tiếng Hà Lan) và `app.tpl.html` (mẫu giao diện, chưa có dữ liệu) |
 | `summaries/<sách>/*.md` | Bản tóm tắt tiếng Việt từng cuốn, định dạng Markdown |
-| `tools/build_app.py` | Dựng `app/index.html` từ `summaries/` và `tools/app_data/` |
+| `i18n/<ngôn ngữ>/` | Bản dịch: `summaries/` thẳng hàng từng dòng, `data/*.json` cho giao diện và dữ liệu, `GLOSSARY.md` quy ước dịch |
+| `tools/build_app.py` | Dựng `app/index.html` (và `app/<ngôn ngữ>/index.html`) từ `summaries/`, `i18n/` và `tools/app_data/` |
+| `tools/check_i18n.py` | Kiểm tra bản dịch có thẳng hàng với bản tiếng Việt không |
 | `tools/app_data/` | Từ điển triệu chứng; bảng “tóm tắt nhanh” kèm mức độ khó và cảnh báo; `oil_names.json` tên song ngữ, `oil_latin.json` tên khoa học, `oil_images.json` ảnh cây, `oil_notes.json` ghi chú riêng từng loại (ngoại lệ đường uống, từ khóa tìm), `oil_search.json` từ điển nhu cầu cho ô tìm tinh dầu |
 | `tools/` (còn lại) | Script cũ: dựng PDF tóm tắt (`mkpdf.py`), chụp màn hình kiểm thử (`shot*.py`) |
 

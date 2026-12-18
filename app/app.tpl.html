@@ -105,6 +105,14 @@ details summary{cursor:pointer;color:var(--green2);font-size:14px}
   font-weight:600;line-height:1.25;text-align:center;padding:8px 6px;cursor:pointer;overflow:hidden}
 .oilbox:hover,.oilbox:focus-visible{border-color:var(--green2);background:var(--leaf)}
 .oilbox.on{background:var(--green);border-color:var(--green);color:var(--paper)}
+.oilbox .dropfb{display:none;line-height:0}
+.oilbox.nopic .dropfb,.oilbox:not(:has(.thumb)) .dropfb{display:block}
+.oildet .lat{font-size:13px;color:var(--muted);margin:0 0 2px}
+.oilbox .thumb{width:100%;flex:1 1 auto;min-height:0;object-fit:cover;border-radius:9px;background:var(--leaf)}
+.oilpic{margin:10px 0 2px}
+.oilpic img{width:100%;max-height:230px;object-fit:cover;border-radius:12px;display:block;background:var(--leaf)}
+.oilpic figcaption{font-size:12px;color:var(--muted);margin-top:4px}
+.oilpic a{color:var(--muted)}
 .oilbox .drop{width:19px;height:19px;color:var(--green2);flex:0 0 auto}
 .oilbox.on .drop{color:var(--paper)}
 .oilbox small{display:block;font-weight:400;font-size:11.5px;color:var(--muted);margin-top:1px}
@@ -116,6 +124,10 @@ details summary{cursor:pointer;color:var(--green2);font-size:14px}
 .oildet h4{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:14px 0 5px;font-weight:600}
 .oildet ul{margin:0;padding-left:18px}
 .oildet li{margin:4px 0}
+ .oildet ul.how{margin:0;padding-left:18px}
+.oildet ul.how li{margin:6px 0}
+.rxbox{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.rxbox summary{cursor:pointer;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
 .oildet .rx{border-left:2px solid var(--line);padding:2px 0 2px 10px;margin:6px 0;font-size:15px}
 .oildet .rx b{color:var(--green);font-weight:600}
 .safe{background:var(--leaf);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:15px}
@@ -724,19 +736,53 @@ function main(G) {
     var d = document.createElement("div"); d.innerHTML = libCard(+ti.dataset.i); ti.replaceWith(d.firstChild);
   });
   // ---------- tab "Tìm hiểu về tinh dầu" ----------
-  var OILS = G.oils || [], OMETH = G.omethods || [], oilOpen = -1, oilAll = false;
+  var OILS = G.oils || [], OMETH = G.omethods || [], QUICK = G.oquick || [], oilOpen = -1, oilAll = false;
   function ofold(s) { return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/<[^>]+>/g, " "); }
   var DROP = '<svg class="drop" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.7c3.6 4.5 6.3 8 6.3 11.4A6.3 6.3 0 0 1 12 20.4a6.3 6.3 0 0 1-6.3-6.3C5.7 10.7 8.4 7.2 12 2.7z"/></svg>';
   function oilBox(o, i) {
     var risky = o.c && /tránh thai kỳ|không dùng|nhạy nắng|nhiều thuốc/i.test(o.c);
     return '<button class="oilbox' + (i === oilOpen ? " on" : "") + '" data-o="' + i + '">' +
-      (risky ? '<span class="flag" title="Có lưu ý an toàn">▲</span>' : "") + DROP +
+      (risky ? '<span class="flag" title="Có lưu ý an toàn">▲</span>' : "") +
+      (o.im ? '<img class="thumb" loading="lazy" alt="" src="' + esc(o.im) +
+        '" onerror="var b=this.closest(\'.oilbox\');this.remove();b.classList.add(\'nopic\')">' : "") +
+      '<span class="dropfb">' + DROP + "</span>" +
       '<span>' + esc(o.n) + "</span>" + (o.e ? "<small>" + esc(o.e) + "</small>" : "") + "</button>";
+  }
+  // mức tối đa trên da (%) -> số giọt tối đa cho 30 ml dầu nền (1 giọt ≈ 0,05 ml)
+  function maxDrops(d) {
+    var m = String(d).match(/([\d]+(?:[.,]\d+)?)\s*%/); if (!m) return 0;
+    return Math.max(1, Math.round(parseFloat(m[1].replace(",", ".")) * 6));
+  }
+  function oilHow(o) {
+    var warn = [], c = (o.c || "") + " " + (o.k || "") + " " + (o.a || ""), md = maxDrops(o.d);
+    if (md) warn.push("Riêng loại này, khi bôi lên da dùng <b>tối đa khoảng " + md +
+      " giọt cho mỗi 30 ml dầu nền</b> (sách ghi mức tối đa " + esc(o.d) + ").");
+    if (/nhạy nắng|ra nắng/i.test(c)) warn.push("<b>Không bôi lên da trước khi ra nắng</b> — chờ ít nhất 12 giờ, nếu không da có thể bỏng nắng nặng.");
+    if (/tránh thai kỳ|mang thai/i.test(c)) warn.push("<b>Không dùng khi mang thai.</b>");
+    if (/cho con bú/i.test(c)) warn.push("<b>Không dùng khi cho con bú.</b>");
+    if (/trẻ sơ sinh|trẻ nhỏ|trẻ em|trẻ dưới/i.test(c)) warn.push("<b>Không dùng cho trẻ nhỏ</b> hoặc không bôi gần mặt trẻ — xem phần lưu ý bên dưới.");
+    if (/bồn tắm|vòi sen/i.test(c)) warn.push("<b>Không cho loại này vào bồn tắm</b> ở dạng nguyên chất.");
+    if (/kích ứng/i.test(c)) warn.push("Dễ gây kích ứng da — thử một ít ở cổ tay trước, pha loãng hơn mức thường.");
+    var h = "<h4>Cách dùng đơn giản</h4><ul class=\"how\">";
+    h += QUICK.map(function (q) { return "<li><b>" + esc(q[0]) + ":</b> " + q[1] + "</li>"; }).join("");
+    h += "</ul>";
+    h += '<div class="safe' + (warn.length ? " warn" : "") + '" style="margin-top:10px">' +
+      "<p><b>Không uống tinh dầu, không nhỏ dưới lưỡi.</b> Tinh dầu đậm đặc gấp hàng chục lần cây tươi; " +
+      "uống có thể làm bỏng niêm mạc, hại gan thận. Các sách trong thư viện này đều viết cho cách " +
+      "<b>ngửi và bôi ngoài da</b>. Nếu muốn dùng đường uống thì phải có người được phép kê đơn hướng dẫn.</p>" +
+      warn.map(function (w) { return "<p>" + w + "</p>"; }).join("") + "</div>";
+    return h;
   }
   function oilDetail(i) {
     var o = OILS[i], h = '<div class="card oildet"><button class="oilclose" aria-label="Đóng">×</button>' +
       "<h3>" + esc(o.n) + "</h3>" + (o.e ? '<p class="en">' + esc(o.e) + "</p>" : "");
-    h += "<h4>Công dụng theo sách</h4><p style=\"margin:0\">" + o.u + ".</p>";
+    if (o.l) h += '<p class="lat"><i>' + esc(o.l) + "</i></p>";
+    if (o.im) h += '<figure class="oilpic"><img loading="lazy" src="' + esc(o.im) +
+      '" alt="Cây ' + esc(o.n) + '" onerror="this.closest(\'figure\').remove()">' +
+      '<figcaption><a href="' + esc(o.ip) + '" target="_blank" rel="noopener">' +
+      "ảnh: Wikimedia Commons</a></figcaption></figure>";
+    h += oilHow(o);
+    h += "<h4>Dùng cho bệnh gì</h4><p style=\"margin:0\">" + o.u + ".</p>";
     if (o.c || o.d || o.h || o.k || o.a) {
       var hard = (o.c && /không dùng|tránh thai kỳ/i.test(o.c)) || o.k || o.a;
       h += "<h4>Lưu ý an toàn</h4><div class=\"safe" + (hard ? " warn" : "") + '">';
@@ -748,17 +794,20 @@ function main(G) {
       h += "</div>";
     }
     if (o.r && o.r.length) {
-      h += "<h4>Cách dùng thật trong các bài thuốc (" + o.r.length + ")</h4>";
-      h += o.r.map(function (r, n) {
+      h += '<details class="rxbox"' + (oilAll ? " open" : "") + "><summary>Công thức phối nhiều loại với nhau (" +
+        o.r.length + ")</summary>" +
+        '<p class="sub" style="margin:8px 0 10px">Đây là các công thức trong sách, dành cho người muốn tự pha. ' +
+        "<b>Các con số là số giọt</b> của từng loại khi trộn chung thành một lọ hỗn hợp — ví dụ " +
+        "“an tức hương 10 + tiêu đen 5 + phong lữ 15” nghĩa là nhỏ 10 giọt an tức hương, 5 giọt tiêu đen và " +
+        "15 giọt phong lữ vào cùng một lọ. Hỗn hợp đó <b>chưa dùng ngay được</b>: lấy 2–5 giọt hỗn hợp pha vào " +
+        "1 thìa cà phê dầu nền để xoa, hoặc 3–5 giọt cho một bát nước xông. Không cần pha đủ các loại — " +
+        "dùng một mình loại này theo cách ở trên vẫn được.</p>";
+      h += o.r.map(function (r) {
         var e = Lib.L.E[r[0]], li = e[6][r[1]];
         if (r.length > 2 && r[2] >= 0) li = li.split("<br>")[r[2]] || li;   // chỉ lấy đúng ý có tinh dầu này
-        return '<div class="rx' + (n >= 5 && !oilAll ? " hidden" : "") + '"><b>' + e[2] + "</b> · " +
-          esc(Lib.L.books[e[0]].t) + "<br>" + li + "</div>";
-      }).join("");
-      if (o.r.length > 5 && !oilAll)
-        h += '<button class="btn ghost" id="omore" style="margin-top:8px">+ Hiện thêm ' + (o.r.length - 5) + " ví dụ</button>";
+        return '<div class="rx"><b>' + e[2] + "</b> · " + esc(Lib.L.books[e[0]].t) + "<br>" + li + "</div>";
+      }).join("") + "</details>";
     }
-    h += '<p class="sub" style="margin:14px 0 0">Liều pha chung cho mọi loại tinh dầu: xem “Các cách dùng tinh dầu và liều pha” ở cuối trang. Tinh dầu luôn pha loãng trước khi bôi và không uống.</p>';
     return h + "</div>";
   }
   function oilRender() {
@@ -780,7 +829,6 @@ function main(G) {
     });
     $("odet").addEventListener("click", function (e) {
       if (e.target.closest(".oilclose")) { oilOpen = -1; oilAll = false; oilRender(); }
-      else if (e.target.closest("#omore")) { oilAll = true; oilRender(); }
     });
     oilRender();
   }

@@ -305,6 +305,22 @@ def oil_recipes(oil, out, books):
     return hits
 
 
+# Cách dùng gọn cho người mới: rút từ bảng 2 của Worwood, ghi rõ liều và lượng nước/dầu.
+QUICK_METHODS = [
+    ["Xông hơi (bát nước nóng)", "3–5 giọt vào bát nước vừa sôi (khoảng 0,5 lít). Trùm khăn kín đầu, "
+     "mặt cách mặt nước 30 cm, <b>nhắm mắt</b>, hít bằng mũi 2–3 giây mỗi hơi. Tối đa 5–10 phút."],
+    ["Hít nhanh", "1–2 giọt lên khăn giấy, hít khi cần. Đây là cách đơn giản và an toàn nhất."],
+    ["Máy khuếch tán", "3–5 giọt. Loại dùng nước thì giữ đủ nước để tinh dầu không bị cháy."],
+    ["Xoa bóp", "10–30 giọt cho mỗi 30 ml dầu nền (dầu dừa, ô liu, hạnh nhân) — tức khoảng "
+     "2–5 giọt cho 1 thìa cà phê. <b>Không bôi tinh dầu nguyên chất lên da.</b>"],
+    ["Tắm bồn", "3–8 giọt, nhưng phải <b>pha trước</b> vào một thìa dầu nền, sữa hoặc muối rồi mới "
+     "cho vào bồn — nhỏ thẳng vào nước thì dầu nổi váng và gây rát da."],
+    ["Ngâm chân", "5–8 giọt trong một chậu nước ấm, ngâm tối đa 20 phút."],
+    ["Xịt phòng", "8–10 giọt cho khoảng 0,5 lít nước để tạo hương (10–20 giọt nếu muốn làm sạch "
+     "không khí). Lắc đều mỗi lần xịt."],
+]
+
+
 def read_methods():
     """Bảng 2 của Worwood: các cách dùng tinh dầu kèm liều."""
     path = os.path.join(SUM, "worwood", "01.md")
@@ -321,6 +337,10 @@ def read_methods():
         elif ln.strip().startswith("- ") and out:       # dòng con thụt vào
             out[-1] += "<br>" + md2html(ln.strip()[2:])
     return out
+
+
+LATIN = json.load(open(os.path.join(DATA, "oil_latin.json"), encoding="utf-8"))["latin"]
+PICS = json.load(open(os.path.join(DATA, "oil_images.json"), encoding="utf-8"))["img"]
 
 
 def build_oils(out, books):
@@ -344,6 +364,12 @@ def build_oils(out, books):
         for k in ("h", "k"):                      # viết hoa sau dấu chấm cho dễ đọc
             if o.get(k):
                 o[k] = re.sub(r"(\.\s+)([a-zà-ỹ])", lambda m: m.group(1) + m.group(2).upper(), o[k])
+        la = LATIN.get(o["n"], "")
+        if la:
+            o["l"] = la
+            pic = PICS.get(la)
+            if pic:
+                o["im"], o["ip"] = pic["u"], pic["p"]
         if o["e"] and norm_name(o["e"]) == norm_name(o["n"]):
             o["e"] = ""                            # tên hai thứ tiếng trùng nhau thì chỉ hiện một
         for k in ("v", "e", "c", "a", "f"):
@@ -376,7 +402,7 @@ def main():
     payload = {"lib": {"books": [{"t": b["t"]} for b in books], "E": out},
                "guide": guide["guide"], "gbooks": guide["books"], "redflag": guide["redflag"],
                "lex": lex["lex"], "herbs": lex["herbs"],
-               "oils": oils, "omethods": read_methods()}
+               "oils": oils, "omethods": read_methods(), "oquick": QUICK_METHODS}
     raw = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     c = zlib.compressobj(9, zlib.DEFLATED, -15)
     z = c.compress(raw) + c.flush()

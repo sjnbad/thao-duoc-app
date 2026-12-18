@@ -1,0 +1,570 @@
+{
+ "_doc": "Ảnh cây lấy từ Wikimedia Commons qua Special:FilePath, khớp theo tên khoa học. u=ảnh, p=trang nguồn/giấy phép.",
+ "img": {
+  "Abies alba": {
+   "f": "Abies_alba_Wisła_1.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Abies_alba_Wis%C5%82a_1.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Abies_alba_Wis%C5%82a_1.jpg"
+  },
+  "Acacia dealbata": {
+   "f": "Acacia_dealbata-1.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Acacia_dealbata-1.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Acacia_dealbata-1.jpg"
+  },
+  "Achillea millefolium": {
+   "f": "Achillea_millefolium_(bright).jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Achillea_millefolium_%28bright%29.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Achillea_millefolium_%28bright%29.jpg"
+  },
+  "Agave amica": {
+   "f": "Tuberose_flower.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Tuberose_flower.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Tuberose_flower.jpg"
+  },
+  "Aloysia citrodora": {
+   "f": "Aloysia_citriodora_002.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Aloysia_citriodora_002.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Aloysia_citriodora_002.jpg"
+  },
+  "Anethum graveolens": {
+   "f": "Illustration_Anethum_graveolens_clean.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Illustration_Anethum_graveolens_clean.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Illustration_Anethum_graveolens_clean.jpg"
+  },
+  "Angelica archangelica": {
+   "f": "Koehler1887-GardenAngelica.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Koehler1887-GardenAngelica.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Koehler1887-GardenAngelica.jpg"
+  },
+  "Aniba rosaeodora": {
+   "f": "Aniba_rosaeodora_-_lauraceae-_pau_rosa,_palo_de_rosa..JPG",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Aniba_rosaeodora_-_lauraceae-_pau_rosa%2C_palo_de_rosa..JPG?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Aniba_rosaeodora_-_lauraceae-_pau_rosa%2C_palo_de_rosa..JPG"
+  },
+  "Apium graveolens": {
+   "f": "2023-06-22_Apium_graveolens_(Wild_Celery),_Elswick,_Northumberland_4.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/2023-06-22_Apium_graveolens_%28Wild_Celery%29%2C_Elswick%2C_Northumberland_4.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:2023-06-22_Apium_graveolens_%28Wild_Celery%29%2C_Elswick%2C_Northumberland_4.jpg"
+  },
+  "Artemisia dracunculus": {
+   "f": "Estragon_1511.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Estragon_1511.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Estragon_1511.jpg"
+  },
+  "Artemisia pallens": {
+   "f": "Artemisia_pallens-1-xavier_cottage-yercaud-salem-India.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Artemisia_pallens-1-xavier_cottage-yercaud-salem-India.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Artemisia_pallens-1-xavier_cottage-yercaud-salem-India.jpg"
+  },
+  "Azadirachta indica": {
+   "f": "Neem_Tree_in_Rajasthan,_India.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Neem_Tree_in_Rajasthan%2C_India.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Neem_Tree_in_Rajasthan%2C_India.jpg"
+  },
+  "Betula lenta": {
+   "f": "Betula_lenta_1.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Betula_lenta_1.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Betula_lenta_1.jpg"
+  },
+  "Boswellia sacra": {
+   "f": "Boswellia_sacra.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Boswellia_sacra.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Boswellia_sacra.jpg"
+  },
+  "Cananga odorata": {
+   "f": "Cananga_odorata_01.JPG",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Cananga_odorata_01.JPG?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Cananga_odorata_01.JPG"
+  },
+  "Carum carvi": {
+   "f": "Carum_carvi_-_Köhler–s_Medizinal-Pflanzen-172.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Carum_carvi_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-172.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Carum_carvi_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-172.jpg"
+  },
+  "Cedrus atlantica": {
+   "f": "Moroccan_Atlantic_cedar.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Moroccan_Atlantic_cedar.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Moroccan_Atlantic_cedar.jpg"
+  },
+  "Chamaemelum nobile": {
+   "f": "Chamaemelum_nobile.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Chamaemelum_nobile.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Chamaemelum_nobile.jpg"
+  },
+  "Chrysopogon zizanioides": {
+   "f": "Vetiver_grass.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Vetiver_grass.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Vetiver_grass.jpg"
+  },
+  "Cinnamomum camphora": {
+   "f": "Cinnamomum_camphora20050314.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Cinnamomum_camphora20050314.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Cinnamomum_camphora20050314.jpg"
+  },
+  "Cinnamomum verum": {
+   "f": "Cinnamomum_verum1.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Cinnamomum_verum1.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Cinnamomum_verum1.jpg"
+  },
+  "Cinnamosma fragrans": {
+   "f": "Cinnamosma_fragrans_Baillon_Adansonia_7_pl_5_1867.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Cinnamosma_fragrans_Baillon_Adansonia_7_pl_5_1867.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Cinnamosma_fragrans_Baillon_Adansonia_7_pl_5_1867.jpg"
+  },
+  "Cistus ladanifer": {
+   "f": "Cistus_April_2017-2.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Cistus_April_2017-2.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Cistus_April_2017-2.jpg"
+  },
+  "Citrus bergamia": {
+   "f": "Bergamot_orange_-_whole_and_slice.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Bergamot_orange_-_whole_and_slice.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Bergamot_orange_-_whole_and_slice.jpg"
+  },
+  "Citrus junos": {
+   "f": "Yuzu_oranges_(6459456959).jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Yuzu_oranges_%286459456959%29.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Yuzu_oranges_%286459456959%29.jpg"
+  },
+  "Citrus reticulata": {
+   "f": "Citrus_reticulata_April_2013_Nordbaden.JPG",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Citrus_reticulata_April_2013_Nordbaden.JPG?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Citrus_reticulata_April_2013_Nordbaden.JPG"
+  },
+  "Citrus × aurantiifolia": {
+   "f": "Citrus_×_aurantiifolia_(Christm.)_Swingle_(51906868474).jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Citrus_%C3%97_aurantiifolia_%28Christm.%29_Swingle_%2851906868474%29.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Citrus_%C3%97_aurantiifolia_%28Christm.%29_Swingle_%2851906868474%29.jpg"
+  },
+  "Citrus × aurantium": {
+   "f": "Citrus_aurantium.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Citrus_aurantium.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Citrus_aurantium.jpg"
+  },
+  "Citrus × limon": {
+   "f": "P1030323.JPG",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/P1030323.JPG?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:P1030323.JPG"
+  },
+  "Citrus × paradisi": {
+   "f": "Grapefruits_-_whole-halved-segments.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Grapefruits_-_whole-halved-segments.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Grapefruits_-_whole-halved-segments.jpg"
+  },
+  "Citrus × sinensis": {
+   "f": "OrangeBloss_wb.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/OrangeBloss_wb.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:OrangeBloss_wb.jpg"
+  },
+  "Cladanthus mixtus": {
+   "f": "Chamaemelum_mixtum.JPG",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Chamaemelum_mixtum.JPG?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Chamaemelum_mixtum.JPG"
+  },
+  "Commiphora myrrha": {
+   "f": "Commiphora_myrrha_-_Köhler–s_Medizinal-Pflanzen-019.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Commiphora_myrrha_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-019.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Commiphora_myrrha_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-019.jpg"
+  },
+  "Copaifera officinalis": {
+   "f": "Copaifera_officinalis_-_Köhler–s_Medizinal-Pflanzen-047.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Copaifera_officinalis_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-047.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Copaifera_officinalis_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-047.jpg"
+  },
+  "Coriandrum sativum": {
+   "f": "Coriandrum_sativum_-_Köhler–s_Medizinal-Pflanzen-193.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Coriandrum_sativum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-193.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Coriandrum_sativum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-193.jpg"
+  },
+  "Corymbia citriodora": {
+   "f": "Corymbia_citriodora.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Corymbia_citriodora.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Corymbia_citriodora.jpg"
+  },
+  "Cupressus sempervirens": {
+   "f": "Εθνικός_Δρυμός_Σαμαριάς.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/%CE%95%CE%B8%CE%BD%CE%B9%CE%BA%CF%8C%CF%82_%CE%94%CF%81%CF%85%CE%BC%CF%8C%CF%82_%CE%A3%CE%B1%CE%BC%CE%B1%CF%81%CE%B9%CE%AC%CF%82.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:%CE%95%CE%B8%CE%BD%CE%B9%CE%BA%CF%8C%CF%82_%CE%94%CF%81%CF%85%CE%BC%CF%8C%CF%82_%CE%A3%CE%B1%CE%BC%CE%B1%CF%81%CE%B9%CE%AC%CF%82.jpg"
+  },
+  "Curcuma longa": {
+   "f": "Turmeric_inflorescence.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Turmeric_inflorescence.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Turmeric_inflorescence.jpg"
+  },
+  "Cymbopogon citratus": {
+   "f": "Gardenology.org-IMG_2892_rbgs11jan.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Gardenology.org-IMG_2892_rbgs11jan.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Gardenology.org-IMG_2892_rbgs11jan.jpg"
+  },
+  "Cymbopogon martinii": {
+   "f": "Cymbopogon_martinii_Image.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Cymbopogon_martinii_Image.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Cymbopogon_martinii_Image.jpg"
+  },
+  "Cymbopogon winterianus": {
+   "f": "Cymbopogon_winterianus.jpeg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Cymbopogon_winterianus.jpeg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Cymbopogon_winterianus.jpeg"
+  },
+  "Daucus carota": {
+   "f": "Daucus_carota_Aberystwyth_2024_Far.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Daucus_carota_Aberystwyth_2024_Far.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Daucus_carota_Aberystwyth_2024_Far.jpg"
+  },
+  "Dianthus caryophyllus": {
+   "f": "W_carnation4051.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/W_carnation4051.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:W_carnation4051.jpg"
+  },
+  "Elettaria cardamomum": {
+   "f": "Elettaria_cardamomum_-_Köhler–s_Medizinal-Pflanzen-057.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Elettaria_cardamomum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-057.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Elettaria_cardamomum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-057.jpg"
+  },
+  "Eucalyptus dives": {
+   "f": "Eucalyptus_dives_habit.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Eucalyptus_dives_habit.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Eucalyptus_dives_habit.jpg"
+  },
+  "Eucalyptus globulus": {
+   "f": "Eucalyptus_globulus_subsp._maidenii.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Eucalyptus_globulus_subsp._maidenii.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Eucalyptus_globulus_subsp._maidenii.jpg"
+  },
+  "Eucalyptus radiata": {
+   "f": "Eucalyptus_radiata.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Eucalyptus_radiata.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Eucalyptus_radiata.jpg"
+  },
+  "Ferula gummosa": {
+   "f": "Köhler_Ferula_gummosa.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/K%C3%B6hler_Ferula_gummosa.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:K%C3%B6hler_Ferula_gummosa.jpg"
+  },
+  "Foeniculum vulgare": {
+   "f": "Foeniculum_July_2011-1a.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Foeniculum_July_2011-1a.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Foeniculum_July_2011-1a.jpg"
+  },
+  "Geranium macrorrhizum": {
+   "f": "Geranium_macrorrhizum_flowers.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Geranium_macrorrhizum_flowers.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Geranium_macrorrhizum_flowers.jpg"
+  },
+  "Hedychium spicatum": {
+   "f": "Curtis's_botanical_magazine_(8294309208).jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Curtis%27s_botanical_magazine_%288294309208%29.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Curtis%27s_botanical_magazine_%288294309208%29.jpg"
+  },
+  "Helichrysum italicum": {
+   "f": "Helichrysum_italicum_(immortelle).JPG",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Helichrysum_italicum_%28immortelle%29.JPG?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Helichrysum_italicum_%28immortelle%29.JPG"
+  },
+  "Humulus lupulus": {
+   "f": "Inflorescences_femelles_de_houblon_(Humulus_lupulus)_01.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Inflorescences_femelles_de_houblon_%28Humulus_lupulus%29_01.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Inflorescences_femelles_de_houblon_%28Humulus_lupulus%29_01.jpg"
+  },
+  "Hyssopus officinalis": {
+   "f": "Illustration_Hyssopus_officinalis0.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Illustration_Hyssopus_officinalis0.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Illustration_Hyssopus_officinalis0.jpg"
+  },
+  "Jasminum grandiflorum": {
+   "f": "Jasminum_grandiflorum_(Oleaceae).jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Jasminum_grandiflorum_%28Oleaceae%29.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Jasminum_grandiflorum_%28Oleaceae%29.jpg"
+  },
+  "Juniperus communis": {
+   "f": "Jeneverbes.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Jeneverbes.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Jeneverbes.jpg"
+  },
+  "Juniperus virginiana": {
+   "f": "2014-05-13_08_32_55_Eastern_Red_Cedar_at_South_Riding_Golf_Club_in_South_Riding,_Virginia.JPG",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/2014-05-13_08_32_55_Eastern_Red_Cedar_at_South_Riding_Golf_Club_in_South_Riding%2C_Virginia.JPG?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:2014-05-13_08_32_55_Eastern_Red_Cedar_at_South_Riding_Golf_Club_in_South_Riding%2C_Virginia.JPG"
+  },
+  "Laurus nobilis": {
+   "f": "Starr-071024-0195-Laurus_nobilis-leaves-Enchanting_Floral_Gardens_of_Kula-Maui_(24867859296).jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Starr-071024-0195-Laurus_nobilis-leaves-Enchanting_Floral_Gardens_of_Kula-Maui_%2824867859296%29.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Starr-071024-0195-Laurus_nobilis-leaves-Enchanting_Floral_Gardens_of_Kula-Maui_%2824867859296%29.jpg"
+  },
+  "Lavandula angustifolia": {
+   "f": "Lavandula_angustifolia_-_Köhler–s_Medizinal-Pflanzen-087.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Lavandula_angustifolia_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-087.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Lavandula_angustifolia_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-087.jpg"
+  },
+  "Lavandula latifolia": {
+   "f": "Lavandula_latifolia_DehesaBoyalPuertollano.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Lavandula_latifolia_DehesaBoyalPuertollano.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Lavandula_latifolia_DehesaBoyalPuertollano.jpg"
+  },
+  "Lavandula × intermedia": {
+   "f": "Single_lavender_flower02.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Single_lavender_flower02.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Single_lavender_flower02.jpg"
+  },
+  "Leptospermum scoparium": {
+   "f": "Mānuka_flowers_and_foliage_-_Hooton_Reserve,_Auckland.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/M%C4%81nuka_flowers_and_foliage_-_Hooton_Reserve%2C_Auckland.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:M%C4%81nuka_flowers_and_foliage_-_Hooton_Reserve%2C_Auckland.jpg"
+  },
+  "Litsea cubeba": {
+   "f": "Litseacubebaflowers.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Litseacubebaflowers.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Litseacubebaflowers.jpg"
+  },
+  "Magnolia × alba": {
+   "f": "Michelia_alba_(Campii).jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Michelia_alba_%28Campii%29.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Michelia_alba_%28Campii%29.jpg"
+  },
+  "Matricaria chamomilla": {
+   "f": "Matricaria_February_2008-1.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Matricaria_February_2008-1.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Matricaria_February_2008-1.jpg"
+  },
+  "Melaleuca alternifolia": {
+   "f": "Melaleuca_alternifolia_flowers.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Melaleuca_alternifolia_flowers.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Melaleuca_alternifolia_flowers.jpg"
+  },
+  "Melaleuca cajuputi": {
+   "f": "Melaleuca_cajuputi.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Melaleuca_cajuputi.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Melaleuca_cajuputi.jpg"
+  },
+  "Melaleuca ericifolia": {
+   "f": "Melaleuca_ericifolia_1900.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Melaleuca_ericifolia_1900.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Melaleuca_ericifolia_1900.jpg"
+  },
+  "Melaleuca quinquenervia": {
+   "f": "Melaleuca_quinquenervia_flowers.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Melaleuca_quinquenervia_flowers.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Melaleuca_quinquenervia_flowers.jpg"
+  },
+  "Melissa officinalis": {
+   "f": "Lemon_balm_plant.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Lemon_balm_plant.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Lemon_balm_plant.jpg"
+  },
+  "Mentha spicata": {
+   "f": "Minze.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Minze.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Minze.jpg"
+  },
+  "Mentha × piperita": {
+   "f": "Pfefferminze_natur_peppermint.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Pfefferminze_natur_peppermint.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Pfefferminze_natur_peppermint.jpg"
+  },
+  "Myristica fragrans": {
+   "f": "Myristica_fragrans_-_Köhler–s_Medizinal-Pflanzen-097.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Myristica_fragrans_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-097.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Myristica_fragrans_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-097.jpg"
+  },
+  "Myroxylon balsamum": {
+   "f": "Myroxylon_balsamum_-_Köhler–s_Medizinal-Pflanzen-140.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Myroxylon_balsamum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-140.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Myroxylon_balsamum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-140.jpg"
+  },
+  "Myrtus communis": {
+   "f": "Myrtus_communis_L._subsp._communis_-_52505075873.png",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Myrtus_communis_L._subsp._communis_-_52505075873.png?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Myrtus_communis_L._subsp._communis_-_52505075873.png"
+  },
+  "Narcissus poeticus": {
+   "f": "Narcissus_poeticus_'Recurvus'06.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Narcissus_poeticus_%27Recurvus%2706.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Narcissus_poeticus_%27Recurvus%2706.jpg"
+  },
+  "Nardostachys jatamansi": {
+   "f": "Nardostachys_grandiflora.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Nardostachys_grandiflora.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Nardostachys_grandiflora.jpg"
+  },
+  "Ocimum basilicum": {
+   "f": "Ocimum_basilicum_8zz.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Ocimum_basilicum_8zz.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Ocimum_basilicum_8zz.jpg"
+  },
+  "Ocimum tenuiflorum": {
+   "f": "Tulsi_or_Tulasi_Holy_basil.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Tulsi_or_Tulasi_Holy_basil.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Tulsi_or_Tulasi_Holy_basil.jpg"
+  },
+  "Origanum majorana": {
+   "f": "Origanum_majorana_002.JPG",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Origanum_majorana_002.JPG?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Origanum_majorana_002.JPG"
+  },
+  "Origanum vulgare": {
+   "f": "Origanum_vulgare_-_harilik_pune.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Origanum_vulgare_-_harilik_pune.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Origanum_vulgare_-_harilik_pune.jpg"
+  },
+  "Pelargonium graveolens": {
+   "f": "(MHNT)_Pelargonium_graveolens_flower_and_leaves.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/%28MHNT%29_Pelargonium_graveolens_flower_and_leaves.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:%28MHNT%29_Pelargonium_graveolens_flower_and_leaves.jpg"
+  },
+  "Picea abies": {
+   "f": "Kuusk_Keila-Paldiski_rdt_ääres.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Kuusk_Keila-Paldiski_rdt_%C3%A4%C3%A4res.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Kuusk_Keila-Paldiski_rdt_%C3%A4%C3%A4res.jpg"
+  },
+  "Picea mariana": {
+   "f": "Black_spruce_stand_at_Arctic_Chalet,_Inuvik,_NT.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Black_spruce_stand_at_Arctic_Chalet%2C_Inuvik%2C_NT.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Black_spruce_stand_at_Arctic_Chalet%2C_Inuvik%2C_NT.jpg"
+  },
+  "Pimenta racemosa": {
+   "f": "Pimenta_racemosa_24zz.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Pimenta_racemosa_24zz.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Pimenta_racemosa_24zz.jpg"
+  },
+  "Pimpinella anisum": {
+   "f": "Koehler1887-PimpinellaAnisum.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Koehler1887-PimpinellaAnisum.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Koehler1887-PimpinellaAnisum.jpg"
+  },
+  "Pinus sylvestris": {
+   "f": "Skuleskogen_pine.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Skuleskogen_pine.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Skuleskogen_pine.jpg"
+  },
+  "Piper nigrum": {
+   "f": "Piper_nigrum_-_Köhler–s_Medizinal-Pflanzen-107.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Piper_nigrum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-107.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Piper_nigrum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-107.jpg"
+  },
+  "Pistacia lentiscus": {
+   "f": "Pistacia_lentiscus.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Pistacia_lentiscus.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Pistacia_lentiscus.jpg"
+  },
+  "Pogostemon cablin": {
+   "f": "Pogostemon_cablin_001.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Pogostemon_cablin_001.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Pogostemon_cablin_001.jpg"
+  },
+  "Ravensara aromatica": {
+   "f": "Ravensara_aromatica.png",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Ravensara_aromatica.png?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Ravensara_aromatica.png"
+  },
+  "Rhododendron groenlandicum": {
+   "f": "Rhododendron_groenlandicum_2_RF.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Rhododendron_groenlandicum_2_RF.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Rhododendron_groenlandicum_2_RF.jpg"
+  },
+  "Rosa × centifolia": {
+   "f": "Rosa_centifolia_foliacea_17.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Rosa_centifolia_foliacea_17.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Rosa_centifolia_foliacea_17.jpg"
+  },
+  "Rosa × damascena": {
+   "f": "مراسم_گلابگیری_در_قمصر_کاشان_Golabgiri_(\"making_Rosewater\")_-_Ghamsar-_Kashan-_Iran_19.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/%D9%85%D8%B1%D8%A7%D8%B3%D9%85_%DA%AF%D9%84%D8%A7%D8%A8%DA%AF%DB%8C%D8%B1%DB%8C_%D8%AF%D8%B1_%D9%82%D9%85%D8%B5%D8%B1_%DA%A9%D8%A7%D8%B4%D8%A7%D9%86_Golabgiri_%28%22making_Rosewater%22%29_-_Ghamsar-_Kashan-_Iran_19.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:%D9%85%D8%B1%D8%A7%D8%B3%D9%85_%DA%AF%D9%84%D8%A7%D8%A8%DA%AF%DB%8C%D8%B1%DB%8C_%D8%AF%D8%B1_%D9%82%D9%85%D8%B5%D8%B1_%DA%A9%D8%A7%D8%B4%D8%A7%D9%86_Golabgiri_%28%22making_Rosewater%22%29_-_Ghamsar-_Kashan-_Iran_19.jpg"
+  },
+  "Salvia fruticosa": {
+   "f": "SalviaFruticosa1_ST_06.JPG",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/SalviaFruticosa1_ST_06.JPG?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:SalviaFruticosa1_ST_06.JPG"
+  },
+  "Salvia officinalis": {
+   "f": "(MHNT)_Salvia_officinalis_flowers.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/%28MHNT%29_Salvia_officinalis_flowers.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:%28MHNT%29_Salvia_officinalis_flowers.jpg"
+  },
+  "Salvia rosmarinus": {
+   "f": "Rosemary_in_bloom.JPG",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Rosemary_in_bloom.JPG?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Rosemary_in_bloom.JPG"
+  },
+  "Salvia sclarea": {
+   "f": "Salvia_sclarea3.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Salvia_sclarea3.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Salvia_sclarea3.jpg"
+  },
+  "Santalum album": {
+   "f": "Santalum_album_-_Köhler–s_Medizinal-Pflanzen-128.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Santalum_album_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-128.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Santalum_album_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-128.jpg"
+  },
+  "Santalum austrocaledonicum": {
+   "f": "Santal_austrocaledonicum.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Santal_austrocaledonicum.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Santal_austrocaledonicum.jpg"
+  },
+  "Satureja hortensis": {
+   "f": "Satureja_hortensis_bgiu.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Satureja_hortensis_bgiu.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Satureja_hortensis_bgiu.jpg"
+  },
+  "Satureja montana": {
+   "f": "Satureja_montana2.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Satureja_montana2.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Satureja_montana2.jpg"
+  },
+  "Styrax benzoin": {
+   "f": "Styrax_benzoin_-_Köhler–s_Medizinal-Pflanzen-133.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Styrax_benzoin_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-133.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Styrax_benzoin_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-133.jpg"
+  },
+  "Syzygium aromaticum": {
+   "f": "Syzygium_aromaticum_-_Köhler–s_Medizinal-Pflanzen-030.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Syzygium_aromaticum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-030.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Syzygium_aromaticum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-030.jpg"
+  },
+  "Tagetes minuta": {
+   "f": "Starr-120608-7386-Tagetes_minuta-flowers-Ulupalakua_Ranch-Maui_(25145434025).jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Starr-120608-7386-Tagetes_minuta-flowers-Ulupalakua_Ranch-Maui_%2825145434025%29.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Starr-120608-7386-Tagetes_minuta-flowers-Ulupalakua_Ranch-Maui_%2825145434025%29.jpg"
+  },
+  "Thymus vulgaris": {
+   "f": "Thymus_vulgaris1.JPG",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Thymus_vulgaris1.JPG?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Thymus_vulgaris1.JPG"
+  },
+  "Tilia cordata": {
+   "f": "Tilia-cordata2.JPG",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Tilia-cordata2.JPG?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Tilia-cordata2.JPG"
+  },
+  "Turnera diffusa": {
+   "f": "Turnera_diffusa_var._aphrodisiaca_002.JPG",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Turnera_diffusa_var._aphrodisiaca_002.JPG?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Turnera_diffusa_var._aphrodisiaca_002.JPG"
+  },
+  "Valeriana officinalis": {
+   "f": "Valeriana_officinalis_inflorescence_-_Niitvälja.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Valeriana_officinalis_inflorescence_-_Niitv%C3%A4lja.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Valeriana_officinalis_inflorescence_-_Niitv%C3%A4lja.jpg"
+  },
+  "Vanilla planifolia": {
+   "f": "Vanilla_planifolia_-_Köhler–s_Medizinal-Pflanzen-278.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Vanilla_planifolia_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-278.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Vanilla_planifolia_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-278.jpg"
+  },
+  "Viola odorata": {
+   "f": "Viola_odorata_fg01.JPG",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Viola_odorata_fg01.JPG?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Viola_odorata_fg01.JPG"
+  },
+  "Zingiber montanum": {
+   "f": "Banglai_Feuilles_et_Fleurs_3890.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Banglai_Feuilles_et_Fleurs_3890.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Banglai_Feuilles_et_Fleurs_3890.jpg"
+  },
+  "Zingiber officinale": {
+   "f": "Koeh-146-no_text.jpg",
+   "u": "https://commons.wikimedia.org/wiki/Special:FilePath/Koeh-146-no_text.jpg?width=400",
+   "p": "https://commons.wikimedia.org/wiki/File:Koeh-146-no_text.jpg"
+  }
+ }
+}

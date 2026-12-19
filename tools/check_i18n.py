@@ -101,8 +101,8 @@ def check_file(vi_path, tr_path, lang):
         for mi, mname in enumerate(M.get("months", [])):
             # tên tháng chỉ tính khi đứng trong ngữ cảnh ngày tháng ("early May", "26 February",
             # "May–June") — để "Cape May", "June Ziegler" không bị coi là tháng
-            rx = (r"(\b(?:early|mid|late|in|from|to|until|by|through)\s+|\d\s+|[–-])"
-                  + mname + r"\b")
+            rx = (r"(\b(?:early|mid|late|in|from|to|until|by|through)\s+|\d\s+|[–-]|\*\*|\A)"
+                  + mname + r"\b(?! ?[a-z])")   # "May chang" không phải tháng 5
             yy = re.sub(rx, lambda m: m.group(1) + " %d " % (mi + 1), yy,
                         flags=0 if M.get("months_cs") else re.I)
         xs, ys = x, yy

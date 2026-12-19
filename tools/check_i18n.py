@@ -33,7 +33,6 @@ MARK = {  # dấu hiệu bắt buộc giữ: tiếng Việt -> bản dịch
            "words": [(r"\bonce\b(?=\s+(?:a|an|each|every|daily|per|in|or)\b)", " 1 "), (r"\btwice\b", " 2 "),
                      (r"\b(?:a|one)[- ]third\b", " 1 3 "), (r"\btwo[- ]thirds\b", " 2 3 "),
                      (r"\b(?:a|one)[- ]quarter\b", " 1 4 "), (r"\bthree[- ]quarters\b", " 3 4 "),
-                     (r"\b(?:a|one)[- ]half\b", " 1 2 "),
                      (r"\bthree times\b", " 3 times "), (r"\bfour times\b", " 4 times "),
                      (r"\bfive times\b", " 5 times "), (r"\bsix times\b", " 6 times "),
                      (r"\bseven times\b", " 7 times "), (r"\beight times\b", " 8 times "),

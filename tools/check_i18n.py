@@ -30,7 +30,8 @@ MARK = {  # dấu hiệu bắt buộc giữ: tiếng Việt -> bản dịch
            # tên tháng tiếng Anh luôn viết hoa, so đúng chữ hoa để "may" (có thể) không bị coi là tháng 5
            "months_cs": True,
            # chữ chỉ số lượng viết bằng chữ trong tiếng Anh -> đổi ra số trước khi so
-           "words": [(r"\bonce\b(?=\s+(?:a|an|each|every|daily|per|in|or)\b)", " 1 "), (r"\btwice\b", " 2 "),
+           "words": [(r"\b(\d{1,2}):00\b", r"\1"),          # giờ kiểu 20:00 = 20 giờ
+                     (r"\bonce\b(?=\s+(?:a|an|each|every|daily|per|in|or)\b)", " 1 "), (r"\btwice\b", " 2 "),
                      (r"\b(?:a|one)[- ]third\b", " 1 3 "), (r"\btwo[- ]thirds\b", " 2 3 "),
                      (r"\b(?:a|one)[- ]quarter\b", " 1 4 "), (r"\bthree[- ]quarters\b", " 3 4 "),
                      (r"\bthree times\b", " 3 times "), (r"\bfour times\b", " 4 times "),

@@ -98,8 +98,11 @@ def check_file(vi_path, tr_path, lang):
         for rx, rep in M.get("words", []):
             yy = re.sub(rx, rep, yy, flags=re.I)
         for mi, mname in enumerate(M.get("months", [])):
-            # tên tháng: bỏ qua khi theo sau là tên riêng viết hoa ("June Ziegler")
-            yy = re.sub(r"\b" + mname + r"\b(?!\s+[A-Z])", " %d " % (mi + 1), yy,
+            # tên tháng chỉ tính khi đứng trong ngữ cảnh ngày tháng ("early May", "26 February",
+            # "May–June") — để "Cape May", "June Ziegler" không bị coi là tháng
+            rx = (r"(\b(?:early|mid|late|in|from|to|until|by|through)\s+|\d\s+|[–-])"
+                  + mname + r"\b")
+            yy = re.sub(rx, lambda m: m.group(1) + " %d " % (mi + 1), yy,
                         flags=0 if M.get("months_cs") else re.I)
         xs, ys = x, yy
         if kind(x) == "h2":   # số trang đã so riêng ở trên — bỏ khỏi phép so con số (tr. 113–115 không phải số cấp cứu)

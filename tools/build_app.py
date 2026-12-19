@@ -602,7 +602,11 @@ def build_lang(lang, books, out_vi, payload_vi):
 
 def write_app(payload, path, tpl):
     for o in payload["oils"]:
-        o.pop("tp", None)
+        for k in ("tp", "v", "f", "vn"):          # chỉ dùng lúc dựng app, trang không đọc
+            o.pop(k, None)
+    for v in payload.values():                    # ghi chú của người làm, không cần gửi tới máy người dùng
+        if isinstance(v, dict):
+            v.pop("_doc", None)
     raw = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     c = zlib.compressobj(9, zlib.DEFLATED, -15)
     z = c.compress(raw) + c.flush()

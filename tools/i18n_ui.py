@@ -13,7 +13,7 @@ import json, os, re, sys
 VI = re.compile(r"[à-ỹÀ-ỸđĐ]")
 # câu tiếng Việt không có dấu (hoặc viết tắt) vẫn phải dịch
 ASCII_VI = {"Ho", " · tr. ", ", tr. ", " <small>· tr. ", "tr. ", "Thu gọn ▲"}
-ATTRS = ("placeholder", "title", "aria-label", "alt")
+ATTRS = ("placeholder", "title", "aria-label", "alt", "content")
 
 
 def _is_vi(s):

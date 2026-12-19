@@ -27,8 +27,22 @@ MARK = {  # dấu hiệu bắt buộc giữ: tiếng Việt -> bản dịch
            "emerg": {"115": "911"}, "page": "p.",
            # số chỉ có ở bản tiếng Anh (đường dây 988 Suicide & Crisis Lifeline của Mỹ)
            "extra_ok": {"988"},
-           "months": ["january", "february", "march", "april", "may", "june", "july", "august",
-                      "september", "october", "november", "december"]},
+           # tên tháng tiếng Anh luôn viết hoa, so đúng chữ hoa để "may" (có thể) không bị coi là tháng 5
+           "months_cs": True,
+           # chữ chỉ số lượng viết bằng chữ trong tiếng Anh -> đổi ra số trước khi so
+           "words": [(r"\bonce\b", " 1 "), (r"\btwice\b", " 2 "),
+                     (r"\b(?:a|one)[- ]third\b", " 1 3 "), (r"\btwo[- ]thirds\b", " 2 3 "),
+                     (r"\b(?:a|one)[- ]quarter\b", " 1 4 "), (r"\bthree[- ]quarters\b", " 3 4 "),
+                     (r"\b(?:a|one)[- ]half\b", " 1 2 "),
+                     (r"\bthree times\b", " 3 times "), (r"\bfour times\b", " 4 times "),
+                     (r"\bfive times\b", " 5 times "), (r"\bsix times\b", " 6 times "),
+                     (r"\bseven times\b", " 7 times "), (r"\beight times\b", " 8 times "),
+                     (r"\bnine times\b", " 9 times "), (r"\bten times\b", " 10 times ")],
+           # đổi đơn vị sang hệ Mỹ được phép thêm số, miễn là số gốc vẫn còn: "2 inches (5 cm)"
+           "unit_ok": r"(?:inch|inches|foot|feet|ft|ounce|ounces|oz|pound|pounds|lb|lbs|pint|pints|"
+                      r"quart|quarts|gallon|gallons|cup|cups|tsp|tbsp|teaspoon|tablespoon|°F|F\b)",
+           "months": ["January", "February", "March", "April", "May", "June", "July", "August",
+                      "September", "October", "November", "December"]},
 }
 
 
@@ -81,8 +95,11 @@ def check_file(vi_path, tr_path, lang):
         if " — tr. " in y:
             errs.append(f"dòng {i}: còn “tr.” (bản dịch dùng “{M['page']}”)")
         yy = y
+        for rx, rep in M.get("words", []):
+            yy = re.sub(rx, rep, yy, flags=re.I)
         for mi, mname in enumerate(M.get("months", [])):
-            yy = re.sub(r"\b" + mname + r"\b", " %d " % (mi + 1), yy, flags=re.I)
+            yy = re.sub(r"\b" + mname + r"\b", " %d " % (mi + 1), yy,
+                        flags=0 if M.get("months_cs") else re.I)
         xs, ys = x, yy
         if kind(x) == "h2":   # số trang đã so riêng ở trên — bỏ khỏi phép so con số (tr. 113–115 không phải số cấp cứu)
             xs = re.sub(r"—\s+(?:tr|p)\.\s*[\d–\-, ]+\s*$", "", xs)
@@ -93,6 +110,14 @@ def check_file(vi_path, tr_path, lang):
             extra = ny - nx
             for k in M.get("extra_ok", ()):
                 extra.pop(k, None)
+            if M.get("unit_ok") and extra:
+                for k in list(extra):
+                    n = len(re.findall(r"(?<![\d,.])" + re.escape(k).replace(",", "[.,]")
+                                       + r"\s*(?:[–-]\s*[\d.,]+\s*)?" + M["unit_ok"], ys, re.I))
+                    if n:
+                        extra[k] -= min(n, extra[k])
+                        if extra[k] <= 0:
+                            extra.pop(k)
         if nx != ny and (lost or extra):
             errs.append(f"dòng {i}: con số lệch" + (f" — thiếu {dict(lost)}" if lost else "")
                         + (f" — thừa {dict(extra)}" if extra else "") + f" | {y[:80]}")

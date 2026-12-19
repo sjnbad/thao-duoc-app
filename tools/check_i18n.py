@@ -39,7 +39,8 @@ MARK = {  # dấu hiệu bắt buộc giữ: tiếng Việt -> bản dịch
                      (r"\bnine times\b", " 9 times "), (r"\bten times\b", " 10 times ")],
            # đổi đơn vị sang hệ Mỹ được phép thêm số, miễn là số gốc vẫn còn: "2 inches (5 cm)"
            "unit_ok": r"(?:inch|inches|foot|feet|ft|ounce|ounces|oz|pound|pounds|lb|lbs|pint|pints|"
-                      r"quart|quarts|gallon|gallons|cup|cups|tsp|tbsp|teaspoon|tablespoon|°F|F\b)",
+                      r"quart|quarts|gallon|gallons|cup|cups|tsp|tbsp|teaspoon|tablespoon|°F|F\b|"
+                      r"sq ?ft|square feet|sq ?in|square inches|yard|yards|mile|miles)",
            "months": ["January", "February", "March", "April", "May", "June", "July", "August",
                       "September", "October", "November", "December"]},
 }

@@ -29,7 +29,7 @@
 ## Nhiều ngôn ngữ
 
 - `index.html` ở gốc kho là **trang chọn ngôn ngữ**; nó nhớ lựa chọn của người dùng (localStorage) và lần sau vào thẳng app đúng ngôn ngữ.
-- **Tiếng Việt** (`app/index.html`) là bản gốc. **Tiếng Hà Lan** (`app/nl/index.html`) đã dịch xong toàn bộ 13 cuốn (91 file tóm tắt, 687 mục, 125 loại tinh dầu, cả 3 tab). **Tiếng Anh** chưa làm.
+- **Tiếng Việt** (`app/index.html`) là bản gốc. **Tiếng Hà Lan** (`app/nl/index.html`) đã dịch xong toàn bộ 13 cuốn (92 file tóm tắt, 687 mục, 125 loại tinh dầu, cả 3 tab). **Tiếng Anh** chưa làm.
 - Bản dịch nằm ở `i18n/<mã ngôn ngữ>/`:
   - `summaries/<sách>/*.md` — bản dịch từng file tóm tắt, **thẳng hàng từng dòng** với bản tiếng Việt (cùng số dòng, cùng kiểu dòng, cùng số liệu).
   - `data/*.json` — giao diện (`ui.json`, `lang.json`), tên sách (`books.json`), từ điển triệu chứng (`lexicon.json`), tóm tắt nhanh (`quick.json`), hướng dẫn và cờ đỏ (`guide.json`), tinh dầu (`oils.json`), từ điển nhu cầu cho ô tìm tinh dầu (`oil_search.json`).

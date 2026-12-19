@@ -136,3 +136,9 @@ Thảo dược thường gặp
 | dầu dừa / dầu ô liu | kokosolie / olijfolie |
 
 Tinh dầu: dùng tên trong `i18n/nl/data/oils.json` (trường `n`).
+
+## Soát lại 19/12/2026
+- Tên app trên màn hình chính điện thoại: **Kruiden** (tiêu đề trang vẫn là *Geneeskrachtige Kruiden*).
+- Từ điển `data/oil_search.json` và các `alias` trong `data/lexicon.json` **ghi không dấu** là cố ý: app bỏ dấu trước khi so, nên "bacteriele" cũng khớp khi người dùng gõ "bacteriële".
+- Từ dân dã đã có sẵn trong `lexicon.json`: *kalknagel*, *zwemmerseczeem*, *nagelschimmel* (mã `fungal`), *kater* (mã `hangover`).
+- Dùng từ: **vermoeide benen** (không dùng "moeie"), **slapheid** cho dấu mất nước, **Huon-den (Huon pine)** cho *thông huon*, **Fo-ti (Polygonum multiflorum)** thay vì nhắc lại tên tiếng Việt.

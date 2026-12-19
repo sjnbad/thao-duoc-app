@@ -575,6 +575,8 @@ def build_lang(lang, books, out_vi, payload_vi):
         o["vn"] = o["n"]                              # tên tiếng Việt, để đối chiếu
         if t.get("n"):
             o["n"] = t["n"]
+        if o.get("e") and norm_name(o["e"]) == norm_name(o["n"]):
+            o["e"] = ""                               # bản tiếng Anh: tên chính trùng tên Anh thì bỏ dòng nhỏ
         o["tg"] = oil_tags(o.get("tp", []), out)
         oils.append(o)
     oils.sort(key=lambda x: (fold(x["n"]), x["n"].lower()))

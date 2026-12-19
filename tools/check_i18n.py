@@ -22,6 +22,13 @@ MARK = {  # dấu hiệu bắt buộc giữ: tiếng Việt -> bản dịch
            # "tháng 5" có số, "mei" thì không: đổi tên tháng ra số trước khi so con số
            "months": ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus",
                       "september", "oktober", "november", "december"]},
+    "en": {"app": ("Ghi chú của app", "App note"),
+           "tip": ("Gợi ý thực hành (không có trong sách)", "Practical tip (not from the book)"),
+           "emerg": {"115": "911"}, "page": "p.",
+           # số chỉ có ở bản tiếng Anh (đường dây 988 Suicide & Crisis Lifeline của Mỹ)
+           "extra_ok": {"988"},
+           "months": ["january", "february", "march", "april", "may", "june", "july", "august",
+                      "september", "october", "november", "december"]},
 }
 
 

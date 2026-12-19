@@ -1,0 +1,789 @@
+{
+"An tức hương": {
+"n": "Benzoin",
+"u": "phlegm, bronchitis, coughs, colds, scars, tension, emotional crisis",
+"c": "[patch test]",
+"h": "skin allergy (low risk)",
+"d": "2%"
+},
+"Bạc hà": {
+"n": "Peppermint",
+"u": "headache, migraine, indigestion, nausea, colic, bloating, colitis, irritable bowel, sinus congestion, muscle pain, muscle injuries, sciatica, sprains, rheumatism, period pain, nerve pain, exhaustion, lethargy",
+"c": "[avoid in pregnancy], [avoid when breastfeeding]; <strong>do not use undiluted in the bath or shower</strong>",
+"h": "may increase bile flow; neurotoxic; mucous membrane irritation (low risk)",
+"k": "atrial fibrillation, G6PD deficiency. Do not apply on or near the face of a baby, young children",
+"a": "not near the face of a child under 6.",
+"d": "5.4%"
+},
+"Bạc hà lục": {
+"n": "Spearmint",
+"u": "colic, indigestion, nausea, bloating, stomach pain, nerve pain, back pain, muscle pain, tension migraine, nervous fatigue",
+"c": "no contraindications on record. <em>Gentler than peppermint.</em>",
+"h": "skin allergy (low risk); mucous membrane irritation (low risk)",
+"d": "1.7%"
+},
+"Bách": {
+"n": "Cypress",
+"u": "varicose veins, fluid retention, hemorrhoids, heavy tired legs, swelling, rheumatism, period pain, tiredness around menopause, hot flashes, cellulite, a dry cough, bronchial spasm, asthma",
+"c": "avoid long-term use; [avoid in pregnancy], [avoid when breastfeeding]",
+"h": "causes skin allergy once oxidised"
+},
+"Bạch đậu khấu": {
+"n": "Cardamon",
+"u": "indigestion, intestinal cramp, bloating, nausea, stomach-related migraine, constipation, irritable bowel, muscle cramp, bronchial congestion, mental fatigue; restorative tonic",
+"c": "no contraindications on record",
+"h": "an oil high in 1,8-cineole can disturb the central nervous system and breathing in young children",
+"k": "do not apply on or near the face of a baby, young children"
+},
+"Bạch dương ngọt": {
+"n": "Sweet birch",
+"u": "muscle pain, rheumatism, arthritis, back pain, nerve pain, swelling",
+"c": "[interacts with medicines]; <strong>not advised for non-professionals</strong>; not in pregnancy, breastfeeding",
+"h": "drug interactions; slows blood clotting; toxicity; may cause birth defects",
+"k": "taking anticoagulants, major surgery coming up or just past, haemophilia and other bleeding disorders (see the \"anticoagulant\" group). Pregnancy, breastfeeding. Not for children in any form. Not for anyone sensitive to salicylates (common in children with ADHD)",
+"a": "high in methyl salicylate — dangerous if swallowed, keep well away from children; avoid if you are allergic to aspirin.",
+"d": "2.5%"
+},
+"Bài hương decumbens": {
+"n": "Hyssop decumbens",
+"u": "coughs, colds, flu, bronchitis, phlegm, asthma, bruises, wounds, arthritis, rheumatism, muscle pain, indigestion",
+"c": "[avoid in pregnancy], [avoid when breastfeeding]",
+"a": "this is the gentle hyssop; ordinary hyssop officinalis can trigger seizures — avoid if you have epilepsy."
+},
+"Bưởi": {
+"n": "Grapefruit",
+"u": "tired, weak muscles, cellulite, migraine, headache, fluid retention, irritable bowel, detoxing, physical and mental exhaustion, depression, stress",
+"c": "[interacts with medicines]; mildly photosensitive — do not apply before going out in the sun",
+"h": "phototoxic (low risk); causes skin allergy once oxidised",
+"k": "if you go over the maximum on the skin, keep the skin out of the sun and off sunbeds for 12 hours",
+"d": "4% (per IFRA)"
+},
+"Cam bergamot": {
+"n": "Bergamot",
+"u": "infections, fever, indigestion, cystitis, wounds, acne, cold sores, depression, stress, insomnia, fear, convalescence",
+"c": "[photosensitive] — <strong>bergamot FCF</strong> is not",
+"h": "phototoxic (moderate risk); may cause skin cancer with sun exposure",
+"k": "if you go over the maximum on the skin, keep the skin out of the sun and off sunbeds for 12 hours",
+"d": "0.4% (to avoid phototoxicity)"
+},
+"Cẩm chướng": {
+"n": "Carnation",
+"u": "stress, insomnia, a mind that will not switch off, loneliness, difficulty expressing feelings; relaxation",
+"c": "no contraindications on record",
+"d": "13.9%"
+},
+"Cam ngọt": {
+"n": "Orange (sweet)",
+"u": "anxiety, constipation, intestinal spasm, fluid retention, detoxing, heavy legs, cellulite, insomnia, depression, stress, convalescence",
+"c": "no contraindications on record. <em>Gentle, suits children.</em>",
+"h": "causes skin allergy once oxidised"
+},
+"Cam tùng": {
+"n": "Spikenard",
+"u": "insomnia, menstrual problems, muscle spasm, nerve pain, sciatica, ageing skin, rashes, hives, anxiety; soothing",
+"c": "no contraindications on record"
+},
+"Chanh": {
+"n": "Lemon",
+"u": "indigestion, poor appetite, detoxing, cellulite, the bronchi, flu, a sore throat, laryngitis, varicose veins, hemorrhoids, acne, skin infections, cold sores, abscesses, exhaustion, fatigue, anxious depression, poor concentration",
+"c": "cold-pressed lemon [photosensitive] (distilled lemon is not); [patch test]",
+"h": "causes skin allergy once oxidised",
+"d": "20%"
+},
+"Chanh roi": {
+"n": "Lemon verbena",
+"u": "stress-related indigestion, stomach ache, muscle spasm, irritable bowel, insomnia, stress, depression, nervous asthma, anxiety, restlessness",
+"c": "[photosensitive], [patch test]",
+"h": "skin allergy (moderate risk)",
+"d": "0.9%"
+},
+"Chanh xanh": {
+"n": "Lime",
+"u": "indigestion, poor appetite, detoxing, cellulite, heavy aching legs, a sore throat, tonsillitis, the bronchi, flu, lethargy, chronic tiredness, intestinal worms",
+"c": "cold-pressed lime [photosensitive] (the distilled oil is not)",
+"h": "causes skin allergy once oxidised"
+},
+"Chanh yuzu": {
+"n": "Yuzu",
+"u": "tonic, stress-related stomach spasm, cellulite, nerve pain, flu, colds, convalescence after a viral illness, stress-related skin conditions, anxiety, nervous exhaustion",
+"c": "may irritate, [patch test]",
+"h": "causes skin allergy once oxidised",
+"a": "cold-pressed yuzu can be photosensitive."
+},
+"Cistus": {
+"n": "Labdanum",
+"u": "viral infections, flu, the bronchi, joint pain, muscle pain, cuts, acne, <strong>stopping bleeding</strong>, scars, stress",
+"c": "[avoid in pregnancy]",
+"h": "causes skin allergy once oxidised"
+},
+"Cỏ hương bài": {
+"n": "Vetiver",
+"u": "stress-related complaints, tension, muscle spasm and pain, period pain, premenstrual complaints, restlessness, restless legs, workaholism, exhaustion, irritability, depression",
+"c": "no contraindications on record",
+"h": "may contain isoeugenol"
+},
+"Cỏ thi": {
+"n": "Yarrow",
+"u": "rheumatism, arthritis, inflammation, muscle injuries, period pain, wounds, scars",
+"c": "[interacts with medicines], [patch test]",
+"h": "drug interactions; mildly neurotoxic",
+"a": "take care if you react to the daisy family.",
+"d": "8.6%"
+},
+"Cỏ xạ hương": {
+"n": "Thyme (linalool CT)",
+"u": "bacterial and viral skin infections, respiratory infections, phlegm, bronchitis, muscle spasm, weeping wounds, cold sores, chronic tiredness, mental fatigue",
+"c": "avoid long-term use; may irritate, [patch test]; [avoid in pregnancy]",
+"h": "drug interactions; may slow blood clotting; skin irritation (low risk); mucous membrane irritation (moderate risk)",
+"a": "the thymol type is very strong — not for children; for children use thyme linalool.",
+"d": "2.0%"
+},
+"Cỏ xạ hương linalol": {
+"n": "Thyme linalol",
+"u": "flu, coughs, colds, bronchitis, sinusitis, rhinitis, laryngitis, a sore throat, congestion with phlegm, bacterial and viral skin infections, poor circulation, cold hands and feet, numbness, muscle pain, tendonitis, arthritis, rheumatism, acne, warts, lethargy, poor concentration",
+"c": "no contraindications on record. <em>The gentle thyme.</em>"
+},
+"Copaiba": {
+"n": "Copaiba",
+"u": "bronchitis, a sore throat, tonsillitis, varicose veins, hemorrhoids, urinary infections, intestinal spasm, H. pylori, muscle pain, inflamed skin conditions, skin fungus, nail fungus",
+"c": "no contraindications on record"
+},
+"Cúc bất tử": {
+"n": "Immortelle, helichrysum",
+"u": "pain relief, <strong>bruises</strong>, wounds, coughs, bronchial congestion, rhinitis, stomach ache, muscle spasm, rheumatism, arthritis, carpal tunnel, tendonitis, swelling, varicose veins, hemorrhoids, ulcers, acne, eczema, psoriasis",
+"c": "avoid long-term use; [avoid in pregnancy]",
+"h": "skin irritation (moderate risk)",
+"a": "acts as an anticoagulant — anyone on blood thinners, ask your doctor if surgery is coming up."
+},
+"Cúc Đức": {
+"n": "Chamomile german",
+"u": "pain relief, inflammation, fever, rheumatism, muscle spasm, nerve pain, endometriosis, period pain, stomach pain, inflamed or infected skin conditions, wounds, psoriasis, eczema, acne, chilblains",
+"c": "no contraindications on record",
+"h": "drug interactions",
+"a": "patch test if you react to the daisy family."
+},
+"Cúc La Mã": {
+"n": "Chamomile roman",
+"u": "muscle spasm, rheumatism, period pain, rashes, acne, eczema, psoriasis, skin irritation, sunburn, teething, insomnia, anxiety, depression, insect bites",
+"c": "no contraindications on record"
+},
+"Cúc Maroc": {
+"n": "Chamomile (Moroccan)",
+"u": "muscle spasm, period pain, intestinal cramp, headache, irritability, anxiety",
+"c": "no contraindications on record",
+"h": "drug interactions"
+},
+"Cúc vạn thọ Pháp": {
+"n": "Tagetes",
+"u": "athlete's foot, corns, calluses, parasites, stubborn fungal infections",
+"c": "[photosensitive], [patch test], [avoid in pregnancy], [avoid when breastfeeding]",
+"h": "phototoxic",
+"k": "if you go over the maximum on the skin, keep the skin out of the sun and off sunbeds for 12 hours",
+"d": "0.01% (see Regulatory Guidelines, IFRA)"
+},
+"Damiana": {
+"n": "Damiana",
+"u": "phlegm, irritated airways, period pain, menopause, headache, impotence, low libido, nervous debility",
+"c": "[avoid in pregnancy], [avoid when breastfeeding]",
+"h": "may contain estragole",
+"d": "30% (EU: no limit; IFRA: 2.5%)"
+},
+"Đàn hương": {
+"n": "Sandalwood",
+"u": "coughs, a sore throat, urinary infections, cystitis, vaginal infections, heavy legs, scars, insomnia, anxiety, nervous exhaustion, depression",
+"c": "no contraindications on record",
+"h": "rare, but skin reactions have been reported",
+"d": "2%"
+},
+"Đàn hương Thái Bình Dương": {
+"n": "Pacific sandalwood",
+"u": "insomnia, stress, uterine cramp, depression, anxiety",
+"c": "no contraindications on record"
+},
+"Davana": {
+"n": "Davana",
+"u": "bacterial infections, bronchial congestion, coughs, colds, flu, a nervous stomach, indigestion, nausea, period pain, menopause, debility, anxiety, irritability",
+"c": "[avoid in pregnancy]"
+},
+"Elemi": {
+"n": "Elemi",
+"u": "respiratory infections, a chronic cough, phlegm, stress-related bronchial trouble, tired muscles, bacterial skin infections, wounds, tiredness; soothing",
+"c": "no contraindications on record",
+"h": "may contain methyleugenol; causes skin allergy once oxidised",
+"d": "no limit (EU: 0.07%; IFRA: 0.13%)"
+},
+"Fragonia": {
+"n": "Fragonia",
+"u": "the airways, bronchitis, phlegm, sinus congestion, colds, bacterial and fungal infections, skin infections, acne, painful, inflamed muscles",
+"c": "no contraindications on record",
+"h": "causes skin allergy once oxidised"
+},
+"Galbanum": {
+"n": "Galbanum",
+"u": "skin infections, dermatitis, acne, wounds, scars, bronchitis, coughs, breathlessness, inflamed, painful muscles, rheumatoid arthritis, indigestion, stress-related complaints",
+"c": "no contraindications on record",
+"h": "causes skin allergy once oxidised"
+},
+"Gỗ đàn hương Tây Ấn": {
+"n": "Amyris",
+"u": "coughs, chest congestion, restlessness, stress; relaxation; skin care",
+"c": "no contraindications on record"
+},
+"Gỗ hồng": {
+"n": "Rosewood",
+"u": "bronchial infections, tonsillitis, coughs, stress headache, convalescence, acne, eczema, psoriasis, scars, insect bites, depression, anxiety; tonic",
+"c": "no contraindications on record. <em>(Rosewood is over-harvested — ho wood is a good substitute.)</em>"
+},
+"Gỗ long não linalol": {
+"n": "Ho wood",
+"u": "flu, colds, chills, bacterial and viral respiratory infections, period pain, vaginal infections, skin parasites, wounds, eczema, acne, stress, anxiety",
+"c": "no contraindications on record"
+},
+"Gừng": {
+"n": "Ginger",
+"u": "bone fractures, rheumatism, arthritis, tired, weak muscles, numbness, period pain, spasm of the stomach and gut, indigestion, bloating, irritable bowel, constipation, nausea, travel sickness, colds, chills, flu, sinus congestion, chronic phlegm, circulation tonic, Raynaud's syndrome, cold hands and feet, exhaustion",
+"c": "no contraindications on record"
+},
+"Hạt bạch chỉ châu Âu": {
+"n": "Angelica seed",
+"u": "menstrual problems, coughs, colds, fever, indigestion, bloating, anxiety; soothing",
+"c": "no contraindications on record"
+},
+"Hạt cà rốt": {
+"n": "Carrot seed",
+"u": "arthritis, rheumatism, indigestion, fluid retention, urinary infections, detoxing, eczema, ulcers, psoriasis, acne",
+"c": "[avoid in pregnancy], [avoid when breastfeeding]",
+"h": "may affect pregnancy",
+"k": "pregnancy, breastfeeding"
+},
+"Hạt cần tây": {
+"n": "Celery seed",
+"u": "varicose veins, heavy legs, constipation, hemorrhoids, detoxing, stress-related digestive upsets, depression",
+"c": "no contraindications on record",
+"h": "causes skin allergy once oxidised"
+},
+"Hạt carum": {
+"n": "Caraway",
+"u": "digestive upsets, colic, bloating, irritable bowel, colitis, hay fever, bronchitis, coughs",
+"c": "no contraindications on record",
+"h": "causes skin allergy once oxidised"
+},
+"Hạt mùi": {
+"n": "Coriander seed",
+"u": "indigestion, bloating, a distended belly, irritable bowel, detoxing, tension, tired muscles, mental and emotional fatigue",
+"c": "no contraindications on record"
+},
+"Hạt thì là": {
+"n": "Dill seed",
+"u": "colic, indigestion, bloating, spasm of the stomach and gut, irritable bowel, constipation, detoxing, headache, a nervous stomach, period pain",
+"c": "[interacts with medicines]",
+"h": "drug interactions; causes skin allergy once oxidised"
+},
+"Hoa bia": {
+"n": "Hop",
+"u": "nerve pain, bruises, menstrual problems, menopause, insomnia, coughs, stress-related asthma, stress-related digestive upsets, tension",
+"c": "[avoid in pregnancy], [avoid when breastfeeding]"
+},
+"Hoa cam đắng": {
+"n": "Neroli",
+"u": "insomnia, convalescence, indigestion, abdominal spasm, stress-related complaints, scars, skin repair, acne, stretch marks, anxiety around menopause, depression, emotional exhaustion",
+"c": "no contraindications on record"
+},
+"Hoa đoạn": {
+"n": "Linden blossom, absolute",
+"u": "nervous tension, muscle spasm, insomnia, emotional crisis, anxiety; soothing",
+"c": "[avoid in pregnancy]"
+},
+"Hoa huệ": {
+"n": "Tuberose, absolute",
+"u": "muscle spasm, stress-related complaints, physical tension, insomnia, restlessness, irritability, anxiety, depression",
+"c": "[patch test], [avoid in pregnancy], [avoid when breastfeeding]",
+"h": "may contain methyleugenol; skin allergy (moderate risk)",
+"d": "1.2% (EU: 0.01%; IFRA: 0.02%)"
+},
+"Hoa mộc lan": {
+"n": "Magnolia flower",
+"u": "scars, wounds, muscle pain, stomach ache, intestinal spasm, fear-driven anxiety, insomnia, difficulty speaking up, depression",
+"c": "no contraindications on record"
+},
+"Hoắc hương": {
+"n": "Patchouli",
+"u": "fungal infections, skin parasites, ringworm, scabies, mites, scalp infections, problem skin, sores, abscesses, cuts; repelling insects; premenstrual complaints, depression, mood swings, irritability",
+"c": "no contraindications on record",
+"h": "drug interactions; may slow blood clotting"
+},
+"Hồi": {
+"n": "Aniseed",
+"u": "coughs, bronchitis, phlegm, bloating, intestinal spasm, digestion-related headache",
+"c": "[patch test], [avoid in pregnancy], [avoid when breastfeeding]",
+"h": "possibly carcinogenic (estragole); affects reproductive hormones; may slow blood clotting",
+"k": "pregnancy, breastfeeding, endometriosis, estrogen-dependent cancer, children under 5",
+"d": "2.4% (EU: no limit; IFRA: 0.2%)"
+},
+"Hồng": {
+"n": "Rose absolute",
+"u": "infertility, menstrual problems, endometriosis, period pain, circulation, depression, anxiety, phobias, tension, scars",
+"c": "no contraindications on record"
+},
+"Hồng otto": {
+"n": "Rose otto",
+"u": "female reproductive problems, infertility, irregular periods, endometriosis, period pain, circulation, acne, dehydrated skin, scars, premature ageing, depression, anxiety, tension",
+"c": "no contraindications on record"
+},
+"Húng quế Ấn Độ": {
+"n": "Tulsi",
+"u": "muscle spasm, the airways, cystitis, parasites, headache, tiredness",
+"c": "[patch test]; not in the bath; always dilute; [avoid in pregnancy], [avoid when breastfeeding]",
+"h": "may contain methyleugenol; drug interactions; may slow blood clotting; skin allergy (moderate risk); mucous membrane irritation (low risk)",
+"d": "1.0% (EU: 0.07%; IFRA: 0.05%)"
+},
+"Húng quế linalol": {
+"n": "Basil linalol",
+"u": "muscle spasm, the airways, period pain, headache, intestinal cramp, nausea, cystitis, fatigue, stress",
+"c": "[avoid in pregnancy]"
+},
+"Húng quế ngọt": {
+"n": "Sweet basil",
+"u": "muscle spasm, rheumatism, indigestion, nausea, period pain, headache, exhaustion",
+"c": "[patch test]; not in the bath; always dilute; [avoid in pregnancy], [avoid when breastfeeding]"
+},
+"Húng savory mùa đông": {
+"n": "Winter savory",
+"u": "viral infections, bacteria, respiratory infections, bronchitis, fungal infections, muscle and bone pain, indigestion, wounds, abscesses",
+"c": "like summer savory"
+},
+"Húng savory mùa hè": {
+"n": "Summer savory",
+"u": "bronchial infections, phlegm, flu, muscle pain, fungal infections, insect bites",
+"c": "may irritate the skin, [patch test]; [avoid in pregnancy], [avoid when breastfeeding], [interacts with medicines]"
+},
+"Hương thảo": {
+"n": "Rosemary",
+"u": "muscle pain, rheumatism, arthritis, weak muscles, muscle injuries, headache, migraine, an unsettled stomach, the airways, sinus congestion, fluid retention, heavy legs, swelling, cellulite, detoxing, <strong>memory</strong>, debility, acne, boils, abscesses, dandruff, hair loss",
+"c": "[avoid in pregnancy]",
+"h": "may be neurotoxic (camphor)",
+"k": "do not apply on or near the face of a baby, young children",
+"a": "avoid with epilepsy or uncontrolled high blood pressure; not near the face of a young child."
+},
+"Khuynh diệp bạc hà": {
+"n": "Eucalyptus (peppermint)",
+"u": "respiratory infections, sinusitis, sinus headache, flu, fever, migraine, rheumatism, muscle pain, leg cramp, period pain, nerve pain, cellulite, head lice, tiredness, acne",
+"c": "[patch test], [avoid in pregnancy], [avoid when breastfeeding]",
+"h": "an oil high in 1,8-cineole can disturb the central nervous system and breathing in young children",
+"k": "do not apply on or near the face of a baby, children under 10",
+"d": "20%"
+},
+"Khuynh diệp chanh": {
+"n": "Lemon-scented gum",
+"u": "muscle injuries, skin fungus, bacterial skin infections, sores, wounds, the airways, asthma, fever, candida, insect bites; <strong>repelling insects</strong>",
+"c": "no contraindications on record"
+},
+"Khuynh diệp globulus": {
+"n": "Eucalyptus globulus",
+"u": "respiratory infections, bronchitis, fever, phlegm, sinusitis, muscle pain, rheumatism, arthritis, urinary infections, parasites",
+"c": "older people and anyone convalescing should use eucalyptus radiata instead; [avoid in pregnancy], [avoid when breastfeeding]",
+"a": "not near the face of a young child."
+},
+"Khuynh diệp radiata": {
+"n": "Eucalyptus radiata",
+"u": "respiratory infections, bronchitis, phlegm, sinusitis, rhinitis, colds, flu, fever, asthma, rheumatism, muscle pain, nerve pain, stomach ache, period pain, headache, fatigue; insect stings",
+"c": "no contraindications on record. <em>This is the gentlest eucalyptus.</em>"
+},
+"Kinh giới ngọt": {
+"n": "Sweet marjoram",
+"u": "muscle relaxation, muscle spasm, muscle pain, aches and pains, numbness, stiffness, stomach ache, period pain, menopause, bruises, headache, digestive upsets, constipation, irritable bowel, insomnia, anxiety",
+"c": "no contraindications on record"
+},
+"Lá cam đắng": {
+"n": "Petitgrain",
+"u": "stress-related complaints, nervous and muscular spasm, aches and pains, <strong>high blood pressure</strong>, stress-related asthma, insomnia, depression, debility, irritability",
+"c": "no contraindications on record"
+},
+"Lá quế": {
+"n": "Cinnamon leaf",
+"u": "bacterial infections, viruses, parasites, fungal infections, gut and respiratory infections, fever, flu, muscle pain, rheumatism, cold hands and feet, debility, fatigue",
+"c": "[interacts with medicines], [patch test]",
+"h": "drug interactions; may slow blood clotting; may contain safrole; skin allergy (moderate risk); mucous membrane irritation (low risk)"
+},
+"Lá violet": {
+"n": "Violet leaf",
+"u": "fluid retention, swelling, cellulite, stress-related acne, prematurely ageing skin, bruises, sore skin, nervous exhaustion",
+"c": "no contraindications on record"
+},
+"Linh sam bạc": {
+"n": "Silver fir",
+"u": "phlegm, sinusitis, bronchitis, a dry cough, rheumatism, muscle pain, a mild fever, anxiety; tonic",
+"c": "avoid if you have a respiratory condition"
+},
+"Long não trắng": {
+"n": "Camphor (white)",
+"u": "muscle pain, rheumatism, injuries, a productive cough, bronchitis, the sinuses, acne, bruises; repelling insects",
+"c": "[avoid in pregnancy], [avoid when breastfeeding]; <strong>do not use brown or yellow camphor</strong>",
+"h": "causes skin allergy once oxidised",
+"a": "not for young children, anyone with epilepsy."
+},
+"Màng tang": {
+"n": "May chang, litsea",
+"u": "cellulite, stomach pain, indigestion, muscle pain, tendonitis, arthritis, rheumatism, problem skin (acne, boils), circulation, stress; repelling insects",
+"c": "[patch test], [avoid in pregnancy]",
+"h": "drug interactions; may cause birth defects; skin allergy",
+"d": "0.8%"
+},
+"Manuka": {
+"n": "Manuka",
+"u": "bronchial infections, phlegm, coughs, flu, skin infections, wounds, bruises, ulcers, H. pylori, skin fungus, athlete's foot, ringworm, mites, head lice, scabies",
+"c": "no contraindications on record"
+},
+"Mimosa": {
+"n": "Mimosa absolute",
+"u": "nervous tension, stress-related tiredness, depression, gut infections, diarrhea",
+"c": "[avoid in pregnancy], [avoid when breastfeeding]"
+},
+"Một dược": {
+"n": "Myrrh",
+"u": "coughs, phlegm, bronchitis, wounds, sores, eczema, skin infections, ringworm, scabies, insect bites, gum problems, mouth ulcers, nail fungus",
+"c": "[avoid in pregnancy], [avoid when breastfeeding]",
+"h": "may be toxic to the unborn child (b-elemene and furanodiene)",
+"k": "pregnancy, breastfeeding"
+},
+"Ngải giấm": {
+"n": "Tarragon",
+"u": "indigestion, bloating, intestinal spasm, constipation, nausea, muscle cramp, rheumatism, a distended belly",
+"c": "[interacts with medicines]; avoid long-term use; [patch test]; [avoid in pregnancy], [avoid when breastfeeding]",
+"h": "possibly carcinogenic (estragole and methyleugenol); slows blood clotting",
+"k": "do not take internally",
+"d": "0.1% (EU: 0.01%; IFRA: 0.01%)"
+},
+"Nghệ": {
+"n": "Turmeric",
+"u": "digestive upsets, indigestion, stomach spasm, aches and pains, rheumatism, rheumatoid arthritis",
+"c": "avoid long-term use; [patch test], [avoid in pregnancy], [interacts with medicines]"
+},
+"Ngọc lan": {
+"n": "Cananga",
+"u": "circulation, inflamed skin, exhaustion, stress, anxiety; perfume, skin care",
+"c": "no contraindications on record",
+"h": "may contain methyleugenol; skin allergy (moderate risk)"
+},
+"Ngọc lan tây": {
+"n": "Ylang ylang",
+"u": "<strong>high blood pressure</strong>, circulation, muscle cramp, period pain, intestinal spasm, insomnia, tension, stress, depression, exhaustion",
+"c": "[patch test]. <em>Very strong scent — use sparingly, too much can bring on a headache, nausea.</em>",
+"h": "skin allergy (moderate risk)",
+"d": "0.8%"
+},
+"Nguyệt quế": {
+"n": "Bay laurel",
+"u": "flu, rheumatism, muscle pain, nerve pain, candida, the airways, digestion, blotchy skin, tooth infections, athlete's foot, tiredness",
+"c": "allergy-prone skin [patch test]; [avoid in pregnancy]"
+},
+"Nguyệt quế Tây Ấn": {
+"n": "Bay",
+"u": "muscle pain, nerve pain, arthritis, circulation, the bronchi, digestion",
+"c": "may irritate the skin, [patch test]; for short, acute illness; [avoid in pregnancy]"
+},
+"Nhài": {
+"n": "Jasmine",
+"u": "fertility, period pain, abdominal spasm, tension, apathy, tiredness, low self-confidence, poor self-esteem, anxiety, depression",
+"c": "no contraindications on record",
+"h": "skin allergy (moderate risk)",
+"d": "0.7%"
+},
+"Nhũ hương": {
+"n": "Frankincense",
+"u": "coughs, colds, bronchitis, stress-related asthma, skin infections, scars, wounds, urinary infections, mental fatigue, depression, stress, difficulty speaking up",
+"c": "no contraindications on record",
+"h": "causes skin allergy once oxidised"
+},
+"Nhựa mastic": {
+"n": "Mastic",
+"u": "the bronchi, coughs, colds, arthritis, rheumatism, varicose veins, circulation, H. pylori, ulcers, wounds, hemorrhoids, heavy legs, cold numb feet, mouth hygiene",
+"c": "no contraindications on record",
+"h": "may contain methyleugenol",
+"d": "20% (EU: 0.2%; IFRA: 0.4%)"
+},
+"Nhựa thơm Peru": {
+"n": "Peru balsam",
+"u": "skin conditions, rashes, wounds, scabies, fungal infections, bed sores, hemorrhoids, coughs, head lice, dandruff",
+"c": "[patch test]",
+"h": "skin allergy (moderate risk)"
+},
+"Nhục đậu khấu": {
+"n": "Nutmeg",
+"u": "spasm of the stomach and gut, nausea, rheumatism, arthritis, muscle pain, muscle injuries, period pain, insomnia, restlessness",
+"c": "[interacts with medicines], [avoid in pregnancy], [avoid when breastfeeding]",
+"h": "possibly carcinogenic (safrole and methyleugenol); may affect the mind at high doses",
+"a": "high doses cause hallucinations, toxic — only ever small amounts."
+},
+"Nụ đinh hương": {
+"n": "Clove bud",
+"u": "pain relief, bacterial infections, fungal infections, warts, toothache, gum problems, muscle pain, rheumatism, flu, nausea, bloating, scabies, ringworm",
+"c": "avoid long-term use; <strong>do not apply undiluted</strong>; [patch test]; [avoid in pregnancy]",
+"h": "drug interactions; may contain methyleugenol; may slow blood clotting; toxic to the embryo; skin allergy (moderate risk); mucous membrane irritation (moderate risk)",
+"a": "avoid if you take anticoagulants."
+},
+"Nữ lang": {
+"n": "Valerian",
+"u": "insomnia, tension, tension headache, stress-related migraine, muscle spasm, cramp, restlessness, restless legs, trembling",
+"c": "<strong>avoid if you take sedatives or antidepressants</strong>; [avoid in pregnancy], [avoid when breastfeeding]"
+},
+"Oải hương": {
+"n": "Lavender",
+"u": "inflammation, skin infections, wounds, cuts, grazes, rashes, itching, stress-related eczema and psoriasis, sunburn, <strong>burns</strong>, muscle spasm, stomach ache, headache, migraine, insomnia, acne, insect bites, stress, anxiety, panic; repelling insects",
+"c": "no contraindications on record. <em>This is the all-rounder, the gentlest of them.</em>",
+"h": "skin allergy (moderate risk)"
+},
+"Oải hương lai": {
+"n": "Lavandin",
+"u": "skin infections, wounds, period pain, muscle cramp and spasm, muscle injuries, migraine, stress, respiratory infections, rashes, acne; pain relief",
+"c": "no contraindications on record",
+"h": "skin allergy (moderate risk)"
+},
+"Oải hương spike": {
+"n": "Lavender (spike)",
+"u": "muscle pain, spasm, muscle injuries, migraine, phlegm, bronchial congestion, headache, acne, rashes, insect bites",
+"c": "no contraindications on record",
+"h": "may be neurotoxic (camphor)",
+"a": "contains camphor — not for young children, anyone with epilepsy, pregnant women.",
+"d": "19%"
+},
+"Oregano": {
+"n": "Oregano",
+"u": "viral infections, bacteria, respiratory infections, muscle pain",
+"c": "may irritate the skin, [patch test]; [avoid in pregnancy], [avoid when breastfeeding], [interacts with medicines]",
+"h": "drug interactions; slows blood clotting; toxic to the embryo; skin irritation (low risk); mucous membrane irritation (moderate risk)",
+"k": "pregnancy, breastfeeding",
+"a": "very strong — always dilute well, not for children.",
+"d": "1.1%",
+"al": "oreganol p73 carvacrol",
+"oral": "<p><b>The one oil you can take by mouth: Oreganol P73</b> (North American Herb &amp; Spice). This is <b>not a neat essential oil</b>: wild oregano oil already <b>blended into olive oil</b>, sold as a food supplement, labelled for internal use (73% natural carvacrol, \"Healthy immune support\").</p><p><b>What the label says:</b> 2 drops under the tongue or stirred into water or juice, once a day. It is fiercely hot, so start with <b>1 drop</b>. The <i>Super Strength</i> version is 3 times as concentrated as the regular one. The European label is for adults and children over 12; keep it away from the eyes and private parts, and out of reach of small children.</p><p><b>Do not use it</b> in pregnancy or while breastfeeding. <b>Ask your doctor first</b> if you take diabetes medicine or blood thinners, if major surgery is coming up or just past, or if you have a stomach ulcer or a bleeding disorder (Tisserand).</p><p>A bottle of <b>neat oregano essential oil</b> (the kind for steam and diffusers) is <b>not for swallowing</b>, not even 1 drop.</p>"
+},
+"Oregano Hy Lạp": {
+"n": "Greek oregano",
+"u": "viral infections, bacteria, parasites, respiratory and digestive infections, bronchitis, colds, flu, rheumatism, muscle pain, acne, abscesses",
+"c": "[patch test], [avoid in pregnancy], [avoid when breastfeeding]",
+"al": "oreganol p73 carvacrol",
+"oral": "<p><b>The one oil you can take by mouth: Oreganol P73</b> (North American Herb &amp; Spice). This is <b>not a neat essential oil</b>: wild oregano oil already <b>blended into olive oil</b>, sold as a food supplement, labelled for internal use (73% natural carvacrol, \"Healthy immune support\").</p><p><b>What the label says:</b> 2 drops under the tongue or stirred into water or juice, once a day. It is fiercely hot, so start with <b>1 drop</b>. The <i>Super Strength</i> version is 3 times as concentrated as the regular one. The European label is for adults and children over 12; keep it away from the eyes and private parts, and out of reach of small children.</p><p><b>Do not use it</b> in pregnancy or while breastfeeding. <b>Ask your doctor first</b> if you take diabetes medicine or blood thinners, if major surgery is coming up or just past, or if you have a stomach ulcer or a bleeding disorder (Tisserand).</p><p>A bottle of <b>neat oregano essential oil</b> (the kind for steam and diffusers) is <b>not for swallowing</b>, not even 1 drop.</p>"
+},
+"Phong lữ": {
+"n": "Geranium",
+"u": "female reproductive problems, period pain, infertility, endometriosis, premenstrual complaints, menopause, circulation problems, Raynaud's syndrome, varicose veins, hemorrhoids, nerve pain, nerve-related skin conditions, depression, fatigue, emotional crisis, stress-related complaints",
+"c": "no contraindications on record",
+"h": "drug interactions; skin allergy (low risk)",
+"d": "17.5%"
+},
+"Phong lữ Bulgaria": {
+"n": "Zdravetz",
+"u": "menstrual problems, menopause, infertility, insomnia, depression, fatigue; irritated skin, problem skin",
+"c": "no contraindications on record"
+},
+"Plai": {
+"n": "Plai",
+"u": "arthritis, joint pain, muscle pain, muscle injuries, torn ligaments, muscle spasm, tendonitis, period pain, abdominal spasm, colitis",
+"c": "no contraindications on record"
+},
+"Quả bách xù": {
+"n": "Juniper berry",
+"u": "fluid retention, cystitis, urinary infections, a distended belly, period pain, heavy legs, detoxing, cellulite, gout, rheumatism, arthritis, acne, ulcers, eczema, exhaustion, chronic tiredness, anxiety",
+"c": "<strong>avoid if you have kidney disease</strong>; [avoid in pregnancy]",
+"h": "causes skin allergy once oxidised"
+},
+"Quýt": {
+"n": "Mandarin",
+"u": "indigestion, intestinal spasm, irritable bowel, stomach pain, constipation, cellulite, insomnia, tension, irritability, convalescence, problem skin",
+"c": "no contraindications on record. <em>Gentle, suits children.</em>",
+"h": "causes skin allergy once oxidised"
+},
+"Quýt hồng": {
+"n": "Tangerine",
+"u": "stress-related insomnia, nervous exhaustion, mild muscle spasm, cellulite, indigestion, bloating, constipation, constant tiredness, irritability, low spirits, anxiety",
+"c": "no contraindications on record",
+"h": "causes skin allergy once oxidised"
+},
+"Ravensara": {
+"n": "Ravensara",
+"u": "colds, flu, bacterial infections, viral infections, cold sores, <strong>shingles</strong>, bronchitis, respiratory infections, rhinitis, sinusitis, muscle pain",
+"c": "[avoid in pregnancy]",
+"h": "possibly carcinogenic; may slow blood clotting",
+"k": "do not take internally",
+"d": "0.1% (EU: no limit; IFRA: 0.01%)"
+},
+"Ravintsara": {
+"n": "Ravintsara",
+"u": "bronchitis, bronchial congestion, colds, sinusitis, rhinitis, heavy phlegm, laryngitis, respiratory infections, viral infections",
+"c": "[avoid in pregnancy]",
+"a": "high in 1,8-cineole — not near the face of a young child."
+},
+"Rễ bạch chỉ châu Âu": {
+"n": "Angelica root",
+"u": "coughs, sinusitis, viral infections, rheumatism, gout, fatigue, stress-related complaints",
+"c": "[photosensitive], [avoid in pregnancy]",
+"h": "phototoxic",
+"k": "if you go over the maximum on the skin, keep the skin out of the sun and off sunbeds for 12 hours",
+"d": "0.8% (to avoid phototoxicity)"
+},
+"Rễ ngải tiên": {
+"n": "Ginger lily",
+"u": "cuts, wounds, the airways, insomnia, nausea, coughs, mental fatigue, anxiety, chronic tiredness",
+"c": "[patch test]",
+"h": "skin allergy (moderate risk)",
+"d": "1.0%"
+},
+"Rêu Greenland": {
+"n": "Labrador tea",
+"u": "circulation problems, soft-tissue inflammation, liver complaints, detoxing, fluid retention, swelling, swelling, injuries, muscle pain, anxiety",
+"c": "avoid long-term use; [patch test]; [avoid in pregnancy], [avoid when breastfeeding]"
+},
+"Rosalina": {
+"n": "Rosalina",
+"u": "respiratory infections, sinusitis, sinus headache, coughs, colds, restlessness, irritability, acne, insect bites",
+"c": "no contraindications on record. <em>Gentle, suits children.</em>"
+},
+"Sả chanh": {
+"n": "Lemongrass",
+"u": "muscle pain, ligament and tendon injuries, digestive upsets, colitis, a diuretic, detoxing, cellulite, fever, infections, exhaustion, acne, insect bites; repelling insects",
+"c": "[patch test], [avoid in pregnancy], [interacts with medicines]",
+"h": "drug interactions; may cause birth defects; skin allergy",
+"d": "0.7%"
+},
+"Sả hoa hồng": {
+"n": "Palmarosa",
+"u": "sinusitis, heavy phlegm, cystitis, urinary infections, bacterial infections, digestive upsets, scars, wounds, acne, boils, fungal infections, fatigue, muscle pain from overdoing it, irritability, insect bites",
+"c": "[avoid in pregnancy]",
+"h": "drug interactions; skin allergy (low risk)",
+"d": "6.5%"
+},
+"Sả java": {
+"n": "Citronella",
+"u": "muscle pain, bacterial skin infections, fever, prickly heat, heavy sweating, athlete's foot, tiredness; <strong>repelling insects</strong>, insect bites",
+"c": "[patch test]; avoid on the skin in pregnancy",
+"h": "drug interactions; may contain methyleugenol; skin allergy (low risk)"
+},
+"Saro": {
+"n": "Mandravasarotra",
+"u": "bronchitis, phlegm, coughs, colds, flu, sinusitis, muscle pain, muscle injuries, cellulite, exhaustion",
+"c": "[avoid in pregnancy]",
+"h": "an oil high in 1,8-cineole can disturb the central nervous system and breathing in young children",
+"k": "do not apply on or near the face of a baby, young children"
+},
+"Sim": {
+"n": "Myrtle",
+"u": "bronchitis, sinusitis, laryngitis, coughs, colds, cystitis, urinary infections, heavy legs, insomnia, tiredness, psoriasis, acne, boils, head lice, mites, exhaustion",
+"c": "[avoid in pregnancy], [avoid when breastfeeding], [interacts with medicines]",
+"h": "drug interactions; possibly carcinogenic (estragole and methyleugenol)",
+"d": "1.9% (EU: 0.02%; IFRA: 0.04%)"
+},
+"Thì là ngọt": {
+"n": "Sweet fennel",
+"u": "digestive upsets, colic, bloating, nausea, constipation, irritable bowel, menstrual problems, premenstrual complaints, infertility, endometriosis, menopause, detoxing, cellulite, fluid retention, bronchitis, parasites",
+"c": "[interacts with medicines], [avoid in pregnancy], [avoid when breastfeeding]",
+"h": "drug interactions; affects reproductive hormones; possibly carcinogenic (estragole); may slow blood clotting; causes skin allergy once oxidised",
+"k": "pregnancy, breastfeeding, endometriosis, estrogen-dependent cancer, children under 5",
+"a": "avoid with an estrogen-related condition, epilepsy.",
+"d": "2.5% (EU: no limit; IFRA: 0.2%)"
+},
+"Thông": {
+"n": "Pine",
+"u": "rheumatism, aching, tired muscles, heavy tired legs, gout, bronchial infections, sinus congestion, debility, exhaustion",
+"c": "[patch test]; avoid if you have a respiratory condition",
+"h": "causes skin allergy once oxidised"
+},
+"Thủy tiên": {
+"n": "Narcissus, absolute",
+"u": "stress, anxiety, insomnia, muscle spasm, being unable to unwind, a crowded mind",
+"c": "may bring on a headache in sensitive people; [avoid in pregnancy]",
+"h": "skin allergy (moderate risk)",
+"d": "0.8%"
+},
+"Tía tô đất": {
+"n": "Melissa",
+"u": "insomnia, indigestion, nausea, fungal infections, candida, viral skin infections, <strong>cold sores</strong>, menopause, detoxing, anxiety, depression",
+"c": "[interacts with medicines], [patch test], [avoid in pregnancy], [avoid when breastfeeding]",
+"h": "drug interactions; may cause birth defects; skin allergy",
+"d": "0.9%"
+},
+"Tiêu đen": {
+"n": "Pepper (black)",
+"u": "aches and pains, stomach cramp, indigestion, rheumatism, poor circulation, cold hands and feet, exhaustion, convalescence",
+"c": "[patch test]",
+"h": "causes skin allergy once oxidised"
+},
+"Tràm gió": {
+"n": "Cajuput",
+"u": "arthritis, rheumatism, sciatica, a sore throat, sinusitis, bronchitis, coughs, colds, bacterial skin infections, head lice, insect bites",
+"c": "no contraindications on record",
+"h": "an oil high in 1,8-cineole can disturb the central nervous system and breathing in young children",
+"k": "do not apply on or near the face of a baby, young children"
+},
+"Tràm năm gân": {
+"n": "Niaouli",
+"u": "bronchitis, the airways, flu, sinus congestion, a sore throat, phlegm, coughs, colds, uterine infections, rheumatism, muscle injuries, rashes, acne, cold sores, wounds",
+"c": "no contraindications on record",
+"h": "an oil high in 1,8-cineole can disturb the central nervous system and breathing in young children",
+"k": "do not apply on or near the face of a baby, young children"
+},
+"Tràm trà": {
+"n": "Tea tree",
+"u": "bacterial and parasitic skin infections, respiratory infections, sinusitis, rhinitis, wounds, ulcers, acne, abscesses, lice, athlete's foot, warts",
+"c": "[patch test]",
+"h": "skin allergy (low risk)",
+"a": "old oxidised tea tree causes skin allergy — keep it tightly closed, use within its shelf life.",
+"d": "15%"
+},
+"Tuyết tùng Atlas": {
+"n": "Cedarwood (Atlas)",
+"u": "chest infections, phlegm, detoxing, cellulite, anxiety, stress, exhaustion, acne, scalp conditions",
+"c": "no contraindications on record",
+"h": "moderately toxic"
+},
+"Tuyết tùng Virginia": {
+"n": "Cedarwood (Virginian)",
+"u": "respiratory infections, phlegm, coughs, urinary infections, cellulite",
+"c": "[patch test], [avoid in pregnancy]",
+"h": "moderately toxic"
+},
+"Vân sam": {
+"n": "Spruce",
+"u": "bronchitis, the airways, physical and mental fatigue, rheumatism, aches and pains, acne, anxiety",
+"c": "[patch test], [avoid in pregnancy]",
+"h": "causes skin allergy once oxidised"
+},
+"Vân sam đen": {
+"n": "Spruce (black)",
+"u": "bronchial infections, phlegm, sinus congestion, arthritis, rheumatism, gout, overworked muscles, stiff joints, muscle tension, tendonitis, cellulite",
+"c": "[patch test], [avoid in pregnancy]",
+"h": "causes skin allergy once oxidised"
+},
+"Vani": {
+"n": "Vanilla absolute",
+"u": "stress-related complaints, anxiety, insomnia, restlessness, a nervous stomach, being unable to unwind",
+"c": "[patch test]"
+},
+"Xô thơm": {
+"n": "Sage",
+"u": "arthritis, rheumatism, muscle pain, tendonitis, joint pain, period pain, menopause, hot flashes, heavy sweating, varicose veins, heavy tired legs",
+"c": "<strong>use with care, dilute heavily, not for long spells; not if you have epilepsy, a tendency to seizures, high blood pressure; never use in pregnancy, breastfeeding.</strong>",
+"h": "neurotoxic",
+"k": "do not take internally",
+"d": "0.4%"
+},
+"Xô thơm Hy Lạp": {
+"n": "Sage (Greek)",
+"u": "muscle pain, injuries, joint pain, headache, stomach pain, a sore throat, period pain, acne",
+"c": "short courses only, low doses; [avoid in pregnancy], [avoid when breastfeeding]",
+"h": "an oil high in 1,8-cineole can disturb the central nervous system and breathing in young children",
+"k": "do not apply on or near the face of a baby, young children"
+},
+"Xô thơm lâm": {
+"n": "Clary sage",
+"u": "menstrual problems, period pain, endometriosis, premenstrual complaints, menopause, hot flashes, aching muscles, heavy sweating, headache, poor concentration, insomnia, depression, anxiety, stress",
+"c": "[avoid in pregnancy]",
+"h": "skin allergy (moderate risk)",
+"a": "not together with alcohol."
+},
+"Xoan Ấn Độ": {
+"n": "Neem",
+"u": "psoriasis, eczema, skin parasites, ringworm, scabies, ulcers, bacterial infections of the skin and scalp, dandruff, head lice, acne, insect bites",
+"c": "may irritate sensitive skin; [avoid in pregnancy]"
+}
+}

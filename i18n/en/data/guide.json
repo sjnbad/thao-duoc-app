@@ -1,0 +1,933 @@
+{
+"_doc": "Bản tiếng Anh: tóm tắt nhanh (guide), cờ đỏ (redflag), tên sách (books).",
+"books": [
+"The Lost Book of Herbal Remedies",
+"The Complete Book of Essential Oils and Aromatherapy",
+"Ancient Remedies",
+"Curing With Cayenne",
+"Survival Herbal Remedies",
+"The Lost Book of Remedies",
+"The Autoimmune Protocol",
+"The Lost Book of a Disease-Free Life",
+"The Lost Book of a Healthy Life",
+"The Lost Book of Youth",
+"The Lost Book of Superfoods",
+"The Lost Garden of Eden",
+"Clearing a sinus infection without medicine (newspaper article, Vietnam)"
+],
+"redflag": {
+"fever": "A temperature of 103°F (39.5°C) or higher, a fever lasting more than 3 days, any fever in a baby under 3 months, fits, a stiff neck, confusion, or a rash that does not fade when you press it.",
+"cough": "Coughing up blood, trouble breathing, blue lips, chest pain, or a cough that has lasted more than 3 weeks.",
+"bronchitis": "Trouble breathing, loud wheezing, blue lips, or chest pain.",
+"headache": "A sudden headache, the worst you have ever had, a headache with fever and a stiff neck, weakness or paralysis, trouble speaking, or a headache after a blow to the head.",
+"diarrhea": "Blood in the stool, signs of dehydration (dry mouth, hardly passing urine, floppiness), or diarrhea in a small child lasting more than a day.",
+"stomachache": "Severe pain, a rigid belly, vomiting blood, or black stools.",
+"burn": "A burn wider than the palm of your hand, burns to the face, hands or genitals, electrical or chemical burns, or a deep burn (white or charred skin).",
+"heartattack": "Chest pain and stroke are emergencies — call 911 right away.",
+"throat": "Trouble swallowing your own saliva, trouble breathing, or being unable to open your mouth.",
+"wound": "A deep wound, bleeding that does not stop after 10 minutes of firm pressure, or an animal bite.",
+"bleeding": "Bleeding that does not stop after 10 minutes of firm pressure.",
+"sinus": "Redness and swelling around the eye, blurred vision, a severe headache, or a high fever.",
+"ear": "Pus or blood from the ear, a high fever, or severe pain in a small child.",
+"uti": "Fever, pain in the flank or lower back, or blood in the urine.",
+"dizziness": "Dizziness with a drooping face, weakness down one side, or slurred speech (signs of a stroke)."
+},
+"guide": {
+"cold": {
+"t": "Cold / flu",
+"items": [
+{
+"t": "Chicken bone broth with ginger and garlic",
+"d": "Make a soup from chicken bone broth with warming spices such as garlic and ginger; drink plenty of warm fluids.",
+"lv": 1,
+"src": [
+[
+2,
+216
+]
+]
+},
+{
+"t": "Warm water + honey + cinnamon + lemon",
+"d": "Stir honey, a little cinnamon and a squeeze of lemon into hot water and sip through the day.",
+"lv": 1,
+"src": [
+[
+2,
+216
+]
+]
+},
+{
+"t": "Echinacea",
+"d": "The book gives 5 ml twice a day for 10 days, both to prevent and to treat a cold.",
+"lv": 2,
+"src": [
+[
+2,
+216
+]
+],
+"w": "App note: if you have an autoimmune condition, take immune-suppressing medicine, or react to the daisy family, ask your doctor first."
+},
+{
+"t": "Elderberry",
+"d": "Shortens how long the illness lasts; use it as elderberry syrup.",
+"lv": 2,
+"src": [
+[
+2,
+216
+],
+[
+0,
+229
+]
+]
+},
+{
+"t": "Essential oils in a diffuser",
+"d": "Diffuse 3 drops of thyme, lemon, eucalyptus or clove in the room.",
+"lv": 2,
+"src": [
+[
+2,
+216
+]
+]
+},
+{
+"t": "Enough sleep, gentle movement",
+"d": "Sleep 9–10 hours a night and walk or do gentle yoga. Skip sugar, fruit juice, milk and processed food.",
+"lv": 1,
+"src": [
+[
+2,
+216
+]
+]
+}
+]
+},
+"cough": {
+"t": "Cough",
+"items": [
+{
+"t": "Dry cough — a rub for the chest and back",
+"d": "Mix 3 drops eucalyptus radiata + 2 drops thyme (thyme linalool); take 4–5 drops of that blend in 1 teaspoon (5 ml) of carrier oil and rub it into the chest and back at least twice a day.",
+"lv": 2,
+"src": [
+[
+1,
+92
+]
+]
+},
+{
+"t": "Steam inhalation",
+"d": "Put 3 drops lavender + 3 drops eucalyptus in a bowl of hot water, cover your head with a towel and breathe it in (eyes closed).",
+"lv": 2,
+"src": [
+[
+1,
+92
+]
+]
+},
+{
+"t": "Productive cough",
+"d": "Steam as above; rub the chest and back with eucalyptus 2 drops, thyme 2, tea tree 1, geranium 1 (6 drops of the blend in 5 ml of carrier oil).",
+"lv": 3,
+"src": [
+[
+1,
+92
+]
+]
+},
+{
+"t": "Thyme, mullein and licorice tea",
+"d": "Thyme tea for a sore throat and cough; mullein and licorice are the ones named for bronchitis.",
+"lv": 2,
+"src": [
+[
+0,
+141
+],
+[
+0,
+116
+],
+[
+2,
+211
+]
+]
+},
+{
+"t": "Eucalyptus steam (bronchitis)",
+"d": "10 drops of eucalyptus oil in a pot of boiling water, head under a towel, breathe for 5–10 minutes. Run a humidifier at night to loosen the phlegm.",
+"lv": 2,
+"src": [
+[
+2,
+211
+]
+]
+}
+]
+},
+"bronchitis": {
+"ref": "cough"
+},
+"fever": {
+"t": "Fever",
+"items": [
+{
+"t": "Yarrow tea",
+"d": "Yarrow tea or tincture brings on a sweat and drops the fever quickly; it also shortens a cold or fever.",
+"lv": 2,
+"src": [
+[
+0,
+151
+]
+]
+},
+{
+"t": "Boneset",
+"d": "The classic herb for fever, chest colds and flu (as a tea).",
+"lv": 3,
+"src": [
+[
+0,
+50
+]
+]
+},
+{
+"t": "White willow bark tea",
+"d": "Simmer 1–2 g of willow bark in a cup of water for about 10 minutes; it contains an aspirin-like compound that eases pain and lowers fever. NOT for children, not for anyone allergic to aspirin, and not for long-term use.",
+"lv": 3,
+"src": [
+[
+0,
+265
+]
+],
+"w": "App note: not for children, anyone allergic to aspirin, or anyone on blood thinners; not for long-term use."
+},
+{
+"t": "Cool the body down",
+"d": "Keep the body cool by sponging it with lukewarm water; you can add a few drops of lavender oil to the water.",
+"lv": 1,
+"src": [
+[
+1,
+250
+]
+]
+},
+{
+"t": "Keep drinking",
+"d": "Keep the fluids going; with a child the book stresses frequent drinks and keeping an eye on the temperature.",
+"lv": 1,
+"src": [
+[
+1,
+250
+]
+]
+}
+]
+},
+"runny": {
+"t": "Runny nose",
+"items": [
+{
+"t": "Nettle",
+"d": "A natural antihistamine that eases a running nose and sneezing.",
+"lv": 2,
+"src": [
+[
+2,
+205
+]
+]
+},
+{
+"t": "Local honey",
+"d": "1–2 teaspoons of local honey (and local pollen) a day, so the body gets used to the pollen where you live.",
+"lv": 1,
+"src": [
+[
+2,
+205
+]
+]
+},
+{
+"t": "Rinse the nose with a neti pot",
+"d": "Thins the mucus and clears the nasal passages.",
+"lv": 2,
+"src": [
+[
+2,
+205
+]
+]
+},
+{
+"t": "Essential oils in a diffuser",
+"d": "3 drops of peppermint, eucalyptus, lemon or tea tree.",
+"lv": 2,
+"src": [
+[
+2,
+205
+]
+]
+}
+]
+},
+"stuffy": {
+"t": "Stuffy nose",
+"items": [
+{
+"t": "Steam inhalation with oils",
+"d": "Mix rosemary 2 drops, peppermint 1, tea tree 1, eucalyptus radiata 1, cardamom 2; use 3–4 drops in a bowl of hot water and breathe it in for at least 10 minutes (eyes shut tight).",
+"lv": 3,
+"src": [
+[
+1,
+85
+]
+]
+},
+{
+"t": "A rub for the chest and back",
+"d": "Tea tree 2, rosemary 2, eucalyptus radiata 5, thyme 1 drop; use 3–5 drops in 5 ml of carrier oil or aloe vera gel.",
+"lv": 3,
+"src": [
+[
+1,
+85
+]
+]
+},
+{
+"t": "Oil on a tissue",
+"d": "Put 2 drops of the blend on a tissue and breathe it in whenever you need to.",
+"lv": 2,
+"src": [
+[
+1,
+85
+]
+]
+},
+{
+"t": "Cayenne tea",
+"d": "One reader describes starting with 1/4 teaspoon of cayenne in a cup of hot water, working up to 1 teaspoon 3 times a day, with the sinuses clearing over a few days (a personal account).",
+"lv": 1,
+"src": [
+[
+3,
+82
+]
+],
+"w": "App note: cayenne burns; not for anyone with stomach pain or reflux, and not for young children."
+},
+{
+"t": "Diffuse eucalyptus or peppermint",
+"d": "5 drops in the room to open the sinuses; run a humidifier.",
+"lv": 2,
+"src": [
+[
+2,
+254
+]
+]
+}
+]
+},
+"sinus": {
+"t": "Sinus infection",
+"items": [
+{
+"t": "Breath-holding practice (from the Vietnamese article)",
+"d": "Three times a day on an empty stomach, somewhere quiet and airy, about 15 minutes each time: ten deep breaths, then breathe right in and hold it with your mouth closed; picture the air travelling down to the lower belly and out to your hands and feet. The author says his sinus trouble cleared after about half a winter of daily practice.",
+"lv": 2,
+"src": [
+[
+12,
+1
+]
+],
+"w": "App note: anyone with heart trouble, blood pressure problems or asthma, and anyone pregnant, should not hold the breath for long; stop at once if you feel dizzy or your chest tightens."
+},
+{
+"t": "Neti pot and a humidifier",
+"d": "Clears the sinuses; sleep 9–10 hours and keep moving gently.",
+"lv": 2,
+"src": [
+[
+2,
+254
+]
+]
+},
+{
+"t": "Echinacea, nettle, bromelain + quercetin",
+"d": "Echinacea 1,000 mg twice a day; nettle 300–500 mg three times a day (antihistamine); bromelain and quercetin for the inflammation.",
+"lv": 2,
+"src": [
+[
+2,
+254
+]
+]
+},
+{
+"t": "Steam inhalation with oils",
+"d": "See the stuffy-nose section: rosemary, peppermint, tea tree, eucalyptus.",
+"lv": 2,
+"src": [
+[
+1,
+85
+]
+]
+},
+{
+"t": "What to eat",
+"d": "Lean on leafy greens, bone broth, garlic, onion, thyme and ginger; skip sugar, milk and greasy food.",
+"lv": 1,
+"src": [
+[
+2,
+254
+]
+]
+}
+]
+},
+"throat": {
+"t": "Sore throat / tonsillitis",
+"items": [
+{
+"t": "Warm lemon and honey",
+"d": "Squeeze a lemon into a cup, add honey (manuka if you have it), top up with hot water and drink it once it has cooled to warm.",
+"lv": 1,
+"src": [
+[
+1,
+303
+]
+]
+},
+{
+"t": "Gargle with lemon or cayenne water",
+"d": "One account describes gargling with warm lemon water and with warm water and cayenne, drinking cayenne tea, and taking vitamin C, which cleared the tonsillitis (a personal account).",
+"lv": 1,
+"src": [
+[
+3,
+79
+]
+],
+"w": "App note: no cayenne if your stomach hurts; for children, stick to a warm salt-water gargle."
+},
+{
+"t": "Gargle with herb tea",
+"d": "Sage tea or another herb tea used as a gargle several times a day eases the pain and fights the bacteria.",
+"lv": 2,
+"src": [
+[
+0,
+150
+],
+[
+0,
+132
+]
+]
+},
+{
+"t": "Steam for the throat (laryngitis)",
+"d": "Roman chamomile 2 drops, lavender 3, thyme 2; 3–4 drops in a bowl of hot water, breathed in through the nose.",
+"lv": 2,
+"src": [
+[
+1,
+105
+]
+]
+},
+{
+"t": "An oil to rub on the neck",
+"d": "Roman chamomile 5 drops, thyme 1, lemon 2; 3–5 drops in 5 ml of carrier oil, rubbed into the neck and behind the ears.",
+"lv": 2,
+"src": [
+[
+1,
+105
+]
+]
+}
+]
+},
+"headache": {
+"t": "Headache / migraine",
+"items": [
+{
+"t": "Lavender + peppermint",
+"d": "Rub 3 drops of each into the back of the neck and the temples.",
+"lv": 2,
+"src": [
+[
+2,
+242
+]
+]
+},
+{
+"t": "Feverfew",
+"d": "Taken every day as a preventive for migraine (tea or tincture). Not in pregnancy.",
+"lv": 3,
+"src": [
+[
+0,
+80
+]
+],
+"w": "App note: not in pregnancy, not if you react to the daisy family, and not alongside blood thinners."
+},
+{
+"t": "Tension headache",
+"d": "Massage around the base of the skull and along the hairline with diluted lavender oil.",
+"lv": 2,
+"src": [
+[
+1,
+102
+]
+]
+},
+{
+"t": "Marjoram",
+"d": "Inhaled, or 2–3 drops in a diffuser or the bath, it relaxes the muscles and eases a tension headache.",
+"lv": 2,
+"src": [
+[
+0,
+139
+]
+]
+},
+{
+"t": "Magnesium, regular sleep",
+"d": "The book suggests magnesium 500 mg a day; keep to regular sleeping hours and avoid alcohol, caffeine and sugar.",
+"lv": 2,
+"src": [
+[
+2,
+242
+]
+]
+}
+]
+},
+"diarrhea": {
+"t": "Diarrhea",
+"items": [
+{
+"t": "Replace the fluids",
+"d": "The real danger in diarrhea is dehydration — coconut water, bone broth, thin rice porridge.",
+"lv": 1,
+"src": [
+[
+1,
+251
+],
+[
+2,
+219
+]
+]
+},
+{
+"t": "Ginger",
+"d": "Calms inflammation in the gut: 500 mg one to three times a day, as a tea or in capsules.",
+"lv": 1,
+"src": [
+[
+2,
+219
+]
+]
+},
+{
+"t": "Wild strawberry leaf tea",
+"d": "Strawberry leaf and root are astringent; the tea is used for diarrhea and dysentery.",
+"lv": 3,
+"src": [
+[
+0,
+208
+]
+]
+},
+{
+"t": "What to eat",
+"d": "Banana, apple sauce, rice porridge, pumpkin, cooked carrot.",
+"lv": 1,
+"src": [
+[
+2,
+219
+]
+]
+},
+{
+"t": "An oil to rub on the belly",
+"d": "2–3 drops of clove or ginger oil in 1 teaspoon of coconut oil, rubbed over the belly.",
+"lv": 2,
+"src": [
+[
+2,
+219
+]
+]
+}
+]
+},
+"constipation": {
+"t": "Constipation",
+"items": [
+{
+"t": "Chia or flax seed",
+"d": "2–3 tablespoons a day with water to lubricate the bowel.",
+"lv": 1,
+"src": [
+[
+2,
+217
+]
+]
+},
+{
+"t": "Slippery elm and marshmallow root",
+"d": "They moisten the bowel; use as directed on the packet.",
+"lv": 3,
+"src": [
+[
+2,
+217
+]
+]
+},
+{
+"t": "Warm water and movement",
+"d": "Drink plenty of warm water through the day; walk briskly or do yoga.",
+"lv": 1,
+"src": [
+[
+2,
+217
+]
+]
+},
+{
+"t": "Eat more fiber",
+"d": "Leafy greens, okra, apples, bananas, prunes, figs, sweet potato.",
+"lv": 1,
+"src": [
+[
+2,
+217
+]
+]
+},
+{
+"t": "Ginger or fennel oil",
+"d": "1–2 drops in water, twice a day (as the book gives it).",
+"lv": 2,
+"src": [
+[
+2,
+217
+]
+],
+"w": "App note: swallowing essential oil carries real risk, even in small amounts — only ever a product labelled food-grade, never for children or in pregnancy, and best checked with a practitioner first."
+}
+]
+},
+"heartburn": {
+"t": "Heartburn / acid reflux",
+"items": [
+{
+"t": "Licorice",
+"d": "Soothes the stomach: 500–1,000 mg a day.",
+"lv": 2,
+"src": [
+[
+2,
+202
+]
+],
+"w": "App note: licorice over a long stretch can raise blood pressure and lower potassium — avoid it with high blood pressure, heart or kidney disease, or in pregnancy."
+},
+{
+"t": "Ginger",
+"d": "Balances the acid: 500 mg or a cup of tea twice a day.",
+"lv": 1,
+"src": [
+[
+2,
+202
+]
+]
+},
+{
+"t": "Apple cider vinegar or baking soda",
+"d": "1 tablespoon of apple cider vinegar in water, or 1/4 teaspoon of baking soda in water; see which one suits you.",
+"lv": 1,
+"src": [
+[
+2,
+202
+]
+]
+},
+{
+"t": "Habits",
+"d": "Smaller meals, chew well, nothing to eat in the 3 hours before bed; skip chocolate, alcohol, spicy and fried food.",
+"lv": 1,
+"src": [
+[
+2,
+202
+]
+]
+}
+]
+},
+"indigestion": {
+"ref": "heartburn"
+},
+"insomnia": {
+"t": "Trouble sleeping",
+"items": [
+{
+"t": "Roman chamomile tea",
+"d": "A cup before bed; it takes the edge off anxiety.",
+"lv": 1,
+"src": [
+[
+2,
+237
+]
+]
+},
+{
+"t": "Valerian root",
+"d": "300–900 mg before bed.",
+"lv": 2,
+"src": [
+[
+2,
+237
+]
+],
+"w": "App note: not together with alcohol or sleeping pills, and do not drive after taking it."
+},
+{
+"t": "Diffuse lavender or chamomile",
+"d": "5 drops in the bedroom.",
+"lv": 2,
+"src": [
+[
+2,
+237
+]
+]
+},
+{
+"t": "Habits",
+"d": "Get morning daylight, exercise, no screens for 3 hours before bed, a dark quiet room, and the same bedtime every night.",
+"lv": 1,
+"src": [
+[
+2,
+237
+]
+]
+}
+]
+},
+"anxiety": {
+"t": "Stress / anxiety",
+"items": [
+{
+"t": "Roman chamomile tea",
+"d": "1–2 cups a day to settle the nerves.",
+"lv": 1,
+"src": [
+[
+2,
+207
+]
+]
+},
+{
+"t": "Ashwagandha",
+"d": "300–500 mg a day helps keep cortisol in check.",
+"lv": 2,
+"src": [
+[
+2,
+207
+]
+],
+"w": "App note: not in pregnancy, with an overactive thyroid, or alongside sedatives."
+},
+{
+"t": "Lemon balm, valerian",
+"d": "The other herbs the book names as support.",
+"lv": 2,
+"src": [
+[
+2,
+207
+]
+]
+},
+{
+"t": "Essential oils in a diffuser",
+"d": "Lavender, chamomile or ylang ylang to unwind.",
+"lv": 2,
+"src": [
+[
+2,
+207
+]
+]
+},
+{
+"t": "Day to day",
+"d": "Meditation, prayer, yoga, a walk in nature, and 8 hours of sleep.",
+"lv": 1,
+"src": [
+[
+2,
+207
+]
+]
+}
+]
+},
+"burn": {
+"t": "Burns (small, first or second degree)",
+"items": [
+{
+"t": "Cool water",
+"d": "Run cool (not cold) water over the burn for 20 minutes, then wash it with soap.",
+"lv": 1,
+"src": [
+[
+2,
+212
+]
+]
+},
+{
+"t": "Aloe vera gel",
+"d": "A thin layer of pure aloe every day until it heals.",
+"lv": 1,
+"src": [
+[
+2,
+212
+]
+]
+},
+{
+"t": "Lavender oil",
+"d": "2–5 drops three times a day helps it heal.",
+"lv": 2,
+"src": [
+[
+2,
+212
+]
+]
+},
+{
+"t": "Manuka honey",
+"d": "A thin layer each day; it is naturally antibacterial. Do not burst the blisters.",
+"lv": 2,
+"src": [
+[
+2,
+212
+]
+]
+}
+]
+},
+"joint": {
+"t": "Joint pain / arthritis",
+"items": [
+{
+"t": "Turmeric + black pepper",
+"d": "1,000–3,000 mg of turmeric a day, taken with black pepper so you absorb it better.",
+"lv": 1,
+"src": [
+[
+2,
+208
+]
+]
+},
+{
+"t": "Frankincense (boswellia)",
+"d": "500–1,500 mg a day to calm the inflammation.",
+"lv": 2,
+"src": [
+[
+2,
+208
+]
+]
+},
+{
+"t": "A rub of frankincense + myrrh",
+"d": "3 drops of each in 1/4 teaspoon of coconut oil, rubbed into the painful joint.",
+"lv": 2,
+"src": [
+[
+2,
+208
+]
+]
+},
+{
+"t": "Comfrey ointment",
+"d": "Rubbed on for knee pain, back pain and sprains. Not to be swallowed, and not in pregnancy.",
+"lv": 3,
+"src": [
+[
+0,
+66
+]
+],
+"w": "App note: comfrey goes on unbroken skin only, never on an open wound, and for no more than 10 days in a row."
+}
+]
+},
+"allergy": {
+"ref": "runny"
+}
+}
+}

@@ -30,7 +30,7 @@ MARK = {  # dấu hiệu bắt buộc giữ: tiếng Việt -> bản dịch
            # tên tháng tiếng Anh luôn viết hoa, so đúng chữ hoa để "may" (có thể) không bị coi là tháng 5
            "months_cs": True,
            # chữ chỉ số lượng viết bằng chữ trong tiếng Anh -> đổi ra số trước khi so
-           "words": [(r"\bonce\b", " 1 "), (r"\btwice\b", " 2 "),
+           "words": [(r"\bonce\b(?=\s+(?:a|an|each|every|daily|per|in|or)\b)", " 1 "), (r"\btwice\b", " 2 "),
                      (r"\b(?:a|one)[- ]third\b", " 1 3 "), (r"\btwo[- ]thirds\b", " 2 3 "),
                      (r"\b(?:a|one)[- ]quarter\b", " 1 4 "), (r"\bthree[- ]quarters\b", " 3 4 "),
                      (r"\b(?:a|one)[- ]half\b", " 1 2 "),
@@ -111,11 +111,12 @@ def check_file(vi_path, tr_path, lang):
             for k in M.get("extra_ok", ()):
                 extra.pop(k, None)
             if M.get("unit_ok") and extra:
-                for k in list(extra):
-                    n = len(re.findall(r"(?<![\d,.])" + re.escape(k).replace(",", "[.,]")
-                                       + r"\s*(?:[–-]\s*[\d.,]+\s*)?" + M["unit_ok"], ys, re.I))
-                    if n:
-                        extra[k] -= min(n, extra[k])
+                # cụm đổi đơn vị: "2 inches", "7.5 × 7.5 cm (3 × 3 inch)", "1/4 inch" — số trong đó được phép thêm
+                conv = " ".join(m.group(0) for m in re.finditer(
+                    r"[\d][\d.,/–\-×x ]*" + M["unit_ok"], ys, re.I))
+                for k, c in nums(conv).items():
+                    if k in extra:
+                        extra[k] -= min(c, extra[k])
                         if extra[k] <= 0:
                             extra.pop(k)
         if nx != ny and (lost or extra):

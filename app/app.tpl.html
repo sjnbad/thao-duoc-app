@@ -30,6 +30,11 @@ header{position:relative}
 .langsw{position:absolute;top:0;right:0;font-size:13px;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--paper)}
 .langsw:hover{color:var(--green);border-color:var(--green2)}
 .leaf{display:inline-block;width:26px;height:26px;vertical-align:-3px;margin-right:6px}
+dialog{border:1px solid var(--line);border-radius:18px;background:var(--paper);color:var(--ink);padding:18px;width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;box-sizing:border-box}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+#fbmsg{min-height:110px}
+.fbq{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:15px}
+.fbq.hidden{display:none}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:14px}
 label.lbl{font-weight:600;font-size:15px;display:block;margin-bottom:8px}
 textarea{width:100%;min-height:84px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:17px;background:var(--bg);color:var(--ink);outline:none}
@@ -235,6 +240,28 @@ details summary{cursor:pointer;color:var(--green2);font-size:14px}
 </div>
 <div id="lout"></div>
 </div>
+
+<div class="card fbcard hidden" id="fbcard">
+  <b>Bạn thấy trang này thế nào?</b>
+  <p class="sub" style="margin:4px 0 10px">Tìm không ra bệnh, thấy chỗ sai hay muốn thêm gì, hãy cho chúng tôi biết.</p>
+  <button class="btn" id="fbopen">💬 Góp ý</button>
+</div>
+<dialog id="fbdlg" aria-labelledby="fbtitle">
+  <form id="fbform" novalidate>
+    <h2 id="fbtitle" style="margin-top:0">Góp ý cho trang</h2>
+    <p class="lbl" id="fbfl">Bạn có tìm được điều mình cần không?</p>
+    <div class="chips" id="fbfound" role="group" aria-labelledby="fbfl"><button type="button" class="chip" aria-pressed="false" data-v="Có">Có</button><button type="button" class="chip" aria-pressed="false" data-v="Một phần">Một phần</button><button type="button" class="chip" aria-pressed="false" data-v="Không">Không</button></div>
+    <label class="lbl" for="fbmsg" style="margin-top:14px">Góp ý của bạn</label>
+    <textarea id="fbmsg" maxlength="2000" placeholder="Ví dụ: tôi gõ “đau gót chân” mà không thấy gì…"></textarea>
+    <label class="lbl" for="fbmail" style="margin-top:12px">Email, nếu bạn muốn được trả lời (không bắt buộc)</label>
+    <input id="fbmail" class="libin" type="email" autocomplete="email">
+    <input id="fbweb" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+    <label class="fbq hidden" id="fbqrow"><input type="checkbox" id="fbq"> <span>Gửi kèm câu tôi vừa tìm: <b id="fbqt"></b></span></label>
+    <p class="sub" style="margin:12px 0 0">Góp ý được lưu qua Google Forms và chỉ người làm trang đọc. Đừng ghi thông tin bệnh án riêng tư. Đây không phải nơi tư vấn bệnh; nếu khẩn cấp, hãy gọi cấp cứu.</p>
+    <p id="fbstat" role="status" style="margin:10px 0 0"></p>
+    <div class="row"><button class="btn" id="fbsend" type="submit">Gửi góp ý</button><button class="btn ghost" id="fbclose" type="button">Đóng</button></div>
+  </form>
+</dialog>
 
 <footer>
   <details><summary>Các sách đã tóm tắt</summary><ul id="booklist"></ul></details>
@@ -1073,6 +1100,40 @@ function main(G) {
     if (b.dataset.t === "lib" && !$("lout").innerHTML) libBrowse();
     if (b.dataset.t === "oil" && !$("ogrid").innerHTML) oilsInit();
   });
+  // ---- Góp ý: gửi thẳng vào Google Forms của người làm trang (tools/app_data/feedback.json) ----
+  (function () {
+    var F = G.fb || {}, dlg = $("fbdlg"), found = "", sent = false;
+    if (!F.action || !F.entry || !dlg.showModal) return;
+    $("fbcard").classList.remove("hidden");
+    function pick(v) {
+      found = v;
+      [].forEach.call($("fbfound").children, function (b) { var on = b.dataset.v === v; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+    }
+    function lastQ() { return ($("pane-oil").classList.contains("hidden") ? $("pane-lib").classList.contains("hidden") ? $("q") : $("lq") : $("oq")).value.trim(); }
+    $("fbopen").addEventListener("click", function () {
+      if (sent) { $("fbmsg").value = ""; pick(""); sent = false; }
+      var q = lastQ(); $("fbqt").textContent = q; $("fbq").checked = false; $("fbqrow").classList.toggle("hidden", !q);
+      $("fbstat").textContent = ""; $("fbsend").disabled = false; dlg.showModal();
+    });
+    $("fbclose").addEventListener("click", function () { dlg.close(); });
+    $("fbfound").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) pick(found === b.dataset.v ? "" : b.dataset.v); });
+    $("fbform").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var msg = $("fbmsg").value.trim(), mail = $("fbmail").value.trim();
+      if (!msg && !found) { $("fbstat").textContent = "Bạn hãy chọn một ô hoặc viết vài chữ nhé."; $("fbmsg").focus(); return; }
+      if (mail && !$("fbmail").checkValidity()) { $("fbstat").textContent = "Email chưa đúng, bạn xem lại giúp."; $("fbmail").focus(); return; }
+      if ($("fbweb").value) { dlg.close(); return; }        // ô bẫy: chỉ máy tự động mới điền
+      var t = ["[" + (G.lang || "vi") + "] " + (found || "-"), msg, $("fbq").checked ? "? " + lastQ() : "", mail ? "@ " + mail : ""].filter(Boolean).join("\n");
+      var d = new URLSearchParams(); d.append(F.entry, t);
+      $("fbsend").disabled = true; $("fbstat").textContent = "Đang gửi…";
+      fetch(F.action, { method: "POST", mode: "no-cors", body: d }).then(function () {
+        sent = true; $("fbstat").textContent = "Đã gửi. Cảm ơn bạn!";
+      }).catch(function () {
+        $("fbsend").disabled = false; $("fbstat").textContent = "Chưa gửi được. Bạn kiểm tra mạng rồi bấm gửi lại nhé; chữ bạn viết vẫn còn đây.";
+      });
+    });
+  })();
+
   var L = G.lib;
   $("lbook").innerHTML = '<option value="">Tất cả sách (' + L.E.length + " mục)</option>" + L.books.map(function (b, i) {
     var n = L.E.filter(function (e) { return e[0] === i; }).length; return '<option value="' + i + '">' + esc(b.t) + " (" + n + ")</option>"; }).join("");

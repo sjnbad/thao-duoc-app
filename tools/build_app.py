@@ -483,6 +483,7 @@ def build_vi():
                "lex": lex["lex"], "herbs": lex["herbs"],
                "oils": oils, "omethods": read_methods(), "oquick": QUICK_METHODS,
                "osearch": load(os.path.join(DATA, "oil_search.json")),
+               "fb": load(os.path.join(DATA, "feedback.json")),
                "L": load(os.path.join(DATA, "lang_vi.json")), "lang": "vi"}
     return books, out, payload
 

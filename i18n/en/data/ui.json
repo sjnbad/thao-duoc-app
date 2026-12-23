@@ -98,6 +98,62 @@
 "Loading the library…"
 ],
 [
+"Bạn thấy trang này thế nào?",
+"What do you think of this site?"
+],
+[
+"Tìm không ra bệnh, thấy chỗ sai hay muốn thêm gì, hãy cho chúng tôi biết.",
+"Couldn't find something, spotted a mistake, or want something added? Tell us."
+],
+[
+"💬 Góp ý",
+"💬 Give feedback"
+],
+[
+"Góp ý cho trang",
+"Your feedback"
+],
+[
+"Bạn có tìm được điều mình cần không?",
+"Did you find what you needed?"
+],
+[
+"Có",
+"Yes"
+],
+[
+"Một phần",
+"Partly"
+],
+[
+"Không",
+"No"
+],
+[
+"Góp ý của bạn",
+"Your comments"
+],
+[
+"Email, nếu bạn muốn được trả lời (không bắt buộc)",
+"Email, if you would like a reply (optional)"
+],
+[
+"Gửi kèm câu tôi vừa tìm:",
+"Include what I just searched for:"
+],
+[
+"Góp ý được lưu qua Google Forms và chỉ người làm trang đọc. Đừng ghi thông tin bệnh án riêng tư. Đây không phải nơi tư vấn bệnh; nếu khẩn cấp, hãy gọi cấp cứu.",
+"Feedback is stored in Google Forms and read only by the maker of this site. Please leave out private medical details. We can't give medical advice here; in an emergency, call 911."
+],
+[
+"Gửi góp ý",
+"Send feedback"
+],
+[
+"Đóng",
+"Close"
+],
+[
 "Các sách đã tóm tắt",
 "Books summarised here"
 ],
@@ -120,6 +176,10 @@
 [
 "Tên cây hoặc bệnh: gừng, cơm cháy, ho, mất ngủ…",
 "A plant or a complaint: ginger, elderberry, cough, insomnia…"
+],
+[
+"Ví dụ: tôi gõ “đau gót chân” mà không thấy gì…",
+"For example: I typed “heel pain” and nothing came up…"
 ],
 [
 "Dễ",
@@ -556,6 +616,26 @@
 [
 "(Tisserand & Young). ▲ = có lưu ý an toàn cần đọc trước khi dùng. Lưu ý chung ở cuối trang.",
 "(Tisserand & Young). ▲ = safety notes to read before you use it. The notes for all oils are at the foot of the page."
+],
+[
+"Bạn hãy chọn một ô hoặc viết vài chữ nhé.",
+"Please pick an answer or write a few words."
+],
+[
+"Email chưa đúng, bạn xem lại giúp.",
+"That email address doesn't look right."
+],
+[
+"Đang gửi…",
+"Sending…"
+],
+[
+"Đã gửi. Cảm ơn bạn!",
+"Sent. Thank you!"
+],
+[
+"Chưa gửi được. Bạn kiểm tra mạng rồi bấm gửi lại nhé; chữ bạn viết vẫn còn đây.",
+"It didn't go through. Check your connection and try again; your text is still here."
 ],
 [
 "<option value=\"\">Tất cả sách (",

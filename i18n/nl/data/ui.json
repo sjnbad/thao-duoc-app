@@ -98,6 +98,62 @@
 "Bibliotheek laden…"
 ],
 [
+"Bạn thấy trang này thế nào?",
+"Wat vindt u van deze site?"
+],
+[
+"Tìm không ra bệnh, thấy chỗ sai hay muốn thêm gì, hãy cho chúng tôi biết.",
+"Iets niet gevonden, een fout gezien of iets toegevoegd willen zien? Laat het ons weten."
+],
+[
+"💬 Góp ý",
+"💬 Feedback geven"
+],
+[
+"Góp ý cho trang",
+"Uw feedback"
+],
+[
+"Bạn có tìm được điều mình cần không?",
+"Heeft u gevonden wat u zocht?"
+],
+[
+"Có",
+"Ja"
+],
+[
+"Một phần",
+"Gedeeltelijk"
+],
+[
+"Không",
+"Nee"
+],
+[
+"Góp ý của bạn",
+"Uw opmerking"
+],
+[
+"Email, nếu bạn muốn được trả lời (không bắt buộc)",
+"E-mail, als u antwoord wilt (niet verplicht)"
+],
+[
+"Gửi kèm câu tôi vừa tìm:",
+"Stuur mee wat ik net zocht:"
+],
+[
+"Góp ý được lưu qua Google Forms và chỉ người làm trang đọc. Đừng ghi thông tin bệnh án riêng tư. Đây không phải nơi tư vấn bệnh; nếu khẩn cấp, hãy gọi cấp cứu.",
+"Feedback wordt bewaard in Google Forms en alleen gelezen door de maker van deze site. Vermeld geen privé medische gegevens. Wij geven hier geen medisch advies; bel bij spoed 112."
+],
+[
+"Gửi góp ý",
+"Versturen"
+],
+[
+"Đóng",
+"Sluiten"
+],
+[
 "Các sách đã tóm tắt",
 "Samengevatte boeken"
 ],
@@ -120,6 +176,10 @@
 [
 "Tên cây hoặc bệnh: gừng, cơm cháy, ho, mất ngủ…",
 "Plant of klacht: gember, vlier, hoest, slapeloosheid…"
+],
+[
+"Ví dụ: tôi gõ “đau gót chân” mà không thấy gì…",
+"Bijvoorbeeld: ik typte “pijn in mijn hiel” en vond niets…"
 ],
 [
 "Dễ",
@@ -556,6 +616,26 @@
 [
 "(Tisserand & Young). ▲ = có lưu ý an toàn cần đọc trước khi dùng. Lưu ý chung ở cuối trang.",
 "(Tisserand & Young). ▲ = lees eerst de veiligheidswaarschuwing. Algemene waarschuwing onderaan de pagina."
+],
+[
+"Bạn hãy chọn một ô hoặc viết vài chữ nhé.",
+"Kies een antwoord of schrijf een paar woorden."
+],
+[
+"Email chưa đúng, bạn xem lại giúp.",
+"Dit e-mailadres klopt niet."
+],
+[
+"Đang gửi…",
+"Bezig met versturen…"
+],
+[
+"Đã gửi. Cảm ơn bạn!",
+"Verstuurd. Dank u wel!"
+],
+[
+"Chưa gửi được. Bạn kiểm tra mạng rồi bấm gửi lại nhé; chữ bạn viết vẫn còn đây.",
+"Versturen is niet gelukt. Controleer uw verbinding en probeer het opnieuw; uw tekst staat er nog."
 ],
 [
 "<option value=\"\">Tất cả sách (",

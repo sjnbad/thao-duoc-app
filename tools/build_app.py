@@ -485,6 +485,9 @@ def build_vi():
                "osearch": load(os.path.join(DATA, "oil_search.json")),
                "fb": load(os.path.join(DATA, "feedback.json")),
                "L": load(os.path.join(DATA, "lang_vi.json")), "lang": "vi"}
+    tone = load(os.path.join(DATA, "vi_tone.json"))
+    tone.pop("_doc", None)
+    payload["L"]["tone"] = dict(tone, hv=payload["L"]["hv"])
     return books, out, payload
 
 

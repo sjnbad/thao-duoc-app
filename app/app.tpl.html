@@ -28,6 +28,7 @@ header h1{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.
 header p{margin:0;color:var(--muted);font-size:14px}
 header{position:relative}
 .langsw{position:absolute;top:0;right:0;font-size:13px;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--paper)}
+@media (max-width:560px){.langsw{position:static;display:block;width:max-content;margin:0 0 8px auto}}
 .langsw:hover{color:var(--green);border-color:var(--green2)}
 .leaf{display:inline-block;width:26px;height:26px;vertical-align:-3px;margin-right:6px}
 dialog{border:1px solid var(--line);border-radius:18px;background:var(--paper);color:var(--ink);padding:18px;width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;box-sizing:border-box}
@@ -410,7 +411,7 @@ var Lib = (function () {
   // Từ khoá tiếng Việt (có dấu) xuất hiện trong bản tóm tắt, theo mã triệu chứng của lexicon
   var VT = {}, PRE = null, WARN = null, LOWFIX = [];;
   var RECIPE = null;
-  var L, N = [], NT = [], NLI = [], LABEL = [];
+  var L, N = [], NT = [], NLI = [], LABEL = [], TONE = null;
 
   function low(s) {
     s = String(s).toLowerCase().normalize("NFC").replace(/<[^>]+>/g, " ");
@@ -422,7 +423,7 @@ var Lib = (function () {
 
   function init(lib, pack, pre) {
     L = lib; pack = pack || {}; PRE = pre || null;
-    VT = pack.vt || {};
+    VT = pack.vt || {}; TONE = pack.tone || null;
     RECIPE = pack.recipe ? new RegExp(pack.recipe, "i") : /^$/;
     WARN = pack.warn ? new RegExp(pack.warn, "i") : /^$/;
     LOWFIX = (pack.lowfix || []).map(function (f) { return [new RegExp(f[0], f[1]), f[2]]; });
@@ -432,6 +433,18 @@ var Lib = (function () {
       NLI[i] = e[6].map(low);
       LABEL[i] = e[6].map(function (li) { var m = li.match(/^<strong>(.*?)<\/strong>/); return m ? low(m[1]) : ""; });
     });
+  }
+  // Tiếng Việt: một chữ đứng trong từ ghép có thể mang nghĩa khác hẳn ("cảm" trong "trầm cảm", "thận" trong "cẩn thận").
+  // MASKS[t] = các từ ghép chứa t mà không cùng nghĩa -> xoá đi trước khi đếm t.
+  var MASKS = {};
+  function masksOf(t) {
+    if (!MASKS[t]) MASKS[t] = (TONE ? TONE.mask : []).map(low).filter(function (m) { return m !== t && m.indexOf(t) >= 0; }).sort(function (a, b) { return b.length - a.length; });
+    return MASKS[t];
+  }
+  function unmask(hay, t) {
+    if (hay.indexOf(t) < 0) return hay;
+    masksOf(t).forEach(function (m) { if (hay.indexOf(m) >= 0) hay = hay.split(m).join(" _ "); });
+    return hay;
   }
   function count(hay, t) { var n = 0, k = 0; while ((k = hay.indexOf(t, k)) >= 0) { n++; k += t.length; } return n; }
 
@@ -448,11 +461,11 @@ var Lib = (function () {
       else ids.forEach(function (id) {
         var terms = (VT[id] || []).map(function (t) { return low(t); }), sc = 0;
         terms.forEach(function (t) {
-          var c = count(N[i], t);
+          var c = count(unmask(N[i], t), t);
           if (!c) return;
           sc += Math.min(c, 3) * (t.length > 6 ? 1.3 : 1);
-          LABEL[i].forEach(function (lb, j) { if (lb.indexOf(t) >= 0) { sc += 6; hitLi[j] = 1; } });
-          NLI[i].forEach(function (x, j) { if (!hitLi[j] && x.indexOf(t) >= 0 && LABEL[i][j].indexOf(t) < 0 && !RECIPE.test(stripTags(L.E[i][6][j]))) hitLi[j] = hitLi[j] || 0.5; });
+          LABEL[i].forEach(function (lb, j) { if (unmask(lb, t).indexOf(t) >= 0) { sc += 6; hitLi[j] = 1; } });
+          NLI[i].forEach(function (x, j) { if (!hitLi[j] && unmask(x, t).indexOf(t) >= 0 && LABEL[i][j].indexOf(t) < 0 && !RECIPE.test(stripTags(L.E[i][6][j]))) hitLi[j] = hitLi[j] || 0.5; });
         });
         if (sc > 0) { matched++; score += sc; }
       });
@@ -484,8 +497,251 @@ var Lib = (function () {
     return res.sort(function (a, b) { return b.s - a.s; });
   }
 
+
+  // ================= HIỂU TIẾNG VIỆT CÓ DẤU (chỉ bản có pack.tone) =================
+  // Nguyên tắc: (1) cụm nhiều chữ phải đứng LIỀN NHAU, đúng thứ tự; (2) gõ có dấu thì so có dấu;
+  // (3) không bao giờ tách cụm thành từng chữ rời rồi lấy bài có một trong các chữ đó.
+  var Vi = (function () {
+    var MARK = /[\u0300-\u036f\u0111]/, CT = {}, FT = {}, IX = null, AL = null, STOPS = null, HERB = {}, SPEC = {}, WORD = {};
+    // dạng chuẩn của một chữ: dấu thanh đưa về cuối (hoà = hòa), y/i cuối như nhau (lỵ = lị)
+    function ct(w) {
+      var r = CT[w]; if (r !== undefined) return r;
+      var tone = "", b = ((TONE && TONE.spell[w]) || w).normalize("NFD").replace(/[\u0300\u0301\u0303\u0309\u0323]/g, function (m) { tone = m; return ""; });
+      b = b.replace(/^([hklmst]|qu)y$/, "$1i");
+      return (CT[w] = b + tone);
+    }
+    function ft(c) { var r = FT[c]; return r !== undefined ? r : (FT[c] = c.replace(/[\u0300-\u036f]/g, "").replace(/\u0111/g, "d")); }
+    function hn(c) { return c.replace(/\u0303/g, "\u0309"); }                 // hỏi / ngã hay gõ lẫn
+    function toks(s) { return (String(s).toLowerCase().normalize("NFC").match(/[\p{L}\p{N}]+/gu) || []).map(ct); }
+    // chuỗi văn bản: chữ cách nhau dấu cách, chỗ ngắt câu là "|" để cụm không nối qua dấu phẩy
+    function hay(s) {
+      s = String(s).toLowerCase().normalize("NFC").replace(/<br\s*\/?>/g, " | ").replace(/<[^>]+>/g, " ").replace(/&[a-z]+;/g, " ");
+      var a = (s.match(/[\p{L}\p{N}]+|[,.;:!?()\[\]\/|\u2013\u2014\u201c\u201d"+]/gu) || []).map(function (w) { return /[\p{L}\p{N}]/u.test(w) ? ct(w) : "|"; });
+      return { a: a, f: " " + a.map(ft).join(" ") + " " };
+    }
+    function index() {
+      if (IX) return IX;
+      IX = L.E.map(function (e) {
+        return { t: hay(e[2]), b: hay(e[5]), l: e[6].map(function (li) { var m = li.match(/^<strong>(.*?)<\/strong>/); return m ? hay(m[1]) : null; }), li: e[6].map(hay) };
+      });
+      // chữ không dấu mà vốn là một từ thật ("da", "gan", "ho") thì không coi là gõ thiếu dấu
+      var c = {}; IX.forEach(function (x) { x.t.a.concat.apply(x.t.a, x.l.filter(Boolean).map(function (h) { return h.a; })).forEach(function (w) { if (!MARK.test(w)) c[w] = (c[w] || 0) + 1; }); });
+      Object.keys(c).forEach(function (w) { if (c[w] > 2) WORD[w] = 1; });
+      return IX;
+    }
+    var MK = null;
+    function masks(tok) {
+      if (!MK) { MK = {}; TONE.mask.forEach(function (m) { var a = toks(m); a.forEach(function (x) { (MK[x] = MK[x] || []).push(a); }); }); }
+      return MK[tok] || [];
+    }
+    // cụm a[i..i+n-1] có chữ đang thuộc một từ ghép nghĩa khác tràn ra ngoài cụm? ("đau mắt | cá chân")
+    function masked(a, i, n) {
+      n = n || 1;
+      function at(p) {
+        return masks(a[p]).some(function (m) {
+          return m.some(function (x, k) { var b = p - k; return x === a[p] && b >= 0 && (b < i || b + m.length > i + n) && m.every(function (y, j) { return a[b + j] === y; }); });
+        });
+      }
+      return at(i) || (n > 1 && at(i + n - 1));
+    }
+    // số lần cụm q (mảng chữ chuẩn) đứng liền nhau trong h. lv 0: đúng dấu; lv 1: châm chước hỏi/ngã và chữ gõ thiếu dấu
+    function hits(h, q, lv, prefix) {
+      var fq = " " + q.map(ft).join(" ") + (prefix ? "" : " "), k = h.f.indexOf(fq), n = 0;
+      if (k < 0) return 0;
+      var acc = q.some(function (x) { return MARK.test(x); });
+      while (k >= 0) {
+        var i = 0, p = -1; while ((p = h.f.indexOf(" ", p + 1)) >= 0 && p < k) i++;
+        var ok = (!acc && lv !== -1) || q.every(function (x, j) {
+          var y = h.a[i + j];
+          if (prefix && j === q.length - 1) return MARK.test(x) ? y.replace(/[\u0300-\u0323]/g, "").indexOf(x.replace(/[\u0300-\u0323]/g, "")) === 0 : true;
+          return x === y || (lv > 0 && (hn(x) === hn(y) || (!MARK.test(x) && !WORD[x] && ft(y) === x)));
+        });
+        if (ok && !(q.length === 1 && !prefix && masked(h.a, i))) n++;
+        k = h.f.indexOf(fq, k + 1);
+      }
+      return n;
+    }
+    // các bài có cụm q: s = điểm, li = các dòng gọi đúng tên, w = 3 tên bài, 2 nhãn dòng, 1 chỉ nhắc trong bài
+    function find(qs, o) {
+      o = o || {};
+      var X = index(), lv, res;
+      var real = qs[0].every(function (x) { return WORD[x]; });   // "ho", "gan" là từ thật: tìm đúng chữ đó trước
+      for (lv = o.exact || real ? -1 : 0; lv < (o.exact ? 0 : 2); lv++) {
+        res = [];
+        X.forEach(function (x, i) {
+          if (o.book != null && o.book !== "" && L.E[i][0] !== +o.book) return;
+          var best = null;
+          qs.forEach(function (q, qi) {
+            var s = 0, li = [], w = 0, down = qi ? 5 : 0;
+            if (hits(x.t, q, lv, o.prefix)) { w = 3; s = hits({ a: x.t.a.slice(0, q.length), f: " " + x.t.a.slice(0, q.length).map(ft).join(" ") + " " }, q, lv, o.prefix) ? 80 : 65; if (s === 80 && L.E[i][2].split(/ [(\/]/)[0].split(" ").length === q.length) s = 95; }
+            x.l.forEach(function (h, j) { if (h && !isWarn(L.E[i][6][j], i, j) && hits(h, q, lv, o.prefix)) { li.push(j); if (w < 2) { w = 2; s = h.a.slice(0, q.length).join(" ") === q.join(" ") ? 60 : 45; } } });
+            if (!w || o.all) {
+              var n = hits(x.b, q, lv, o.prefix), lj = [];
+              x.li.forEach(function (h, j) { var c = hits(h, q, lv, o.prefix); if (c) { n += c; if (!isWarn(L.E[i][6][j], i, j)) lj.push(j); } });
+              if (n) { s += Math.min(n, 8); if (!w) { w = 1; li = lj; } }
+            }
+            if (w && (!best || s - down > best.s)) best = { i: i, s: s - down, li: li, w: w };
+          });
+          if (best) res.push(best);
+        });
+        if (res.length) break;
+      }
+      // có bài gọi đúng tên thì bỏ những bài chỉ nhắc thoáng qua
+      if (!o.all && res.some(function (r) { return r.w > 1; })) res = res.filter(function (r) { return r.w > 1; });
+      return res.sort(function (a, b) { return b.s - a.s; });
+    }
+    function exists(q) { var X = index(); for (var lv = 0; lv < 2; lv++) for (var i = 0; i < X.length; i++) { if (hits(X[i].t, q, lv) || hits(X[i].b, q, lv) || X[i].li.some(function (h) { return hits(h, q, lv); })) return true; } return false; }
+
+    function setup() {
+      if (AL) return;
+      AL = []; STOPS = {};
+      var seen = {};
+      Object.keys(TONE.alias).forEach(function (id) { TONE.alias[id].forEach(function (a) { var t = toks(a), k = t.join(" "); if (!seen[k]) { seen[k] = 1; AL.push({ t: t, f: t.map(ft), id: id, n: a }); } }); });
+      AL.sort(function (a, b) { return b.t.length - a.t.length || b.n.length - a.n.length; });
+      TONE.stop.forEach(function (w) { STOPS[ct(w)] = 1; });
+      Object.keys(TONE.spec).forEach(function (k) { SPEC[toks(k).join(" ")] = TONE.spec[k].map(toks); });
+      var by = {};
+      Object.keys(TONE.hv || {}).forEach(function (v) { (by[TONE.hv[v]] = by[TONE.hv[v]] || []).push(v); });
+      Object.keys(TONE.hv || {}).forEach(function (v) { HERB[toks(v).join(" ")] = { n: v, q: [v].concat(by[TONE.hv[v]].filter(function (x) { return x !== v; })).map(toks) }; });
+    }
+    // chữ gõ x có phải chữ y trong từ điển không. acc: cả câu có gõ dấu; one: từ điển chỉ có một chữ
+    function same(x, y, acc, one) {
+      if (x === y) return true;
+      if (!acc) return ft(y) === x;
+      return !one && (hn(x) === hn(y) || (!MARK.test(x) && ft(y) === x));
+    }
+    function match(a, i, t, acc) { return i + t.length <= a.length && t.every(function (y, j) { return same(a[i + j], y, acc, t.length === 1); }); }
+    var FSTOP = null;
+    function isStop(x, acc) {
+      if (acc) return !!STOPS[x];
+      if (!FSTOP) { FSTOP = {}; Object.keys(STOPS).forEach(function (k) { FSTOP[ft(k)] = 1; }); }
+      return !!FSTOP[x];
+    }
+    function core(a, acc) { var i = 0, j = a.length; while (i < j && isStop(a[i], acc)) i++; while (j > i && isStop(a[j - 1], acc)) j--; return a.slice(i, j); }
+    function herbAt(a, acc) {                 // tên cây có trong câu
+      var out = [];
+      Object.keys(HERB).map(function (k) { return k.split(" "); }).sort(function (x, y) { return y.length - x.length; }).forEach(function (t) {
+        for (var i = 0; i + t.length <= a.length; i++) {
+          if (a[i] === null || !match(a, i, t, acc) || (t.length === 1 && masked(a, i))) continue;
+          // gõ không dấu mà chỉ một chữ (toi, sa…) thì mơ hồ — chỉ nhận khi đó là cả câu
+          if (!acc && t.length === 1 && a.filter(function (x) { return x && !isStop(x, acc); }).length > 1) continue;
+          out.push(HERB[t.join(" ")]); t.forEach(function (_, j) { a[i + j] = null; });
+        }
+      });
+      return out;
+    }
+    // Hiểu một câu -> [{id, n, x: bài gọi đúng tên} | {id: null, n, x}]
+    function read(input, info) {
+      setup();
+      var out = [], acc = MARK.test(input.normalize("NFD").replace(/\u0110/g, "\u0111"));
+      function put(o) { var old = o.id && out.filter(function (y) { return y.id === o.id; })[0]; if (!old) out.push(o); else if (o.x) old.x = (old.x || []).concat(o.x); }
+      function say(a) { return a.join(" ").normalize("NFC"); }
+      String(input).split(/[,;.\n\/+|?!]|\s(?:và|kèm|va)\s/i).forEach(function (part) {
+        var raw = String(part).toLowerCase().normalize("NFC").match(/[\p{L}\p{N}]+/gu) || [], a = raw.map(ct);
+        if (!a.length) return;
+        if (a.length > 14) { a = a.slice(0, 14); raw = raw.slice(0, 14); }
+        var used = a.map(function () { return 0; }), al = [];
+        AL.forEach(function (c) {
+          for (var i = 0; i + c.t.length <= a.length; i++) {
+            if (used.slice(i, i + c.t.length).some(Boolean) || !match(a, i, c.t, acc) || masked(a, i, c.t.length)) continue;
+            c.t.forEach(function (_, j) { used[i + j] = 1; }); al.push({ c: c, i: i });
+          }
+        });
+        al.sort(function (x, y) { return x.i - y.i; });
+        var restA = a.map(function (x, i) { return used[i] ? null : x; }), herbs = herbAt(restA, acc);
+        var rest = restA.filter(function (x) { return x && !isStop(x, acc); });
+        var singles = al.length && al.every(function (m) { return m.c.t.length === 1; });
+        var q0 = a, q1 = core(a, acc), ph = null, name = null;
+        // còn chữ chưa hiểu, hoặc toàn chữ đơn ghép lại: tìm nguyên cụm trước
+        if (rest.length || (singles && al.length > 1 && !herbs.length) || (!al.length && !herbs.length)) {
+          [q0, q1].some(function (q) {
+            if (!q.length || (q.length === 1 && isStop(q[0], acc))) return false;
+            var r = find([q].concat(SPEC[q.join(" ")] || [])); if (!r.length) return false;
+            ph = r; name = q; return true;
+          });
+        }
+        if (ph) {
+          var big = al.filter(function (m) { return m.c.t.length > 1; });
+          if (big.length === 1) put({ id: big[0].c.id, x: ph });
+          else { put({ id: null, n: say(name === q0 ? raw : raw.slice(a.indexOf(q1[0]), a.indexOf(q1[0]) + q1.length)), x: ph }); big.forEach(function (m) { put({ id: m.c.id }); }); }
+          return;
+        }
+        // "viêm", "sưng" quá chung: đi kèm chữ khác chưa hiểu thì không tự suy ra
+        var ok = al.filter(function (m) { return !(m.c.t.length === 1 && rest.length && /^(vi\u00eam|s\u01b0ng|ph\u00f9)$/.test(m.c.n)) && !(m.c.id === "inflammation" && m.c.t.length === 1 && al.length > 1); });
+        ok.forEach(function (m) {
+          var sp = TONE.spec[m.c.n], o = { id: m.c.id };
+          if (sp) o.x = find([m.c.t].concat(sp.map(toks))).filter(function (r) { return r.w > 1; });
+          put(o);
+        });
+        herbs.forEach(function (h) {
+          var r = find(h.q);
+          if (ok.length) {                      // "gừng trị ho": bài về gừng có nói tới ho lên đầu
+            var t = {}; r.forEach(function (x) { if (x.w === 3) t[x.i] = 1; });
+            ok.forEach(function (m) { var y = bySymptoms([m.c.id], []).filter(function (z) { return t[z.i]; }); if (y.length) put({ id: m.c.id, x: y }); });
+          }
+          if (r.length) out.push({ id: null, n: h.n, x: r });
+        });
+        if (!acc && a.length === 1 && ok.length && ok[0].c.n !== a[0]) {   // gõ "cam": có thể là "cảm", cũng có thể đúng là quả cam
+          var ex = find([a], { exact: 1 }).filter(function (r) { return r.w === 3; }); if (ex.length) out.push({ id: null, n: a[0], x: ex });
+        }
+        if (ok.length || herbs.length || !q1.length) return;
+        var fold1 = q1.map(ft).join(" "), typo = acc && q1.length > 1 && !SPEC[q1.join(" ")] && AL.filter(function (c) { return c.f.join(" ") === fold1; })[0];
+        if (typo) { put({ id: typo.id }); if (info) info.fixed = typo.n; return; }   // gõ nhầm dấu cả cụm: "đau dầu"
+        // không có nguyên cụm: chia thành các cụm dài nhất có thật trong sách, và bài phải có ĐỦ các cụm đó trong cùng một dòng
+        var seg = [], i = 0, j, off = 0;
+        while (a[off] !== q1[0]) off++;
+        while (i < q1.length) {
+          for (j = q1.length; j > i + 1; j--) if (exists(q1.slice(i, j))) break;
+          if (j > i + 1 || !isStop(q1[i], acc)) { var sg = q1.slice(i, j); sg.n = raw.slice(off + i, off + j).join(" "); seg.push(sg); }
+          i = j;
+        }
+        var multi = seg.filter(function (x) { return x.length > 1 && !x.every(function (y) { return isStop(y, acc); }); });
+        if (!multi.length) return;
+        seg = seg.filter(function (x) { return x.length > 1 || HERB[x[0]]; });   // chữ lẻ còn sót thì mơ hồ, không đem đi tìm
+        if (info) info.fixed = seg.map(function (x) { return x.n; }).join(" + ");
+        if (seg.length === 1) { var one = find([seg[0]]); if (one.length) out.push({ id: null, n: seg[0].n, x: one, seg: 1 }); return; }
+        var both = and(seg);
+        if (both.length) out.push({ id: null, n: seg.map(function (x) { return x.n; }).join(" + "), x: both, seg: 1 });
+        else multi.forEach(function (m) { var r = find([m]).filter(function (y) { return y.w > 1; }); if (r.length) out.push({ id: null, n: m.n, x: r, seg: 1 }); });
+      });
+      // hai cụm giống hệt nhau thì giữ một
+      var k = {}; return out.filter(function (o) { if (o.id) return true; if (k[o.n]) return false; return (k[o.n] = 1); });
+    }
+    function and(seg, book) {
+      var res = [];
+      index().forEach(function (x, i) {
+        if (book != null && book !== "" && L.E[i][0] !== +book) return;
+        var li = []; x.li.forEach(function (h, j) { if (!isWarn(L.E[i][6][j], i, j) && seg.every(function (q) { return hits(h, q, 0) || hits(x.t, q, 0); })) li.push(j); });
+        if (li.length) res.push({ i: i, s: 30 + Math.min(li.length, 5), li: li, w: 1 });
+      });
+      return res;
+    }
+    // Ô tìm của Thư viện: mọi bài có cụm này, kể cả chỉ nhắc trong bài
+    function library(q, book) {
+      setup();
+      var a = toks(q), acc = a.some(function (x) { return MARK.test(x); }); if (!a.length) return [];
+      var r = find([a], { all: 1, book: book });
+      var c = core(a, acc);
+      if (!r.length && c.length && c.length < a.length) r = find([c], { all: 1, book: book });
+      if (!r.length && a[a.length - 1].length > 1) r = find([a], { all: 1, book: book, prefix: 1 });
+      if (!r.length && c.length > 1) {
+        var seg = [], i = 0, j;
+        while (i < c.length) { for (j = c.length; j > i + 1; j--) if (exists(c.slice(i, j))) break; if (j > i + 1 || !isStop(c[i], acc)) seg.push(c.slice(i, j)); i = j; }
+        if (seg.some(function (x) { return x.length > 1 || HERB[x[0]]; })) r = and(seg, book);
+      }
+      return r;
+    }
+    // chuỗi có chứa cụm (đủ dấu) nào trong danh sách không — dùng cho ô tinh dầu
+    function has(text, phrases) {
+      var a = toks(text), acc = a.some(function (x) { return MARK.test(x); });
+      return phrases.some(function (p) { var t = toks(p); for (var i = 0; i + t.length <= a.length; i++) if (match(a, i, t, acc) && !masked(a, i, t.length)) return true; return false; });
+    }
+    return { read: read, find: find, library: library, has: has, toks: toks, hay: hay, hits: hits };
+  })();
+
   // Tìm tự do (tên cây, tên bệnh) không dấu cũng được
   function free(q, book) {
+    if (TONE) return Vi.library(q, book);
     var f = fold(q).trim(); if (!f) return [];
     var words = f.split(" ").filter(Boolean), res = [];
     for (var i = 0; i < L.E.length; i++) {
@@ -514,7 +770,7 @@ var Lib = (function () {
   function isRecipe(li, i, j) { return L.K && i != null ? L.K[i][j] === 1 : RECIPE.test(stripTags(li)); }
   function isWarn(li, i, j) { return L.K && i != null ? L.K[i][j] === 2 : WARN.test(stripTags(li)); }
 
-  return { init: init, bySymptoms: bySymptoms, phrase: phrase, words: function () { return N; }, free: free, isRecipe: isRecipe, isWarn: isWarn, scoreOne: scoreOne, get L() { return L; } };
+  return { init: init, vi: Vi, bySymptoms: bySymptoms, phrase: phrase, words: function () { return N; }, free: free, isRecipe: isRecipe, isWarn: isWarn, scoreOne: scoreOne, get L() { return L; } };
 })();
 if (typeof module !== "undefined") module.exports = Lib;
 </script>
@@ -549,7 +805,7 @@ function bookShort(t) { return t.length > 34 ? t.slice(0, 32) + "…" : t; }
 function labelOf(li) { var m = li.match(/^<strong>(.*?)<\/strong>/); return m ? plain(m[1]).replace(/[:：]\s*$/, "").trim() : ""; }
 function summaryOf(li) { return plain(li.replace(/<br>/g, " ")).replace(/\s+/g, " ").trim(); }
 
-function buildOptions(G, sym, words, exact) {
+function buildOptions(G, sym, words, exact, found) {
   var L = Lib.L, opts = [], seen = {}, isX = 0;
   function add(o) { if (seen[o.id]) return; seen[o.id] = 1; if (isX) o.x = 1; o.key = sym + "|" + o.id; opts.push(o); }
   var gid = sym, g = G.guide[gid];
@@ -562,11 +818,13 @@ function buildOptions(G, sym, words, exact) {
   var ex = exact && exact.length ? Lib.phrase(exact) : [];
   if (exact && exact.length && !ex.length) ex = Lib.phrase(exact, true);
   var res;
-  if (sym === "_q" && G.L.smart) {
+  if (found) {                               // tiếng Việt: Lib.vi.read đã tìm sẵn các bài gọi đúng tên
+    ex = found; res = sym.charAt(0) === "_" ? [] : Lib.bySymptoms([sym], []);
+  } else if (sym === "_q" && G.lang !== "vi") {
     res = ex.length ? (ex.length < 5 ? Lib.phrase(exact, true) : []) : Lib.phrase([words.join(" ")]);
     if (!res.length && !ex.length) res = Lib.phrase([words.join(" ")], true);
     if (!res.length && !ex.length) res = Lib.free(words.join(" "), "");
-  } else res = sym === "_q" ? Lib.bySymptoms([], words) : Lib.bySymptoms([sym], []);
+  } else res = Lib.bySymptoms([sym], []);
   ex.concat(res).forEach(function (x, xi) {
     isX = xi < ex.length;
     var e = L.E[x.i], m = e[7], lis = e[6], bt = L.books[e[0]].t;
@@ -623,7 +881,7 @@ function main(G) {
   var QUICK = ["Ho", "Sốt", "Chảy mũi", "Nghẹt mũi", "Đau họng", "Cảm cúm", "Viêm xoang", "Đau đầu", "Mất ngủ", "Đau bụng", "Tiêu chảy", "Táo bón", "Ợ chua", "Buồn nôn", "Căng thẳng", "Đau khớp", "Bỏng", "Vết thương", "Ngứa", "Dị ứng"];
   var S = { syms: [], cur: null, opts: {}, show: {}, more: {}, open: {}, full: {}, words: [] };
 
-  function symName(id) { if (id === "_q") return "“" + S.words.join(" ") + "”"; for (var i = 0; i < G.lex.length; i++) if (G.lex[i].id === id) return G.lex[i].vi; return id; }
+  function symName(id) { if (S.name && S.name[id]) return "“" + S.name[id] + "”"; if (id === "_q") return "“" + S.words.join(" ") + "”"; for (var i = 0; i < G.lex.length; i++) if (G.lex[i].id === id) return G.lex[i].vi; return id; }
 
   // chip nhanh
   $("quick").innerHTML = QUICK.map(function (w) { return '<button class="chip" data-w="' + w + '">' + w + "</button>"; }).join("");
@@ -656,12 +914,22 @@ function main(G) {
     S.fixed = ""; S.exact = {};
     var said0 = input;
     if (G.L.smart) { var fx = fixTypos(input); if (fx !== input) { S.fixed = fx; said0 = fx; } }
-    var q = Engine.parse(said0);
-    var ids = q.ids.slice();
+    S.found = {}; S.name = {};
+    var q, ids;
+    if (G.L.tone) {
+      ids = []; q = { said: {} };
+      var info = {};
+      Lib.vi.read(input, info).forEach(function (o, n) {
+        var id = o.id || "_v" + n; ids.push(id);
+        if (!o.id) S.name[id] = o.n;
+        if (o.x && o.x.length) S.found[id] = o.x;
+      });
+      if (info.fixed) S.fixed = info.fixed;
+    } else { q = Engine.parse(said0); ids = q.ids.slice(); }
     var resp = ids.filter(function (id) { return ["cough", "fever", "runny", "stuffy", "throat"].indexOf(id) >= 0; }).length;
     if (resp >= 2 && ids.indexOf("cold") < 0) ids.push("cold");
     S.words = [];
-    if (!ids.length) {
+    if (!ids.length && !G.L.tone) {
       var vi = (q.herbsEn || []).map(function (en) { return G.herbs[en] ? G.herbs[en].split(" / ")[0] : en; });
       S.words = vi.length ? vi : q.rest.filter(function (w) { return w.length > 1; });
       if (S.words.length) ids = ["_q"];
@@ -733,10 +1001,14 @@ function main(G) {
     });
   }
 
-  function optsOf(sym) { return S.opts[sym] || (S.opts[sym] = buildOptions(G, sym, S.words, S.exact[sym])); }
+  function optsOf(sym) { return S.opts[sym] || (S.opts[sym] = buildOptions(G, sym, S.words, S.exact[sym], (S.found || {})[sym])); }
 
   function render() {
     var h = "";
+    if (!S.syms.length && G.L.tone) {
+      $("out").innerHTML = '<div class="empty">Không thấy “' + esc($("q").value.trim()) + '” trong các bản tóm tắt.<br>Thử cách gọi khác, ví dụ “đau họng”, “mất ngủ”, hoặc tên cây như “gừng”.</div>';
+      return;
+    }
     if (!S.syms.length) {
       $("out").innerHTML = '<div class="empty">Chưa nhận ra triệu chứng.<br>Thử gõ “ho”, “sốt”, “đau họng”, hoặc tên cây như “gừng”.</div>';
       return;
@@ -774,7 +1046,8 @@ function main(G) {
   function renderOpts() {
     var box = $("opts"); if (!box || !S.cur) return;
     var sym = S.cur, all = optsOf(sym);
-    if (!all.length) { box.innerHTML = '<div class="empty">Chưa có bài thuốc nào cho “' + esc(symName(sym)).replace(/^“|”$/g, "") + '” trong các bản tóm tắt.</div>'; return; }
+    if (!all.length) { box.innerHTML = '<div class="empty">Chưa có bài thuốc nào cho “' + esc(symName(sym)).replace(/^“|”$/g, "") + '” trong các bản tóm tắt.</div>'
+      + ((S.found || {})[sym] ? '<button class="btn ghost" data-golib="' + esc(S.name[sym] || symName(sym)) + '">Xem trong Thư viện (' + S.found[sym].length + " mục)</button>" : ""); return; }
     var sorted = all.slice().sort(function (a, b) { return ((b.g || 0) - (a.g || 0)) || (b.s - a.s); });
     var byLv = { 1: [], 2: [], 3: [] }, exl = all.filter(function (o) { return o.x; }).sort(function (a, b) { return b.s - a.s || a.lv - b.lv; });
     var exN = S.more["x" + sym] || 6;
@@ -786,7 +1059,7 @@ function main(G) {
 
     var h = '<h2>Cách chữa: ' + esc(symName(sym)) + '</h2><p class="sub">Sắp xếp từ dễ đến khó. Bấm vào một cách để xem chi tiết cách làm; có nút sao chép để lưu lại hoặc gửi cho người thân.</p>';
     if (exl.length) {
-      h += '<div class="lvhead">Đúng bệnh bạn gõ <small>(' + exl.length + ")</small></div>" + exl.slice(0, exN).map(function (o) { return card(o); }).join("");
+      h += '<div class="lvhead">Đúng từ bạn gõ <small>(' + exl.length + ")</small></div>" + exl.slice(0, exN).map(function (o) { return card(o); }).join("");
       if (exl.length > exN) h += '<button class="btn ghost more" data-mx="1">Xem thêm cách cho đúng bệnh này</button>';
     }
     [1, 2, 3].forEach(function (l) {
@@ -809,6 +1082,8 @@ function main(G) {
     if (st) { S.cur = st.dataset.s; [].forEach.call($("symtabs").children, function (b) { b.classList.toggle("on", b === st); }); renderOpts(); return; }
     var lb = t.closest(".lvbtn"); if (lb) { S.show[S.cur][lb.dataset.l] = true; renderOpts(); return; }
     var hb = t.closest(".hidelv"); if (hb) { S.show[S.cur][hb.dataset.h] = false; renderOpts(); return; }
+    var gl = t.closest("[data-golib]");
+    if (gl) { document.querySelector('#tabs button[data-t="lib"]').click(); $("lq").value = gl.dataset.golib; $("lq").dispatchEvent(new Event("input")); return; }
     if (t.closest("[data-mx]")) { S.more["x" + S.cur] = (S.more["x" + S.cur] || 6) + 8; renderOpts(); return; }
     var mb = t.closest("[data-m]"); if (mb) { S.more[S.cur][mb.dataset.m] += 6; renderOpts(); return; }
     var op = t.closest(".opt"); if (!op) return;
@@ -940,7 +1215,7 @@ function main(G) {
       OINT.push({ id: c.id, label: c.vi, q: w, m: w });
     });
     OINT.forEach(function (x) {
-      x.q = x.q.map(onorm).filter(Boolean);
+      x.q = x.q.concat((G.L.tone && G.L.tone.alias[x.id] || []).filter(function (w) { return w.indexOf(" ") > 0; })).map(onorm).filter(Boolean);
       x.m = x.m.map(function (s) { return s.charAt(0) === "=" ? "=" + onorm(s.slice(1)) : onorm(s); })
         .filter(function (s) { return s && s !== "="; });
     });
@@ -959,11 +1234,27 @@ function main(G) {
     }
   }
   function oacc(s) { return String(s).toLowerCase().normalize("NFC").replace(/[^0-9a-zà-ỹđ]+/g, " ").trim(); }
+  var ACC = null;
+  function accOf(p) {                        // cụm viết không dấu -> các cách viết đủ dấu
+    if (!G.L.tone) return null;
+    if (!ACC) {
+      ACC = {};
+      var T = G.L.tone, all = T.words.slice();
+      Object.keys(T.alias).forEach(function (k) { all = all.concat(T.alias[k]); });
+      Object.keys(OS.guard || {}).forEach(function (k) { all.push(OS.guard[k]); });
+      all.forEach(function (w) { var k = onorm(w); (ACC[k] = ACC[k] || []).push(w); });
+    }
+    return ACC[p] || null;
+  }
   function oHas(hay, m) {
     return m.charAt(0) === "=" ? hay.indexOf(" | " + m.slice(1) + " | ") >= 0 : hay.indexOf(" " + m + " ") >= 0;
   }
   // chữ một âm tiết dễ lẫn khi bỏ dấu (ho/hô, lạnh/lành…): so trên chữ CÓ dấu
   function oHasW(o, k, m) {
+    if (G.L.tone && m.charAt(0) !== "=") {
+      var ac = accOf(m), key = "_H" + k;
+      if (ac) { if (!o[key]) o[key] = Lib.vi.hay(k === "U" ? o.u : (o.tg || "")); return ac.some(function (x) { return Lib.vi.hits(o[key], Lib.vi.toks(x), -1) > 0; }); }
+    }
     var ex = m.charAt(0) === "=", w = ex ? m.slice(1) : m, g = w.indexOf(" ") < 0 && (OS.guard || {})[w];
     return g ? oHas(o["_" + k + "a"], (ex ? "=" : "") + g) : oHas(o["_" + k], m);
   }
@@ -972,11 +1263,12 @@ function main(G) {
     var q = " " + onorm(raw) + " ", hit = [], cand = [], notes = [];
     var lo = raw.toLowerCase().normalize("NFC"), accd = /[^\u0000-\u007f]/.test(raw);
     function guardOK(p) {                   // gõ có dấu: "muối" không phải "muỗi", "trị" không phải "trĩ"
+      if (accd && accOf(p)) return Lib.vi.has(raw, accOf(p));
       var g = (OS.guard || {})[p];
       return !accd || !g || new RegExp("(^|[^a-zà-ỹđ])" + g + "(?![a-zà-ỹđ])").test(lo);
     }
     (OS.notes || []).forEach(function (nt) {
-      nt.q.forEach(function (p) { if (q.indexOf(" " + p + " ") >= 0) { if (notes.indexOf(nt.msg) < 0) notes.push(nt.msg); q = oCut(q, p); } });
+      nt.q.forEach(function (p) { if (q.indexOf(" " + p + " ") >= 0 && guardOK(p)) { if (notes.indexOf(nt.msg) < 0) notes.push(nt.msg); q = oCut(q, p); } });
     });
     (OS.pre || []).forEach(function (s) { q = oCut(q, s); });
     var nameQ = q.replace(/\s+/g, " ").trim();
@@ -994,7 +1286,13 @@ function main(G) {
       .forEach(function (s) { q = oCut(q, s); });
     // tên có dấu thì so có dấu, để "cảm" không ra "cam ngọt"
     var acc = /[^\u0000-\u007f]/.test(raw) ? raw.toLowerCase().normalize("NFC").replace(/tinh dầu/g, " ").replace(/\s+/g, " ").trim() : "";
-    return { intents: hit, rest: q.replace(/\s+/g, " ").trim(), nameQ: nameQ, acc: acc, notes: notes };
+    var restA = q.replace(/\s+/g, " ").trim();
+    if (accd && restA) {                     // lấy lại dấu của phần chưa hiểu từ câu gốc
+      var rw = lo.replace(/[^\p{L}\p{N}]+/gu, " ").trim().split(" "), fw = rw.map(onorm), nr = restA.split(" "), at = -1;
+      for (var z = 0; z + nr.length <= fw.length && at < 0; z++) if (nr.every(function (y, j) { return fw[z + j] === y; })) at = z;
+      restA = at < 0 ? "" : rw.slice(at, at + nr.length).join(" ");   // các chữ không liền nhau thì bỏ
+    }
+    return { intents: hit, restA: restA, rest: q.replace(/\s+/g, " ").trim(), nameQ: nameQ, acc: acc, notes: notes };
   }
   function oilScore(o, Q) {
     oilHay(o);
@@ -1017,7 +1315,12 @@ function main(G) {
       });
       return b;
     });
-    if (Q.rest) {
+    if (Q.rest && G.L.tone) {                // tiếng Việt: phải có nguyên cụm, không so từng chữ rời
+      if (!o._HU) o._HU = Lib.vi.hay(o.u);
+      if (!o._HT) o._HT = Lib.vi.hay(o.tg || "");
+      if (!Q.rt) { Q.rt = Lib.vi.toks(Q.restA); }
+      if (Q.rt.length) { if (Lib.vi.hits(o._HU, Q.rt, 1)) s += 12; else if (Lib.vi.hits(o._HT, Q.rt, 1)) s += 4; }
+    } else if (Q.rest) {
       if (oHas(o._U, Q.rest)) s += 12;
       else if (oHas(o._T, Q.rest)) s += 4;
       else {

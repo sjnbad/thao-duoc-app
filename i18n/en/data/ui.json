@@ -171,7 +171,7 @@
 ],
 [
 "Gõ tên hoặc nhu cầu: mất ngủ, cảm cúm, lọc không khí…",
-"Type a name or what you need: can't sleep, flu, purify the air…"
+"Type a name or what you need: can’t sleep, flu, purify the air…"
 ],
 [
 "Tên cây hoặc bệnh: gừng, cơm cháy, ho, mất ngủ…",
@@ -350,6 +350,14 @@
 "Recent: "
 ],
 [
+"<div class=\"empty\">Không thấy “",
+"<div class=\"empty\">Nothing found for “"
+],
+[
+"” trong các bản tóm tắt.<br>Thử cách gọi khác, ví dụ “đau họng”, “mất ngủ”, hoặc tên cây như “gừng”.</div>",
+"” in the summaries.<br>Try another way of saying it, for example “sore throat”, “can’t sleep”, or a plant such as “ginger”.</div>"
+],
+[
 "<div class=\"empty\">Chưa nhận ra triệu chứng.<br>Thử gõ “ho”, “sốt”, “đau họng”, hoặc tên cây như “gừng”.</div>",
 "<div class=\"empty\">That one did not register.<br>Try “cough”, “fever”, “sore throat”, or a plant such as “ginger”.</div>"
 ],
@@ -394,6 +402,14 @@
 "” in these summaries.</div>"
 ],
 [
+"\">Xem trong Thư viện (",
+"\">See it in the Library ("
+],
+[
+" mục)</button>",
+" entries)</button>"
+],
+[
 "<h2>Cách chữa: ",
 "<h2>Remedies for: "
 ],
@@ -402,7 +418,7 @@
 "</h2><p class=\"sub\">Easiest first. Tap one to see the full method; there is a copy button so you can keep it or send it to someone.</p>"
 ],
 [
-"<div class=\"lvhead\">Đúng bệnh bạn gõ <small>(",
+"<div class=\"lvhead\">Đúng từ bạn gõ <small>(",
 "<div class=\"lvhead\">Exactly what you typed <small>("
 ],
 [
@@ -607,7 +623,7 @@
 ],
 [
 "Chưa tìm thấy. Thử gõ: mất ngủ, cảm cúm, nghẹt mũi, trầm cảm, lọc không khí, tập trung, mệt mỏi, đau đầu…",
-"Nothing found. Try: can't sleep, flu, stuffy nose, low mood, purify the air, focus, tiredness, headache…"
+"Nothing found. Try: can’t sleep, flu, stuffy nose, low mood, purify the air, focus, tiredness, headache…"
 ],
 [
 " loại tinh dầu, tóm tắt từ Worwood và Essential Oil Safety ",

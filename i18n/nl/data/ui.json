@@ -350,6 +350,14 @@
 "Recent: "
 ],
 [
+"<div class=\"empty\">Không thấy “",
+"<div class=\"empty\">Niets gevonden voor “"
+],
+[
+"” trong các bản tóm tắt.<br>Thử cách gọi khác, ví dụ “đau họng”, “mất ngủ”, hoặc tên cây như “gừng”.</div>",
+"” in de samenvattingen.<br>Probeer een andere omschrijving, bijvoorbeeld “keelpijn”, “slapeloosheid”, of een plant zoals “gember”.</div>"
+],
+[
 "<div class=\"empty\">Chưa nhận ra triệu chứng.<br>Thử gõ “ho”, “sốt”, “đau họng”, hoặc tên cây như “gừng”.</div>",
 "<div class=\"empty\">Klacht niet herkend.<br>Probeer “hoest”, “koorts”, “keelpijn” of een plantnaam zoals “gember”.</div>"
 ],
@@ -394,6 +402,14 @@
 "” in de samenvattingen.</div>"
 ],
 [
+"\">Xem trong Thư viện (",
+"\">Bekijk in de Bibliotheek ("
+],
+[
+" mục)</button>",
+" onderdelen)</button>"
+],
+[
 "<h2>Cách chữa: ",
 "<h2>Behandeling: "
 ],
@@ -402,7 +418,7 @@
 "</h2><p class=\"sub\">Gesorteerd van makkelijk naar moeilijk. Tik op een middel voor de volledige bereiding; met de kopieerknop kunt u het bewaren of naar familie sturen.</p>"
 ],
 [
-"<div class=\"lvhead\">Đúng bệnh bạn gõ <small>(",
+"<div class=\"lvhead\">Đúng từ bạn gõ <small>(",
 "<div class=\"lvhead\">Precies wat u typte <small>("
 ],
 [

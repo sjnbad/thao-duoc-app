@@ -65,34 +65,1174 @@
 "colloidal oatmeal": "oatmeal"
 },
 "stop": {
-"i": 1, "i'm": 1, "im": 1, "i've": 1, "ive": 1, "my": 1, "me": 1, "mine": 1, "myself": 1,
-"we": 1, "our": 1, "you": 1, "your": 1, "he": 1, "she": 1, "his": 1, "her": 1, "their": 1,
-"a": 1, "an": 1, "the": 1, "this": 1, "that": 1, "these": 1, "those": 1, "it": 1, "its": 1,
-"am": 1, "is": 1, "are": 1, "was": 1, "were": 1, "be": 1, "been": 1, "being": 1,
-"have": 1, "has": 1, "had": 1, "having": 1, "got": 1, "get": 1, "getting": 1, "gets": 1,
-"do": 1, "does": 1, "did": 1, "doing": 1, "don't": 1, "dont": 1, "doesn't": 1, "doesnt": 1,
-"can": 1, "could": 1, "will": 1, "would": 1, "should": 1, "shall": 1, "may": 1, "might": 1, "must": 1,
-"and": 1, "or": 1, "but": 1, "if": 1, "when": 1, "then": 1, "than": 1, "so": 1, "because": 1,
-"for": 1, "with": 1, "without": 1, "to": 1, "of": 1, "in": 1, "on": 1, "at": 1, "by": 1,
-"from": 1, "into": 1, "about": 1, "after": 1, "before": 1, "during": 1, "over": 1, "up": 1, "down": 1,
-"out": 1, "off": 1, "all": 1, "any": 1, "some": 1, "every": 1, "each": 1, "both": 1, "other": 1,
-"what": 1, "which": 1, "who": 1, "how": 1, "why": 1, "where": 1,
-"please": 1, "help": 1, "need": 1, "needs": 1, "needed": 1, "want": 1, "wants": 1, "looking": 1, "look": 1,
-"feel": 1, "feels": 1, "feeling": 1, "felt": 1, "suffer": 1, "suffering": 1, "struggling": 1,
-"really": 1, "very": 1, "quite": 1, "bit": 1, "little": 1, "lot": 1, "lots": 1, "much": 1, "many": 1,
-"bad": 1, "badly": 1, "terrible": 1, "awful": 1, "worse": 1, "worst": 1, "better": 1, "good": 1, "best": 1,
-"remedy": 1, "remedies": 1, "cure": 1, "cures": 1, "treat": 1, "treatment": 1, "treatments": 1,
-"natural": 1, "naturally": 1, "herbal": 1, "herb": 1, "herbs": 1, "home": 1, "homemade": 1,
-"medicine": 1, "medicines": 1, "something": 1, "anything": 1, "thing": 1, "things": 1, "way": 1, "ways": 1,
-"relief": 1, "relieve": 1, "ease": 1, "fix": 1, "stop": 1, "stops": 1, "rid": 1,
-"day": 1, "days": 1, "week": 1, "weeks": 1, "night": 1, "nights": 1, "morning": 1, "today": 1, "now": 1,
-"year": 1, "years": 1, "old": 1, "time": 1, "times": 1, "again": 1, "still": 1, "always": 1, "often": 1,
-"child": 1, "children": 1, "kid": 1, "kids": 1, "baby": 1, "toddler": 1, "son": 1, "daughter": 1,
-"wife": 1, "husband": 1, "mother": 1, "father": 1, "mom": 1, "dad": 1, "friend": 1, "people": 1,
-"also": 1, "just": 1, "even": 1, "too": 1, "only": 1, "like": 1, "as": 1, "there": 1, "here": 1, "no": 1, "not": 1
+"i": 1,
+"i'm": 1,
+"im": 1,
+"i've": 1,
+"ive": 1,
+"my": 1,
+"me": 1,
+"mine": 1,
+"myself": 1,
+"we": 1,
+"our": 1,
+"you": 1,
+"your": 1,
+"he": 1,
+"she": 1,
+"his": 1,
+"her": 1,
+"their": 1,
+"a": 1,
+"an": 1,
+"the": 1,
+"this": 1,
+"that": 1,
+"these": 1,
+"those": 1,
+"it": 1,
+"its": 1,
+"am": 1,
+"is": 1,
+"are": 1,
+"was": 1,
+"were": 1,
+"be": 1,
+"been": 1,
+"being": 1,
+"have": 1,
+"has": 1,
+"had": 1,
+"having": 1,
+"got": 1,
+"get": 1,
+"getting": 1,
+"gets": 1,
+"do": 1,
+"does": 1,
+"did": 1,
+"doing": 1,
+"don't": 1,
+"dont": 1,
+"doesn't": 1,
+"doesnt": 1,
+"can": 1,
+"could": 1,
+"will": 1,
+"would": 1,
+"should": 1,
+"shall": 1,
+"may": 1,
+"might": 1,
+"must": 1,
+"and": 1,
+"or": 1,
+"but": 1,
+"if": 1,
+"when": 1,
+"then": 1,
+"than": 1,
+"so": 1,
+"because": 1,
+"for": 1,
+"with": 1,
+"without": 1,
+"to": 1,
+"of": 1,
+"in": 1,
+"on": 1,
+"at": 1,
+"by": 1,
+"from": 1,
+"into": 1,
+"about": 1,
+"after": 1,
+"before": 1,
+"during": 1,
+"over": 1,
+"up": 1,
+"down": 1,
+"out": 1,
+"off": 1,
+"all": 1,
+"any": 1,
+"some": 1,
+"every": 1,
+"each": 1,
+"both": 1,
+"other": 1,
+"what": 1,
+"which": 1,
+"who": 1,
+"how": 1,
+"why": 1,
+"where": 1,
+"please": 1,
+"help": 1,
+"need": 1,
+"needs": 1,
+"needed": 1,
+"want": 1,
+"wants": 1,
+"looking": 1,
+"look": 1,
+"feel": 1,
+"feels": 1,
+"feeling": 1,
+"felt": 1,
+"suffer": 1,
+"suffering": 1,
+"struggling": 1,
+"really": 1,
+"very": 1,
+"quite": 1,
+"bit": 1,
+"little": 1,
+"lot": 1,
+"lots": 1,
+"much": 1,
+"many": 1,
+"bad": 1,
+"badly": 1,
+"terrible": 1,
+"awful": 1,
+"worse": 1,
+"worst": 1,
+"better": 1,
+"good": 1,
+"best": 1,
+"remedy": 1,
+"remedies": 1,
+"cure": 1,
+"cures": 1,
+"treat": 1,
+"treatment": 1,
+"treatments": 1,
+"natural": 1,
+"naturally": 1,
+"herbal": 1,
+"herb": 1,
+"herbs": 1,
+"home": 1,
+"homemade": 1,
+"medicine": 1,
+"medicines": 1,
+"something": 1,
+"anything": 1,
+"thing": 1,
+"things": 1,
+"way": 1,
+"ways": 1,
+"relief": 1,
+"relieve": 1,
+"ease": 1,
+"fix": 1,
+"stop": 1,
+"stops": 1,
+"rid": 1,
+"day": 1,
+"days": 1,
+"week": 1,
+"weeks": 1,
+"night": 1,
+"nights": 1,
+"morning": 1,
+"today": 1,
+"now": 1,
+"year": 1,
+"years": 1,
+"old": 1,
+"time": 1,
+"times": 1,
+"again": 1,
+"still": 1,
+"always": 1,
+"often": 1,
+"child": 1,
+"children": 1,
+"kid": 1,
+"kids": 1,
+"baby": 1,
+"toddler": 1,
+"son": 1,
+"daughter": 1,
+"wife": 1,
+"husband": 1,
+"mother": 1,
+"father": 1,
+"mom": 1,
+"dad": 1,
+"friend": 1,
+"people": 1,
+"also": 1,
+"just": 1,
+"even": 1,
+"too": 1,
+"only": 1,
+"like": 1,
+"as": 1,
+"there": 1,
+"here": 1,
+"no": 1,
+"not": 1,
+"hurts": 1,
+"hurt": 1,
+"killing": 1,
+"kills": 1,
+"pain": 1,
+"painful": 1,
+"sore": 1,
+"problem": 1,
+"problems": 1,
+"issue": 1,
+"issues": 1,
+"severe": 1,
+"chronic": 1,
+"mild": 1,
+"constant": 1,
+"suddenly": 1,
+"fast": 1,
+"quickly": 1,
+"make": 1,
+"makes": 1,
+"made": 1,
+"going": 1,
+"keep": 1,
+"keeps": 1,
+"giving": 1,
+"since": 1,
+"while": 1,
+"someone": 1,
+"think": 1,
+"tips": 1,
+"advice": 1,
+"crap": 1,
+"crappy": 1,
+"shit": 1,
+"lousy": 1,
+"causes": 1,
+"cause": 1,
+"symptoms": 1,
+"symptom": 1,
+"what's": 1,
+"whats": 1,
+"ideas": 1,
+"recipe": 1,
+"drink": 1,
+"tea": 1,
+"feet's": 1
 },
 "recipe": "",
 "warn": "",
 "warnlabel": "^<strong>(Warning|Caution|Note)[^<]*<\\/strong>\\s*",
-"lowfix": []
+"lowfix": [],
+"smart": 1,
+"spec": {
+"gout": [],
+"migraine": [],
+"migraines": [
+"migraine"
+],
+"sciatica": [],
+"restless legs": [
+"restless leg"
+],
+"restless leg": [],
+"varicose veins": [
+"varicose vein"
+],
+"thyroid": [
+"overactive thyroid",
+"underactive thyroid",
+"hashimoto",
+"graves",
+"hypothyroid",
+"hyperthyroid"
+],
+"weight loss": [
+"losing weight",
+"lose weight",
+"obesity",
+"slimming",
+"weight gain",
+"overweight"
+],
+"lose weight": [
+"losing weight",
+"weight loss",
+"obesity",
+"slimming"
+],
+"overweight": [
+"losing weight",
+"weight loss",
+"obesity"
+],
+"belly fat": [
+"losing weight",
+"weight loss",
+"obesity"
+],
+"erectile dysfunction": [
+"impotence",
+"male vitality"
+],
+"ed": [
+"erectile dysfunction",
+"impotence",
+"male vitality"
+],
+"impotence": [
+"erectile dysfunction",
+"male vitality"
+],
+"can't get it up": [
+"erectile dysfunction",
+"impotence",
+"male vitality"
+],
+"low libido": [
+"libido",
+"sexual desire",
+"aphrodisiac",
+"male vitality"
+],
+"libido": [
+"sexual desire",
+"aphrodisiac",
+"male vitality"
+],
+"sex drive": [
+"libido",
+"sexual desire",
+"aphrodisiac",
+"male vitality"
+],
+"premature ejaculation": [
+"hold back"
+],
+"infertility": [
+"trouble conceiving",
+"male infertility"
+],
+"trying to get pregnant": [
+"trouble conceiving",
+"infertility",
+"fertility"
+],
+"fertility": [
+"trouble conceiving",
+"infertility"
+],
+"morning sickness": [],
+"stretch marks": [
+"stretch mark"
+],
+"postpartum depression": [
+"postnatal depression"
+],
+"baby blues": [
+"postnatal depression"
+],
+"breastfeeding": [
+"nipple care",
+"too little milk",
+"mastitis",
+"breast milk"
+],
+"low milk supply": [
+"too little milk",
+"breast milk",
+"galactagogue"
+],
+"mastitis": [
+"breast abscess"
+],
+"labor": [
+"the delivery room",
+"massage in labor"
+],
+"teething": [],
+"colic": [
+"colic and wind"
+],
+"diaper rash": [
+"nappy rash"
+],
+"nappy rash": [
+"diaper rash"
+],
+"cradle cap": [],
+"chickenpox": [
+"chicken pox"
+],
+"chicken pox": [
+"chickenpox"
+],
+"measles": [],
+"mumps": [],
+"whooping cough": [],
+"croup": [],
+"impetigo": [],
+"adhd": [
+"add"
+],
+"autism": [],
+"growing pains": [],
+"head lice": [
+"lice"
+],
+"lice": [
+"head lice"
+],
+"nits": [
+"lice"
+],
+"scabies": [
+"mites"
+],
+"pinworms": [
+"pinworm"
+],
+"ringworm": [],
+"tapeworm": [],
+"athlete's foot": [],
+"athletes foot": [
+"athlete's foot"
+],
+"jock itch": [],
+"yeast infection": [
+"thrush",
+"candida",
+"vaginal thrush"
+],
+"thrush": [
+"candida",
+"yeast infection"
+],
+"candida": [
+"thrush",
+"yeast infection"
+],
+"toenail fungus": [
+"nail fungus"
+],
+"nail fungus": [],
+"toe fungus": [
+"nail fungus"
+],
+"bacterial vaginosis": [
+"vaginal infection"
+],
+"bv": [
+"bacterial vaginosis",
+"vaginal infection"
+],
+"vaginal dryness": [
+"atrophic vaginitis"
+],
+"poison ivy": [],
+"poison oak": [
+"poison ivy"
+],
+"eczema": [
+"atopic dermatitis"
+],
+"psoriasis": [],
+"rosacea": [],
+"hives": [
+"urticaria"
+],
+"diverticulitis": [
+"diverticul"
+],
+"shingles": [],
+"herpes": [
+"cold sore",
+"genital herpes"
+],
+"cold sores": [
+"cold sore"
+],
+"cold sore": [],
+"sunburn": [],
+"blisters": [
+"blister"
+],
+"boils": [
+"boil",
+"abscess"
+],
+"boil": [
+"boils",
+"abscess"
+],
+"abscess": [],
+"dry skin": [
+"dry skin"
+],
+"cellulite": [],
+"wrinkles": [
+"wrinkle",
+"anti-aging",
+"aging skin"
+],
+"scars": [
+"scar"
+],
+"dandruff": [],
+"hair loss": [
+"baldness",
+"alopecia",
+"more hair falling out",
+"hair falling out"
+],
+"going bald": [
+"baldness",
+"hair loss",
+"alopecia"
+],
+"hair falling out": [
+"hair loss",
+"baldness",
+"alopecia",
+"more hair falling out"
+],
+"itchy scalp": [
+"dandruff",
+"scalp"
+],
+"spider bite": [
+"spider"
+],
+"tick bite": [
+"tick",
+"lyme"
+],
+"lyme disease": [
+"lyme"
+],
+"lyme": [
+"lyme"
+],
+"snake bite": [
+"snakebite"
+],
+"snakebite": [
+"snake bite"
+],
+"bee sting": [
+"stings",
+"bee sting",
+"wasp"
+],
+"mosquito bite": [
+"insect bite",
+"mosquito"
+],
+"mosquito bites": [
+"insect bite",
+"mosquito"
+],
+"bed sores": [
+"bedsore",
+"pressure sore"
+],
+"bedsores": [
+"bedsore",
+"pressure sore"
+],
+"leg ulcer": [
+"leg ulcer"
+],
+"menopause": [
+"hot flashes"
+],
+"hot flashes": [
+"hot flash",
+"menopause"
+],
+"hot flushes": [
+"hot flash",
+"menopause"
+],
+"hot flash": [
+"menopause"
+],
+"endometriosis": [],
+"pcos": [
+"polycystic"
+],
+"polycystic ovaries": [
+"polycystic"
+],
+"fibroids": [
+"fibroid"
+],
+"ovarian cyst": [
+"ovarian cyst"
+],
+"pms": [
+"premenstrual"
+],
+"heavy periods": [
+"heavy period",
+"heavy bleeding",
+"heavy menstrual"
+],
+"irregular periods": [
+"irregular period",
+"absent periods"
+],
+"missed period": [
+"absent periods"
+],
+"prostate": [
+"prostatitis",
+"enlarged prostate"
+],
+"enlarged prostate": [
+"prostate"
+],
+"kidney stones": [
+"kidney stone"
+],
+"bladder infection": [
+"cystitis",
+"urinary tract infection"
+],
+"cystitis": [],
+"bedwetting": [],
+"asthma": [],
+"pneumonia": [],
+"copd": [
+"chronic obstructive"
+],
+"sleep apnea": [],
+"snoring": [
+"sleep apnea"
+],
+"laryngitis": [],
+"tonsillitis": [],
+"strep throat": [
+"strep",
+"sore throat"
+],
+"hoarse": [
+"laryngitis",
+"hoarseness"
+],
+"tinnitus": [
+"ringing in the ears"
+],
+"vertigo": [
+"dizziness"
+],
+"stye": [],
+"pink eye": [
+"conjunctivitis"
+],
+"dry eyes": [
+"dry eye"
+],
+"cataracts": [
+"cataract"
+],
+"glaucoma": [],
+"arthritis": [],
+"rheumatoid arthritis": [],
+"osteoarthritis": [],
+"fibromyalgia": [],
+"carpal tunnel": [],
+"tennis elbow": [],
+"tendonitis": [
+"tendinitis"
+],
+"shin splints": [
+"shin splint"
+],
+"plantar fasciitis": [
+"plantar",
+"heel"
+],
+"slipped disc": [
+"herniated disc"
+],
+"herniated disc": [
+"slipped disc"
+],
+"sprained ankle": [],
+"stiff neck": [
+"neck"
+],
+"neck pain": [
+"stiff neck",
+"neck"
+],
+"back pain": [
+"back strain",
+"low back",
+"lower back"
+],
+"lower back pain": [
+"back pain",
+"back strain",
+"low back"
+],
+"knee pain": [
+"knee"
+],
+"leg cramps": [
+"leg cramp",
+"cramp"
+],
+"charley horse": [
+"leg cramp",
+"cramp"
+],
+"osteoporosis": [
+"bone density"
+],
+"broken bone": [
+"fracture"
+],
+"plantar warts": [
+"verruca",
+"wart"
+],
+"corns": [
+"corns"
+],
+"smelly feet": [
+"foot odor"
+],
+"foot odor": [
+"smelly feet"
+],
+"stinky feet": [
+"smelly feet",
+"foot odor"
+],
+"body odor": [
+"deodorant"
+],
+"sweating": [
+"heavy sweating",
+"sweating"
+],
+"bad breath": [],
+"canker sore": [
+"mouth ulcer",
+"canker"
+],
+"canker sores": [
+"mouth ulcer",
+"canker"
+],
+"gum disease": [
+"gingivitis",
+"gums"
+],
+"bleeding gums": [
+"gum"
+],
+"ibs": [
+"irritable bowel"
+],
+"irritable bowel": [
+"ibs"
+],
+"crohn's": [
+"crohn"
+],
+"crohns": [
+"crohn"
+],
+"ulcerative colitis": [
+"colitis"
+],
+"colitis": [],
+"leaky gut": [],
+"celiac": [
+"gluten"
+],
+"stomach ulcer": [
+"ulcer",
+"h. pylori"
+],
+"h pylori": [
+"h. pylori",
+"helicobacter"
+],
+"gallstones": [
+"gallbladder",
+"gallstone"
+],
+"gallbladder": [
+"gallstone"
+],
+"fatty liver": [
+"liver"
+],
+"hepatitis": [],
+"food poisoning": [],
+"motion sickness": [
+"travel sickness",
+"seasick"
+],
+"car sick": [
+"travel sickness",
+"motion sickness"
+],
+"carsick": [
+"travel sickness",
+"motion sickness"
+],
+"seasick": [
+"travel sickness",
+"motion sickness"
+],
+"hangover": [
+"eaten too much"
+],
+"lupus": [],
+"multiple sclerosis": [
+"ms"
+],
+"parkinson's": [
+"parkinson"
+],
+"parkinsons": [
+"parkinson"
+],
+"alzheimer's": [
+"alzheimer",
+"dementia"
+],
+"alzheimers": [
+"alzheimer",
+"dementia"
+],
+"dementia": [
+"alzheimer"
+],
+"epilepsy": [
+"seizure"
+],
+"cancer": [],
+"breast cancer": [],
+"prostate cancer": [],
+"chronic fatigue": [
+"chronic fatigue syndrome"
+],
+"brain fog": [],
+"anemia": [
+"low iron"
+],
+"low iron": [
+"anemia",
+"iron deficiency"
+],
+"anger": [
+"angry"
+],
+"grief": [
+"bereavement"
+],
+"depression": [
+"depressed"
+],
+"panic attack": [
+"panic"
+],
+"panic attacks": [
+"panic"
+],
+"postnatal depression": [],
+"jet lag": [],
+"quit smoking": [
+"smoking",
+"nicotine"
+],
+"addiction": [
+"dependence"
+],
+"raynauds": [
+"raynaud"
+],
+"raynaud's": [
+"raynaud"
+],
+"swollen ankles": [
+"swollen ankle",
+"swollen feet"
+],
+"swollen feet": [
+"swollen feet",
+"swollen ankle"
+],
+"neuropathy": [
+"nerve pain"
+],
+"nerve pain": [
+"neuralgia"
+],
+"vaginitis": [
+"vaginal"
+],
+"incontinence": [],
+"mold": [
+"mold"
+],
+"fleas": [
+"flea"
+],
+"mosquitoes": [
+"mosquito",
+"repel"
+],
+"ear wax": [
+"ear"
+],
+"frostbite": [],
+"diabetes": [],
+"gas": [
+"wind",
+"flatulence",
+"bloating"
+],
+"farting": [
+"wind",
+"flatulence",
+"gas"
+],
+"detox": [],
+"alopecia": [
+"hair loss",
+"baldness"
+],
+"stomach flu": [
+"gastroenteritis",
+"stomach bug"
+],
+"acne": [
+"pimples"
+],
+"pimples": [
+"acne",
+"pimple"
+],
+"zits": [
+"acne",
+"pimple"
+],
+"hemorrhoids": [
+"hemorrhoid"
+],
+"hemorrhoid": [],
+"piles": [
+"hemorrhoid"
+],
+"haemorrhoids": [
+"hemorrhoid"
+],
+"ear infection": [
+"earache",
+"ear infection"
+],
+"earache": [
+"ear infection"
+],
+"sinus infection": [
+"sinusitis",
+"sinus"
+],
+"sinusitis": [
+"sinus infection"
+],
+"wart": [],
+"warts": [
+"wart"
+],
+"hiccups": [
+"hiccup"
+],
+"always tired": [
+"fatigue",
+"exhaustion",
+"tiredness"
+],
+"no energy": [
+"fatigue",
+"exhaustion",
+"tiredness"
+],
+"fatigue": [
+"exhaustion",
+"tiredness"
+],
+"exhausted": [
+"fatigue",
+"exhaustion"
+],
+"dizzy": [
+"dizziness",
+"vertigo"
+],
+"dizziness": [
+"vertigo"
+],
+"bronchitis": [],
+"bug bites": [
+"insect bite",
+"insect stings",
+"bites and stings"
+],
+"bug bite": [
+"insect bite",
+"insect stings",
+"bites and stings"
+],
+"insect bites": [
+"insect bite",
+"insect stings"
+],
+"losing my hair": [
+"hair loss",
+"baldness",
+"alopecia",
+"hair falling out"
+],
+"bruise": [
+"bruises"
+],
+"bruises": [
+"bruise"
+],
+"worms": [
+"worm"
+],
+"parasites": [
+"parasite",
+"worm"
+],
+"kidney infection": [
+"urinary tract infection"
+],
+"uti": [
+"urinary tract infection",
+"cystitis"
+],
+"period cramps": [
+"period pain",
+"menstrual cramps"
+],
+"period pain": [
+"menstrual cramps"
+],
+"menstrual cramps": [
+"period pain"
+],
+"immune system": [
+"immune support"
+],
+"chapped lips": [],
+"smelly shoes": [
+"smelly feet"
+],
+"numb hands": [
+"numbness",
+"carpal tunnel"
+],
+"numbness": [],
+"heart racing": [
+"palpitation"
+],
+"palpitations": [
+"palpitation"
+],
+"triglycerides": [],
+"swollen lymph nodes": [
+"swollen glands"
+],
+"rash": [
+"rashes"
+],
+"cuts": [
+"cuts and"
+],
+"earwax": [
+"ear wax"
+],
+"dry cough": []
+},
+"typo": {
+"excema": "eczema",
+"exema": "eczema",
+"eczima": "eczema",
+"hemroids": "hemorrhoids",
+"hemroid": "hemorrhoid",
+"hemmoroids": "hemorrhoids",
+"hemorroids": "hemorrhoids",
+"roids": "hemorrhoids",
+"soar": "sore",
+"sor": "sore",
+"snores": "snoring",
+"snore": "snoring",
+"diareah": "diarrhea",
+"diarrea": "diarrhea",
+"diareea": "diarrhea",
+"dirrhea": "diarrhea",
+"nausia": "nausea",
+"nauseus": "nauseous",
+"sinas": "sinus",
+"sinis": "sinus",
+"alergies": "allergies",
+"alergy": "allergy",
+"asma": "asthma",
+"astma": "asthma",
+"newmonia": "pneumonia",
+"neumonia": "pneumonia",
+"soriasis": "psoriasis",
+"sirosis": "cirrhosis",
+"sciatic": "sciatica",
+"shingels": "shingles",
+"flem": "phlegm",
+"flegm": "phlegm",
+"mucous": "mucus",
+"stomack": "stomach",
+"stomache": "stomach",
+"tummie": "tummy",
+"throte": "throat",
+"hedache": "headache",
+"hedake": "headache",
+"vomitting": "vomiting",
+"rumatism": "rheumatism",
+"rheumatizm": "rheumatism",
+"colestrol": "cholesterol",
+"diabetis": "diabetes",
+"sugars": "sugar",
+"preasure": "pressure",
+"fibromialgia": "fibromyalgia",
+"hernea": "hernia",
+"thyriod": "thyroid",
+"alzhiemers": "alzheimers",
+"altimers": "alzheimers",
+"prostrate": "prostate",
+"tonsilitis": "tonsillitis",
+"poo": "poop",
+"pooing": "pooping",
+"tooths": "tooth",
+"musketo": "mosquito",
+"misquito": "mosquito",
+"nappy": "diaper",
+"nappies": "diapers",
+"aubergine": "eggplant",
+"courgette": "zucchini",
+"diarrhoea": "diarrhea",
+"haemorrhoids": "hemorrhoids",
+"oedema": "edema",
+"anaemia": "anemia",
+"anaemic": "anemic"
+}
 }

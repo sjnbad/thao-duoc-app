@@ -23,7 +23,16 @@
 "chest full of mucus",
 "whooping cough",
 "expectorant",
-"cough syrup"
+"cough syrup",
+"cant stop cough",
+"tickly cough",
+"barking cough",
+"croup",
+"coughing fits",
+"keep coughing",
+"persistent cough",
+"smokers cough",
+"smoker's cough"
 ],
 "en": [
 "cough",
@@ -53,7 +62,13 @@
 "my child has a fever",
 "baby has a fever",
 "febrile",
-"sweat it out"
+"sweat it out",
+"running a temperature",
+"running a temp",
+"sweating and shivering",
+"low grade fever",
+"bring down a fever",
+"break a fever"
 ],
 "en": [
 "fever",
@@ -79,7 +94,12 @@
 "post nasal drip",
 "sniffles",
 "catarrh",
-"rhinitis"
+"rhinitis",
+"nose won't stop running",
+"nose wont stop running",
+"nose keeps running",
+"drippy nose",
+"my nose is running"
 ],
 "en": [
 "runny nose",
@@ -109,7 +129,17 @@
 "can't breathe through my nose",
 "cant breathe through my nose",
 "bunged up",
-"decongestant"
+"decongestant",
+"stuffed nose",
+"nose is stuffed",
+"nose stuffed up",
+"nose is blocked",
+"nose is stuffy",
+"nose is stuffed up",
+"plugged nose",
+"clogged nose",
+"can't breathe through nose",
+"cant breathe through nose"
 ],
 "en": [
 "nasal congestion",
@@ -170,7 +200,17 @@
 "lost my voice",
 "hoarse",
 "hoarseness",
-"gargle"
+"gargle",
+"throat is killing me",
+"throat is sore",
+"my throat hurts",
+"throat is on fire",
+"hurts when i swallow",
+"can't swallow",
+"cant swallow",
+"losing my voice",
+"lost voice",
+"tickle in my throat"
 ],
 "en": [
 "sore throat",
@@ -204,7 +244,12 @@
 "caught a cold",
 "feel flu like",
 "body aches and fever",
-"chills"
+"chills",
+"sick with a cold",
+"got the flu",
+"flu symptoms",
+"under the weather",
+"covid"
 ],
 "en": [
 "common cold",
@@ -232,7 +277,18 @@
 "migraines",
 "tension headache",
 "cluster headache",
-"pressure in my head"
+"pressure in my head",
+"head hurts",
+"head is killing me",
+"head is pounding",
+"my head is pounding",
+"head is splitting",
+"headachy",
+"sore head",
+"ice pick headache",
+"pain behind my eye",
+"pain behind my eyes",
+"head aches"
 ],
 "en": [
 "headache",
@@ -265,7 +321,13 @@
 "lung infection",
 "pneumonia",
 "copd",
-"emphysema"
+"emphysema",
+"can't breathe",
+"cant breathe",
+"hard time breathing",
+"difficulty breathing",
+"breathless",
+"rattling chest"
 ],
 "en": [
 "bronchitis",
@@ -295,7 +357,18 @@
 "otitis",
 "swimmer's ear",
 "swimmers ear",
-"kid with an earache"
+"kid with an earache",
+"ear hurts",
+"ears hurt",
+"ears are ringing",
+"ringing ears",
+"ear is blocked",
+"clogged ear",
+"clogged ears",
+"ear wax",
+"earwax",
+"fluid in my ear",
+"ringing in ears"
 ],
 "en": [
 "earache",
@@ -330,7 +403,20 @@
 "mouth ulcer",
 "mouth ulcers",
 "mouth sore",
-"bad breath"
+"bad breath",
+"tooth is killing me",
+"tooth hurts",
+"teeth hurt",
+"gums hurt",
+"gums are bleeding",
+"gums bleed",
+"receding gums",
+"tooth infection",
+"halitosis",
+"breath stinks",
+"stinky breath",
+"sore mouth",
+"sores in my mouth"
 ],
 "en": [
 "toothache",
@@ -363,7 +449,14 @@
 "dyspepsia",
 "slow digestion",
 "poor digestion",
-"sour stomach"
+"sour stomach",
+"farting",
+"farts",
+"passing gas",
+"so gassy",
+"stomach feels full",
+"ate too much",
+"overate"
 ],
 "en": [
 "indigestion",
@@ -406,7 +499,20 @@
 "crohn's",
 "crohns",
 "colitis",
-"leaky gut"
+"leaky gut",
+"stomach is killing me",
+"stomach hurts so bad",
+"belly hurts",
+"tummy pain",
+"tummy trouble",
+"stomach pains",
+"cramps in my stomach",
+"stomach cramping",
+"my belly hurts",
+"stomach bug",
+"stomach flu",
+"gut health",
+"bellyache"
 ],
 "en": [
 "stomach ache",
@@ -437,7 +543,11 @@
 "sour taste in my mouth",
 "indigestion at night",
 "silent reflux",
-"hiatal hernia"
+"hiatal hernia",
+"food comes back up",
+"acid stomach",
+"burning in my throat",
+"throat burns after eating"
 ],
 "en": [
 "heartburn",
@@ -475,7 +585,19 @@
 "air sickness",
 "morning sickness",
 "sick in pregnancy",
-"chemo nausea"
+"chemo nausea",
+"can't keep food down",
+"cant keep food down",
+"can't keep anything down",
+"cant keep anything down",
+"sick to the stomach",
+"upchucking",
+"feel like throwing up",
+"motion sick",
+"nauseas",
+"queasiness",
+"barfing",
+"threw up"
 ],
 "en": [
 "nausea",
@@ -509,7 +631,15 @@
 "travelers diarrhea",
 "traveler's diarrhea",
 "my kid has diarrhea",
-"baby has diarrhea"
+"baby has diarrhea",
+"got the runs",
+"having the runs",
+"pooping a lot",
+"pooping water",
+"runny stool",
+"runny tummy",
+"stomach virus",
+"montezuma's revenge"
 ],
 "en": [
 "diarrhea",
@@ -538,7 +668,17 @@
 "havent gone in days",
 "irregular",
 "laxative",
-"sluggish bowels"
+"sluggish bowels",
+"can't go to the bathroom",
+"cant go to the bathroom",
+"trouble pooping",
+"hard to poop",
+"can't go number 2",
+"not pooping",
+"hard poop",
+"haven't pooped",
+"havent pooped",
+"need to poop"
 ],
 "en": [
 "constipation",
@@ -594,7 +734,23 @@
 "my child won't sleep",
 "my child wont sleep",
 "sleep aid",
-"something to help me sleep"
+"something to help me sleep",
+"can't fall asleep",
+"cant fall asleep",
+"cannot sleep",
+"couldn't sleep",
+"up all night",
+"not sleeping",
+"keep waking up",
+"waking up in the middle of the night",
+"wake up at night",
+"wide awake",
+"sleep better",
+"sleep",
+"sleeping",
+"sleeping pill",
+"sleep problems",
+"unable to sleep"
 ],
 "en": [
 "insomnia",
@@ -640,7 +796,20 @@
 "racing thoughts",
 "mood swings",
 "seasonal affective",
-"grief"
+"grief",
+"can't calm down",
+"cant calm down",
+"freaking out",
+"heart racing from anxiety",
+"stress relief",
+"so stressed",
+"anxious thoughts",
+"hopeless",
+"crying all the time",
+"unhappy",
+"irritable",
+"anger",
+"angry"
 ],
 "en": [
 "anxiety",
@@ -681,7 +850,9 @@
 "convalescence",
 "adaptogen",
 "stamina",
-"endurance"
+"endurance",
+"always tired",
+"need more energy"
 ],
 "en": [
 "fatigue",
@@ -717,7 +888,23 @@
 "bursitis",
 "tendonitis",
 "frozen shoulder",
-"carpal tunnel"
+"carpal tunnel",
+"knee hurts",
+"knees hurt",
+"my knee hurts",
+"sore knees",
+"bad knees",
+"hands hurt",
+"fingers are stiff",
+"stiff fingers",
+"joints hurt",
+"joints ache",
+"aching joints",
+"hip hurts",
+"rheumatoid",
+"swollen knee",
+"tennis elbow",
+"lupus"
 ],
 "en": [
 "arthritis",
@@ -767,7 +954,29 @@
 "sore after workout",
 "doms",
 "growing pains",
-"fibromyalgia"
+"fibromyalgia",
+"back hurts",
+"back is killing me",
+"bad back",
+"threw out my back",
+"thrown out my back",
+"crick in my neck",
+"neck hurts",
+"legs cramp",
+"foot cramps",
+"muscles hurt",
+"muscles ache",
+"twisted my ankle",
+"rolled my ankle",
+"shin splints",
+"plantar fasciitis",
+"heel pain",
+"slipped disc",
+"tendinitis",
+"whiplash",
+"restless leg cramps",
+"nerve pain",
+"muscle spasms"
 ],
 "en": [
 "muscle pain",
@@ -811,7 +1020,18 @@
 "clean a wound",
 "bed sore",
 "bedsores",
-"ulcer on my leg"
+"ulcer on my leg",
+"cut my finger",
+"cut myself",
+"scraped knee",
+"scraped my knee",
+"open wound",
+"stitches",
+"blister",
+"blisters",
+"bedsore",
+"pressure sore",
+"pressure sores"
 ],
 "en": [
 "wound",
@@ -843,7 +1063,11 @@
 "red from the sun",
 "radiation burn",
 "blister from a burn",
-"chemical burn"
+"chemical burn",
+"sunburnt",
+"burnt my hand",
+"burnt myself",
+"burned myself"
 ],
 "en": [
 "burn",
@@ -905,7 +1129,21 @@
 "chafing",
 "red patches",
 "skin irritation",
-"contact allergy"
+"contact allergy",
+"skin is itchy",
+"itching all over",
+"itchy all over",
+"itches",
+"my skin itches",
+"breaking out in hives",
+"bumps on my skin",
+"red bumps",
+"dry skin",
+"cracked skin",
+"chapped skin",
+"rosacea",
+"impetigo",
+"jock itch rash"
 ],
 "en": [
 "rash",
@@ -942,7 +1180,10 @@
 "boils",
 "skin that keeps breaking out",
 "teenage skin",
-"acne scars"
+"acne scars",
+"breaking out",
+"blackhead",
+"spots on my face"
 ],
 "en": [
 "acne",
@@ -975,7 +1216,15 @@
 "cracked skin between my toes",
 "smelly feet",
 "skin fungus",
-"mold on my skin"
+"mold on my skin",
+"itchy toes",
+"stinky feet",
+"foot odor",
+"toe fungus",
+"yellow toenails",
+"feet stink",
+"my feet stink",
+"feet smell"
 ],
 "en": [
 "fungal",
@@ -1020,7 +1269,13 @@
 "itchy bites",
 "keep insects away",
 "repel mosquitoes",
-"bug spray"
+"bug spray",
+"bitten by a tick",
+"ant bites",
+"bed bugs",
+"bed bug bites",
+"got stung",
+"stung by a bee"
 ],
 "en": [
 "insect bite",
@@ -1062,7 +1317,8 @@
 "cat allergy",
 "mold allergy",
 "antihistamine",
-"histamine"
+"histamine",
+"dog allergy"
 ],
 "en": [
 "allergy",
@@ -1100,7 +1356,19 @@
 "kidney infection",
 "prostate",
 "water infection",
-"diuretic"
+"diuretic",
+"hurts to pee",
+"pee hurts",
+"it burns when i pee",
+"have to pee all the time",
+"keep having to pee",
+"always need to pee",
+"blood in my pee",
+"leaking pee",
+"incontinence",
+"weak bladder",
+"enlarged prostate",
+"bph"
 ],
 "en": [
 "urinary tract infection",
@@ -1143,7 +1411,15 @@
 "hot flashes",
 "hot flushes",
 "night sweats",
-"mood swings before my period"
+"mood swings before my period",
+"my period hurts",
+"painful period",
+"painful periods",
+"bad cramps",
+"menstrual cramps",
+"heavy period",
+"irregular period",
+"no period"
 ],
 "en": [
 "menstrual",
@@ -1168,7 +1444,11 @@
 "my bp is high",
 "lower my blood pressure",
 "low blood pressure",
-"hypotension"
+"hypotension",
+"bp is high",
+"bring down my blood pressure",
+"blood pressure is high",
+"high pressure"
 ],
 "en": [
 "high blood pressure",
@@ -1195,7 +1475,9 @@
 "palpitations",
 "irregular heartbeat",
 "afib",
-"arrhythmia"
+"arrhythmia",
+"lower my cholesterol",
+"heart palpitations"
 ],
 "en": [
 "cholesterol",
@@ -1226,7 +1508,12 @@
 "sugar spikes",
 "sugar crash",
 "metabolic syndrome",
-"neuropathy"
+"neuropathy",
+"sugar is high",
+"high sugar",
+"my sugar is high",
+"lower my blood sugar",
+"type 1 diabetes"
 ],
 "en": [
 "diabetes",
@@ -1283,7 +1570,8 @@
 "hepatitis",
 "liver enzymes",
 "after drinking",
-"heavy metals"
+"heavy metals",
+"cleanse my liver"
 ],
 "en": [
 "liver",
@@ -1311,7 +1599,8 @@
 "fainting",
 "passed out",
 "woozy",
-"dizzy when i stand up"
+"dizzy when i stand up",
+"faint"
 ],
 "en": [
 "dizziness",
@@ -1342,7 +1631,12 @@
 "eye strain",
 "blurry vision",
 "eyewash",
-"eyelid"
+"eyelid",
+"eye is red",
+"red eye",
+"eyes hurt",
+"sty",
+"puffy eyes"
 ],
 "en": [
 "conjunctivitis",
@@ -1371,7 +1665,8 @@
 "chickenpox",
 "chicken pox",
 "zoster",
-"nerve pain after shingles"
+"nerve pain after shingles",
+"genital herpes"
 ],
 "en": [
 "cold sore",
@@ -1440,11 +1735,7 @@
 "deworm",
 "anthelmintic",
 "vermifuge",
-"lice",
-"head lice",
-"nits",
-"scabies",
-"mites"
+"itchy bum from worms"
 ],
 "en": [
 "parasite",
@@ -1480,7 +1771,14 @@
 "heavy legs",
 "restless legs",
 "warm me up",
-"warming"
+"warming",
+"hands are always cold",
+"feet are always cold",
+"my hands are cold",
+"my feet are cold",
+"spider veins",
+"tingling hands",
+"tingling feet"
 ],
 "en": [
 "poor circulation",
@@ -1514,7 +1812,13 @@
 "split ends",
 "brittle hair",
 "grey hair",
-"gray hair"
+"gray hair",
+"hair is falling out",
+"my hair is falling out",
+"hair thinning",
+"my scalp itches",
+"going bald",
+"grow hair"
 ],
 "en": [
 "hair loss",
@@ -1533,7 +1837,10 @@
 "bloody nose",
 "blood from my nose",
 "nose keeps bleeding",
-"epistaxis"
+"epistaxis",
+"nose is bleeding",
+"my nose is bleeding",
+"nose bleeds"
 ],
 "en": [
 "nosebleed",
@@ -1550,7 +1857,8 @@
 "the hiccups",
 "hiccough",
 "can't stop hiccuping",
-"cant stop hiccuping"
+"cant stop hiccuping",
+"hiccups won't stop"
 ],
 "en": [
 "hiccup",
@@ -1584,7 +1892,8 @@
 "dementia",
 "alzheimer's",
 "alzheimers",
-"confusion in the elderly"
+"confusion in the elderly",
+"forgetting things"
 ],
 "en": [
 "memory",
@@ -1614,7 +1923,12 @@
 "lymph",
 "lymphatic",
 "puffiness",
-"tendon inflammation"
+"tendon inflammation",
+"ankles are swollen",
+"feet are swollen",
+"puffy feet",
+"puffy ankles",
+"swollen lymph nodes"
 ],
 "en": [
 "inflammation",
@@ -1644,7 +1958,12 @@
 "numb arm",
 "pain down my left arm",
 "can't breathe and chest pain",
-"cant breathe and chest pain"
+"cant breathe and chest pain",
+"chest hurts",
+"my chest hurts",
+"face is drooping",
+"can't move my arm",
+"pain in my left arm"
 ],
 "en": [
 "heart attack",

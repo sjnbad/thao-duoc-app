@@ -298,6 +298,10 @@
 "<div class=\"alert\"><b>See a doctor straight away (or call 911) if:</b><ul>"
 ],
 [
+"<p class=\"sub\" style=\"margin-top:14px\">Đang tìm theo: <b>",
+"<p class=\"sub\" style=\"margin-top:14px\">Showing results for: <b>"
+],
+[
 "<div class=\"wbox\"><b>⚠️ Lưu ý</b>",
 "<div class=\"wbox\"><b>⚠️ Caution</b>"
 ],
@@ -336,6 +340,14 @@
 [
 "</h2><p class=\"sub\">Sắp xếp từ dễ đến khó. Bấm vào một cách để xem chi tiết cách làm; có nút sao chép để lưu lại hoặc gửi cho người thân.</p>",
 "</h2><p class=\"sub\">Easiest first. Tap one to see the full method; there is a copy button so you can keep it or send it to someone.</p>"
+],
+[
+"<div class=\"lvhead\">Đúng bệnh bạn gõ <small>(",
+"<div class=\"lvhead\">Exactly what you typed <small>("
+],
+[
+"<button class=\"btn ghost more\" data-mx=\"1\">Xem thêm cách cho đúng bệnh này</button>",
+"<button class=\"btn ghost more\" data-mx=\"1\">More for exactly this</button>"
 ],
 [
 "\">+ Hiện thêm ",

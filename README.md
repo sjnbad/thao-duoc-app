@@ -24,25 +24,25 @@
 ## Chạy app
 
 - **Trên mạng:** https://sjnbad.github.io/thao-duoc-app/ (GitHub Pages, tự cập nhật mỗi lần đẩy lên nhánh `main`). Trang đầu cho chọn ngôn ngữ.
-- **Cách nhanh nhất:** mở `app/index.html` (tiếng Việt) hoặc `app/nl/index.html` (tiếng Hà Lan) bằng trình duyệt (máy tính hoặc điện thoại). File này đã gộp sẵn toàn bộ dữ liệu, chạy được không cần mạng, không cần máy chủ.
+- **Cách nhanh nhất:** mở `app/index.html` (tiếng Việt) `app/nl/index.html` (tiếng Hà Lan) hoặc `app/en/index.html` (tiếng Anh) bằng trình duyệt (máy tính hoặc điện thoại). File này đã gộp sẵn toàn bộ dữ liệu, chạy được không cần mạng, không cần máy chủ.
 
 ## Nhiều ngôn ngữ
 
 - `index.html` ở gốc kho là **trang chọn ngôn ngữ**; nó nhớ lựa chọn của người dùng (localStorage) và lần sau vào thẳng app đúng ngôn ngữ.
-- **Tiếng Việt** (`app/index.html`) là bản gốc. **Tiếng Hà Lan** (`app/nl/index.html`) đã dịch xong toàn bộ 13 cuốn (92 file tóm tắt, 687 mục, 125 loại tinh dầu, cả 3 tab). **Tiếng Anh** chưa làm.
+- **Tiếng Việt** (`app/index.html`) là bản gốc. **Tiếng Hà Lan** (`app/nl/index.html`) đã dịch xong toàn bộ 13 cuốn (92 file tóm tắt, 687 mục, 125 loại tinh dầu, cả 3 tab). **Tiếng Anh** (`app/en/index.html`, chính tả Mỹ) cũng đã xong đủ 13 cuốn; ô tìm triệu chứng của bản này hiểu cách nói của người bệnh (“my head is killing me”), tự sửa lỗi gõ (“migrane”) và đưa đúng bệnh vừa gõ lên đầu (“Exactly what you typed”) — cấu hình ở `i18n/en/data/lang.json` (`smart`, `spec`, `typo`). Thống nhất chính tả Mỹ: `python3 tools/en_us.py`.
 - Bản dịch nằm ở `i18n/<mã ngôn ngữ>/`:
   - `summaries/<sách>/*.md` — bản dịch từng file tóm tắt, **thẳng hàng từng dòng** với bản tiếng Việt (cùng số dòng, cùng kiểu dòng, cùng số liệu).
   - `data/*.json` — giao diện (`ui.json`, `lang.json`), tên sách (`books.json`), từ điển triệu chứng (`lexicon.json`), tóm tắt nhanh (`quick.json`), hướng dẫn và cờ đỏ (`guide.json`), tinh dầu (`oils.json`), từ điển nhu cầu cho ô tìm tinh dầu (`oil_search.json`).
   - `GLOSSARY.md` — quy ước dịch: tên cây và tinh dầu, số 112 thay cho 115, ghi chú app sửa cho người Hà Lan, xưng hô "u".
 - Kiểm tra bản dịch: `python3 tools/check_i18n.py nl [mã sách]` — so từng dòng với bản tiếng Việt (kiểu dòng, số trang `tr.` ↔ `p.`, các con số, các nhãn `Ghi chú của app` ↔ `Opmerking van de app`, dấu tiếng Việt còn sót).
-- Dựng cả hai bản: `python3 tools/build_app.py vi nl`. Cuốn nào chưa dịch thì bản dịch tự dùng tiếng Việt cho cuốn đó và báo ra màn hình.
+- Dựng cả ba bản: `python3 tools/build_app.py vi nl en`. Cuốn nào chưa dịch thì bản dịch tự dùng tiếng Việt cho cuốn đó và báo ra màn hình.
 
 ## Cấu trúc
 
 | Thư mục | Nội dung |
 |---|---|
 | `index.html` (gốc kho) | Trang chọn ngôn ngữ |
-| `app/` | `index.html` (bản tiếng Việt đã dựng), `nl/index.html` (bản tiếng Hà Lan) và `app.tpl.html` (mẫu giao diện, chưa có dữ liệu) |
+| `app/` | `index.html` (bản tiếng Việt đã dựng), `nl/index.html` (bản tiếng Hà Lan), `en/index.html` (bản tiếng Anh) và `app.tpl.html` (mẫu giao diện, chưa có dữ liệu) |
 | `summaries/<sách>/*.md` | Bản tóm tắt tiếng Việt từng cuốn, định dạng Markdown |
 | `i18n/<ngôn ngữ>/` | Bản dịch: `summaries/` thẳng hàng từng dòng, `data/*.json` cho giao diện và dữ liệu, `GLOSSARY.md` quy ước dịch |
 | `tools/build_app.py` | Dựng `app/index.html` (và `app/<ngôn ngữ>/index.html`) từ `summaries/`, `i18n/` và `tools/app_data/` |

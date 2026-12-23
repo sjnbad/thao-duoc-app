@@ -276,7 +276,7 @@ var Engine = (function () {
       s.alias.forEach(function (a) { cands.push([norm(a).split(" "), s.id]); });
     });
     cands.sort(function (a, b) { return b[0].length - a[0].length; });
-    var found = [], pos = {};
+    var found = [], pos = {}, said = {};
     cands.forEach(function (c) {
       var al = c[0], L = al.length;
       for (var i = 0; i + L <= normTokens.length; i++) {
@@ -286,6 +286,7 @@ var Engine = (function () {
         if (L === 1 && EXACT[al[0]] && hasDiacritics && origTokens[i] !== EXACT[al[0]]) continue;
         for (j = 0; j < L; j++) used[i + j] = true;
         if (found.indexOf(c[1]) < 0) { found.push(c[1]); pos[c[1]] = i; }
+        (said[c[1]] = said[c[1]] || []).push(al.join(" "));
       }
     });
     found.sort(function (a, b) { return pos[a] - pos[b]; });
@@ -298,7 +299,7 @@ var Engine = (function () {
     var rest = [];
     origTokens.forEach(function (t, i) { if (!used[i] && !STOP[normTokens[i]] && normTokens[i].length > 1) rest.push(t); });
     if (herbsEn.length) rest = herbsEn.concat(rest.filter(function (t) { return low.indexOf(" " + t + " ") >= 0; }));
-    return { ids: found, rest: rest, herbsEn: herbsEn };
+    return { ids: found, rest: rest, herbsEn: herbsEn, said: said };
   }
 
   function scorePassage(i, ids, extraRes) {
@@ -440,6 +441,22 @@ var Lib = (function () {
     return res;
   }
 
+  // Bản có G.L.smart: tìm đúng cụm người bệnh gõ trong tên mục và nhãn đầu dòng
+  function phrase(ps, loose) {
+    var res = [], keys = ps.map(function (p) { p = low(p).trimEnd(); return p.length < 6 ? p + " " : p; });
+    function has(h) { return keys.some(function (k) { return h.indexOf(k) >= 0; }); }
+    function first(h) { return keys.some(function (k) { return h.indexOf(k) === 0; }); }
+    for (var i = 0; i < L.E.length; i++) {
+      var t = low(L.E[i][2]), li = [], top = 0;
+      LABEL[i].forEach(function (lb, j) { if (lb && !isWarn(L.E[i][6][j], i, j) && has(lb)) { li.push(j); if (first(lb)) top = 1; } });
+      var inT = has(t);
+      if (loose && !inT && !li.length) NLI[i].forEach(function (x, j) { if (!isWarn(L.E[i][6][j], i, j) && has(x)) li.push(j); });
+      if (!inT && !li.length) continue;
+      res.push({ i: i, s: inT ? (first(t) ? 90 : 60) : 40 + top * 25, li: inT && !L.E[i][7].h ? [] : li });
+    }
+    return res.sort(function (a, b) { return b.s - a.s; });
+  }
+
   // Tìm tự do (tên cây, tên bệnh) không dấu cũng được
   function free(q, book) {
     var f = fold(q).trim(); if (!f) return [];
@@ -470,7 +487,7 @@ var Lib = (function () {
   function isRecipe(li, i, j) { return L.K && i != null ? L.K[i][j] === 1 : RECIPE.test(stripTags(li)); }
   function isWarn(li, i, j) { return L.K && i != null ? L.K[i][j] === 2 : WARN.test(stripTags(li)); }
 
-  return { init: init, bySymptoms: bySymptoms, free: free, isRecipe: isRecipe, isWarn: isWarn, scoreOne: scoreOne, get L() { return L; } };
+  return { init: init, bySymptoms: bySymptoms, phrase: phrase, words: function () { return N; }, free: free, isRecipe: isRecipe, isWarn: isWarn, scoreOne: scoreOne, get L() { return L; } };
 })();
 if (typeof module !== "undefined") module.exports = Lib;
 </script>
@@ -505,9 +522,9 @@ function bookShort(t) { return t.length > 34 ? t.slice(0, 32) + "…" : t; }
 function labelOf(li) { var m = li.match(/^<strong>(.*?)<\/strong>/); return m ? plain(m[1]).replace(/[:：]\s*$/, "").trim() : ""; }
 function summaryOf(li) { return plain(li.replace(/<br>/g, " ")).replace(/\s+/g, " ").trim(); }
 
-function buildOptions(G, sym, words) {
-  var L = Lib.L, opts = [], seen = {};
-  function add(o) { if (seen[o.id]) return; seen[o.id] = 1; o.key = sym + "|" + o.id; opts.push(o); }
+function buildOptions(G, sym, words, exact) {
+  var L = Lib.L, opts = [], seen = {}, isX = 0;
+  function add(o) { if (seen[o.id]) return; seen[o.id] = 1; if (isX) o.x = 1; o.key = sym + "|" + o.id; opts.push(o); }
   var gid = sym, g = G.guide[gid];
   if (g && g.ref) { gid = g.ref; g = G.guide[gid]; }
   if (g) g.items.forEach(function (it, n) {
@@ -515,8 +532,16 @@ function buildOptions(G, sym, words) {
       body: "<p>" + esc(it.d) + "</p>", warn: it.w ? [esc(it.w)] : [], lv: it.lv, chips: [GCHIP[it.lv]],
       src: it.src.map(function (s) { return bookShort(G.gbooks[s[0]]) + ", tr. " + s[1]; }).join(" · "), g: 1, s: 1000 - n });
   });
-  var res = sym === "_q" ? Lib.bySymptoms([], words) : Lib.bySymptoms([sym], []);
-  res.forEach(function (x) {
+  var ex = exact && exact.length ? Lib.phrase(exact) : [];
+  if (exact && exact.length && !ex.length) ex = Lib.phrase(exact, true);
+  var res;
+  if (sym === "_q" && G.L.smart) {
+    res = ex.length ? (ex.length < 5 ? Lib.phrase(exact, true) : []) : Lib.phrase([words.join(" ")]);
+    if (!res.length && !ex.length) res = Lib.phrase([words.join(" ")], true);
+    if (!res.length && !ex.length) res = Lib.free(words.join(" "), "");
+  } else res = sym === "_q" ? Lib.bySymptoms([], words) : Lib.bySymptoms([sym], []);
+  ex.concat(res).forEach(function (x, xi) {
+    isX = xi < ex.length;
     var e = L.E[x.i], m = e[7], lis = e[6], bt = L.books[e[0]].t;
     if (!m.o) return;
     var src = bookShort(bt) + (e[4] ? ", tr. " + e[4] : "");
@@ -601,7 +626,10 @@ function main(G) {
   function run() {
     var input = $("q").value.trim();
     if (!input) { $("q").focus(); return; }
-    var q = Engine.parse(input);
+    S.fixed = ""; S.exact = {};
+    var said0 = input;
+    if (G.L.smart) { var fx = fixTypos(input); if (fx !== input) { S.fixed = fx; said0 = fx; } }
+    var q = Engine.parse(said0);
     var ids = q.ids.slice();
     var resp = ids.filter(function (id) { return ["cough", "fever", "runny", "stuffy", "throat"].indexOf(id) >= 0; }).length;
     if (resp >= 2 && ids.indexOf("cold") < 0) ids.push("cold");
@@ -611,6 +639,15 @@ function main(G) {
       S.words = vi.length ? vi : q.rest.filter(function (w) { return w.length > 1; });
       if (S.words.length) ids = ["_q"];
     }
+    if (G.L.smart) {
+      var spec = specIn(said0), home = {};
+      spec.forEach(function (k) {
+        var id = ids.filter(function (d) { return (q.said[d] || []).some(function (a) { a = pl(a); return a.indexOf(pl(k)) >= 0 || pl(k).indexOf(a) >= 0; }); })[0];
+        if (!id) { id = "_q"; if (ids.indexOf("_q") < 0) { ids.push("_q"); S.words = []; } if (!home._q) S.words = []; S.words.push(k); }
+        home[id] = 1;
+        S.exact[id] = (S.exact[id] || []).concat([k], (G.L.spec[k] || []));
+      });
+    }
     S.syms = ids; S.cur = ids[0] || null; S.q = q; S.opts = {}; S.show = {}; S.more = {}; S.open = {}; S.full = {};
     var r = (store(RECENT_KEY) || []).filter(function (x) { return x !== input; }); r.unshift(input); store(RECENT_KEY, r.slice(0, 6)); renderRecent();
     render();
@@ -618,7 +655,58 @@ function main(G) {
     setTimeout(function () { $("out").scrollIntoView({ behavior: "smooth", block: "start" }); }, 30);
   }
 
-  function optsOf(sym) { return S.opts[sym] || (S.opts[sym] = buildOptions(G, sym, S.words)); }
+  // ---- Bản có G.L.smart (tiếng Anh): sửa lỗi gõ và nhận tên bệnh cụ thể ----
+  function pl(s) { return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\u2019']/g, "").replace(/[^a-z0-9]+/g, " ").trim(); }
+  function specIn(raw) {
+    var t = " " + pl(raw) + " ", out = [];
+    Object.keys(G.L.spec || {}).sort(function (a, b) { return b.length - a.length; }).forEach(function (k) {
+      var p = " " + pl(k) + " ";
+      if (t.indexOf(p) >= 0) { out.push(k); t = t.replace(p, " | "); }
+    });
+    return out;
+  }
+  var KNOWN = null, POOL = null;
+  function dist(a, b, max) {                       // khoảng cách gõ sai (tính cả đảo hai chữ)
+    if (Math.abs(a.length - b.length) > max) return 99;
+    var p2, p = [], c, i, j;
+    for (j = 0; j <= b.length; j++) p[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      c = [i];
+      for (j = 1; j <= b.length; j++) {
+        c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) c[j] = Math.min(c[j], p2[j - 2] + 1);
+      }
+      p2 = p; p = c;
+    }
+    return p[b.length];
+  }
+  function fixTypos(raw) {
+    if (!KNOWN) {
+      KNOWN = {}; POOL = [];
+      var put = function (s) { pl(s).split(" ").forEach(function (w) { if (w.length > 3 && !POOL[w]) { POOL[w] = 1; POOL.push(w); } KNOWN[w] = 1; }); };
+      G.lex.forEach(function (x) { put(x.vi); x.alias.forEach(put); });
+      Object.keys(G.L.spec || {}).forEach(put);
+      Object.keys(G.herbs).concat(Object.keys(G.L.hv || {})).forEach(put);
+      OILS.forEach(function (o) { put(o.n); });
+      ((G.osearch || {}).intents || []).forEach(function (x) { x.q.forEach(put); });
+      Object.keys(G.L.stop).concat((G.osearch || {}).stop || []).forEach(function (w) { KNOWN[pl(w)] = 1; });
+      OILS.forEach(function (o) { pl((o.l || "") + " " + (o.al || "") + " " + (o.e || "")).split(" ").forEach(function (w) { KNOWN[w] = 1; }); });
+      Lib.words().forEach(function (t) { pl(t).split(" ").forEach(function (w) { KNOWN[w] = 1; }); });
+    }
+    return raw.replace(/[A-Za-z\u2019']+/g, function (w0) {
+      var w = pl(w0).replace(/ /g, "");
+      if ((G.L.typo || {})[w]) return G.L.typo[w];
+      if (w.length < 4 || KNOWN[w]) return w0;
+      var max = w.length >= 7 ? 2 : 1, best = null, bd = 9;
+      POOL.forEach(function (c) {
+        var d = dist(w, c, max) + (c[0] === w[0] ? 0 : 0.6);
+        if (d < bd) { bd = d; best = c; }
+      });
+      return best && bd <= max ? best : w0;
+    });
+  }
+
+  function optsOf(sym) { return S.opts[sym] || (S.opts[sym] = buildOptions(G, sym, S.words, S.exact[sym])); }
 
   function render() {
     var h = "";
@@ -635,6 +723,7 @@ function main(G) {
     if (S.syms.length > 1) {
       h += '<div class="symtabs" id="symtabs">' + S.syms.map(function (id) { return '<button data-s="' + id + '" class="' + (id === S.cur ? "on" : "") + '">' + esc(symName(id)) + "</button>"; }).join("") + "</div>";
     }
+    if (S.fixed) h = '<p class="sub" style="margin-top:14px">Đang tìm theo: <b>' + esc(S.fixed) + "</b></p>" + h;
     h += '<div id="opts"></div>';
     $("out").innerHTML = h;
     renderOpts();
@@ -660,13 +749,19 @@ function main(G) {
     var sym = S.cur, all = optsOf(sym);
     if (!all.length) { box.innerHTML = '<div class="empty">Chưa có bài thuốc nào cho “' + esc(symName(sym)).replace(/^“|”$/g, "") + '” trong các bản tóm tắt.</div>'; return; }
     var sorted = all.slice().sort(function (a, b) { return ((b.g || 0) - (a.g || 0)) || (b.s - a.s); });
-    var byLv = { 1: [], 2: [], 3: [] };
+    var byLv = { 1: [], 2: [], 3: [] }, exl = all.filter(function (o) { return o.x; }).sort(function (a, b) { return b.s - a.s || a.lv - b.lv; });
+    var exN = S.more["x" + sym] || 6;
+    if (exl.length) sorted = sorted.filter(function (o) { return !o.x; });
     sorted.forEach(function (o) { byLv[o.lv].push(o); });
     var firstLv = [1, 2, 3].filter(function (l) { return byLv[l].length; })[0];
-    var show = S.show[sym] || (S.show[sym] = {}); show[firstLv] = true;
+    var show = S.show[sym] || (S.show[sym] = {}); if (firstLv) show[firstLv] = true;
     var more = S.more[sym] || (S.more[sym] = { 1: 4, 2: 4, 3: 4 });
 
     var h = '<h2>Cách chữa: ' + esc(symName(sym)) + '</h2><p class="sub">Sắp xếp từ dễ đến khó. Bấm vào một cách để xem chi tiết cách làm; có nút sao chép để lưu lại hoặc gửi cho người thân.</p>';
+    if (exl.length) {
+      h += '<div class="lvhead">Đúng bệnh bạn gõ <small>(' + exl.length + ")</small></div>" + exl.slice(0, exN).map(function (o) { return card(o); }).join("");
+      if (exl.length > exN) h += '<button class="btn ghost more" data-mx="1">Xem thêm cách cho đúng bệnh này</button>';
+    }
     [1, 2, 3].forEach(function (l) {
       var list = byLv[l]; if (!list.length) return;
       if (!show[l]) {
@@ -687,6 +782,7 @@ function main(G) {
     if (st) { S.cur = st.dataset.s; [].forEach.call($("symtabs").children, function (b) { b.classList.toggle("on", b === st); }); renderOpts(); return; }
     var lb = t.closest(".lvbtn"); if (lb) { S.show[S.cur][lb.dataset.l] = true; renderOpts(); return; }
     var hb = t.closest(".hidelv"); if (hb) { S.show[S.cur][hb.dataset.h] = false; renderOpts(); return; }
+    if (t.closest("[data-mx]")) { S.more["x" + S.cur] = (S.more["x" + S.cur] || 6) + 8; renderOpts(); return; }
     var mb = t.closest("[data-m]"); if (mb) { S.more[S.cur][mb.dataset.m] += 6; renderOpts(); return; }
     var op = t.closest(".opt"); if (!op) return;
     var k = op.dataset.k;
@@ -908,6 +1004,9 @@ function main(G) {
     var raw = $("oq").value.trim(), list = OILS.map(function (o, i) { return [o, i, 0]; }), Q = null;
     if (raw) {
       Q = oilQuery(raw);
+      if (G.L.smart && raw.length > 3 && !Q.intents.length && !OILS.some(function (o) { return oilScore(o, Q) > 0; })) {
+        var fr = fixTypos(raw); if (fr !== raw) { raw = fr; Q = oilQuery(raw); }
+      }
       list.forEach(function (x) { x[2] = oilScore(x[0], Q); });
       Q.intents.forEach(function (_, k) {   // mỗi nhu cầu tối đa 40 điểm, chia theo loại mạnh nhất
         var mx = Math.max.apply(null, list.map(function (x) { return x[0]._b[k]; }));
@@ -985,6 +1084,7 @@ function main(G) {
     var q = $("lq").value.trim(), bk = $("lbook").value, h = "";
     if (q) {
       var r = Lib.free(q, bk);
+      if (!r.length && q && G.L.smart) r = Lib.free(fixTypos(q), bk);
       h = '<p class="sub">' + r.length + " mục có “" + esc(q) + "”.</p>" + r.slice(0, 60).map(function (x) { return titem(x.i); }).join("");
       if (!r.length) h = '<div class="empty">Không thấy mục nào. Thử tên khác (có dấu hoặc không dấu).</div>';
     } else {

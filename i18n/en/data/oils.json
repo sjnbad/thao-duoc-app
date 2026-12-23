@@ -26,7 +26,7 @@
 "n": "Cypress",
 "u": "varicose veins, fluid retention, hemorrhoids, heavy tired legs, swelling, rheumatism, period pain, tiredness around menopause, hot flashes, cellulite, a dry cough, bronchial spasm, asthma",
 "c": "avoid long-term use; [avoid in pregnancy], [avoid when breastfeeding]",
-"h": "causes skin allergy once oxidised"
+"h": "causes skin allergy once oxidized"
 },
 "Bạch đậu khấu": {
 "n": "Cardamon",
@@ -40,7 +40,7 @@
 "u": "muscle pain, rheumatism, arthritis, back pain, nerve pain, swelling",
 "c": "[interacts with medicines]; <strong>not advised for non-professionals</strong>; not in pregnancy, breastfeeding",
 "h": "drug interactions; slows blood clotting; toxicity; may cause birth defects",
-"k": "taking anticoagulants, major surgery coming up or just past, haemophilia and other bleeding disorders (see the \"anticoagulant\" group). Pregnancy, breastfeeding. Not for children in any form. Not for anyone sensitive to salicylates (common in children with ADHD)",
+"k": "taking anticoagulants, major surgery coming up or just past, hemophilia and other bleeding disorders (see the \"anticoagulant\" group). Pregnancy, breastfeeding. Not for children in any form. Not for anyone sensitive to salicylates (common in children with ADHD)",
 "a": "high in methyl salicylate — dangerous if swallowed, keep well away from children; avoid if you are allergic to aspirin.",
 "d": "2.5%"
 },
@@ -54,7 +54,7 @@
 "n": "Grapefruit",
 "u": "tired, weak muscles, cellulite, migraine, headache, fluid retention, irritable bowel, detoxing, physical and mental exhaustion, depression, stress",
 "c": "[interacts with medicines]; mildly photosensitive — do not apply before going out in the sun",
-"h": "phototoxic (low risk); causes skin allergy once oxidised",
+"h": "phototoxic (low risk); causes skin allergy once oxidized",
 "k": "if you go over the maximum on the skin, keep the skin out of the sun and off sunbeds for 12 hours",
 "d": "4% (per IFRA)"
 },
@@ -76,18 +76,18 @@
 "n": "Orange (sweet)",
 "u": "anxiety, constipation, intestinal spasm, fluid retention, detoxing, heavy legs, cellulite, insomnia, depression, stress, convalescence",
 "c": "no contraindications on record. <em>Gentle, suits children.</em>",
-"h": "causes skin allergy once oxidised"
+"h": "causes skin allergy once oxidized"
 },
 "Cam tùng": {
 "n": "Spikenard",
-"u": "insomnia, menstrual problems, muscle spasm, nerve pain, sciatica, ageing skin, rashes, hives, anxiety; soothing",
+"u": "insomnia, menstrual problems, muscle spasm, nerve pain, sciatica, aging skin, rashes, hives, anxiety; soothing",
 "c": "no contraindications on record"
 },
 "Chanh": {
 "n": "Lemon",
 "u": "indigestion, poor appetite, detoxing, cellulite, the bronchi, flu, a sore throat, laryngitis, varicose veins, hemorrhoids, acne, skin infections, cold sores, abscesses, exhaustion, fatigue, anxious depression, poor concentration",
 "c": "cold-pressed lemon [photosensitive] (distilled lemon is not); [patch test]",
-"h": "causes skin allergy once oxidised",
+"h": "causes skin allergy once oxidized",
 "d": "20%"
 },
 "Chanh roi": {
@@ -101,20 +101,20 @@
 "n": "Lime",
 "u": "indigestion, poor appetite, detoxing, cellulite, heavy aching legs, a sore throat, tonsillitis, the bronchi, flu, lethargy, chronic tiredness, intestinal worms",
 "c": "cold-pressed lime [photosensitive] (the distilled oil is not)",
-"h": "causes skin allergy once oxidised"
+"h": "causes skin allergy once oxidized"
 },
 "Chanh yuzu": {
 "n": "Yuzu",
 "u": "tonic, stress-related stomach spasm, cellulite, nerve pain, flu, colds, convalescence after a viral illness, stress-related skin conditions, anxiety, nervous exhaustion",
 "c": "may irritate, [patch test]",
-"h": "causes skin allergy once oxidised",
+"h": "causes skin allergy once oxidized",
 "a": "cold-pressed yuzu can be photosensitive."
 },
 "Cistus": {
 "n": "Labdanum",
 "u": "viral infections, flu, the bronchi, joint pain, muscle pain, cuts, acne, <strong>stopping bleeding</strong>, scars, stress",
 "c": "[avoid in pregnancy]",
-"h": "causes skin allergy once oxidised"
+"h": "causes skin allergy once oxidized"
 },
 "Cỏ hương bài": {
 "n": "Vetiver",
@@ -209,20 +209,20 @@
 "n": "Elemi",
 "u": "respiratory infections, a chronic cough, phlegm, stress-related bronchial trouble, tired muscles, bacterial skin infections, wounds, tiredness; soothing",
 "c": "no contraindications on record",
-"h": "may contain methyleugenol; causes skin allergy once oxidised",
+"h": "may contain methyleugenol; causes skin allergy once oxidized",
 "d": "no limit (EU: 0.07%; IFRA: 0.13%)"
 },
 "Fragonia": {
 "n": "Fragonia",
 "u": "the airways, bronchitis, phlegm, sinus congestion, colds, bacterial and fungal infections, skin infections, acne, painful, inflamed muscles",
 "c": "no contraindications on record",
-"h": "causes skin allergy once oxidised"
+"h": "causes skin allergy once oxidized"
 },
 "Galbanum": {
 "n": "Galbanum",
 "u": "skin infections, dermatitis, acne, wounds, scars, bronchitis, coughs, breathlessness, inflamed, painful muscles, rheumatoid arthritis, indigestion, stress-related complaints",
 "c": "no contraindications on record",
-"h": "causes skin allergy once oxidised"
+"h": "causes skin allergy once oxidized"
 },
 "Gỗ đàn hương Tây Ấn": {
 "n": "Amyris",
@@ -260,13 +260,13 @@
 "n": "Celery seed",
 "u": "varicose veins, heavy legs, constipation, hemorrhoids, detoxing, stress-related digestive upsets, depression",
 "c": "no contraindications on record",
-"h": "causes skin allergy once oxidised"
+"h": "causes skin allergy once oxidized"
 },
 "Hạt carum": {
 "n": "Caraway",
 "u": "digestive upsets, colic, bloating, irritable bowel, colitis, hay fever, bronchitis, coughs",
 "c": "no contraindications on record",
-"h": "causes skin allergy once oxidised"
+"h": "causes skin allergy once oxidized"
 },
 "Hạt mùi": {
 "n": "Coriander seed",
@@ -277,7 +277,7 @@
 "n": "Dill seed",
 "u": "colic, indigestion, bloating, spasm of the stomach and gut, irritable bowel, constipation, detoxing, headache, a nervous stomach, period pain",
 "c": "[interacts with medicines]",
-"h": "drug interactions; causes skin allergy once oxidised"
+"h": "drug interactions; causes skin allergy once oxidized"
 },
 "Hoa bia": {
 "n": "Hop",
@@ -327,7 +327,7 @@
 },
 "Hồng otto": {
 "n": "Rose otto",
-"u": "female reproductive problems, infertility, irregular periods, endometriosis, period pain, circulation, acne, dehydrated skin, scars, premature ageing, depression, anxiety, tension",
+"u": "female reproductive problems, infertility, irregular periods, endometriosis, period pain, circulation, acne, dehydrated skin, scars, premature aging, depression, anxiety, tension",
 "c": "no contraindications on record"
 },
 "Húng quế Ấn Độ": {
@@ -407,7 +407,7 @@
 },
 "Lá violet": {
 "n": "Violet leaf",
-"u": "fluid retention, swelling, cellulite, stress-related acne, prematurely ageing skin, bruises, sore skin, nervous exhaustion",
+"u": "fluid retention, swelling, cellulite, stress-related acne, prematurely aging skin, bruises, sore skin, nervous exhaustion",
 "c": "no contraindications on record"
 },
 "Linh sam bạc": {
@@ -419,7 +419,7 @@
 "n": "Camphor (white)",
 "u": "muscle pain, rheumatism, injuries, a productive cough, bronchitis, the sinuses, acne, bruises; repelling insects",
 "c": "[avoid in pregnancy], [avoid when breastfeeding]; <strong>do not use brown or yellow camphor</strong>",
-"h": "causes skin allergy once oxidised",
+"h": "causes skin allergy once oxidized",
 "a": "not for young children, anyone with epilepsy."
 },
 "Màng tang": {
@@ -493,7 +493,7 @@
 "n": "Frankincense",
 "u": "coughs, colds, bronchitis, stress-related asthma, skin infections, scars, wounds, urinary infections, mental fatigue, depression, stress, difficulty speaking up",
 "c": "no contraindications on record",
-"h": "causes skin allergy once oxidised"
+"h": "causes skin allergy once oxidized"
 },
 "Nhựa mastic": {
 "n": "Mastic",
@@ -586,19 +586,19 @@
 "n": "Juniper berry",
 "u": "fluid retention, cystitis, urinary infections, a distended belly, period pain, heavy legs, detoxing, cellulite, gout, rheumatism, arthritis, acne, ulcers, eczema, exhaustion, chronic tiredness, anxiety",
 "c": "<strong>avoid if you have kidney disease</strong>; [avoid in pregnancy]",
-"h": "causes skin allergy once oxidised"
+"h": "causes skin allergy once oxidized"
 },
 "Quýt": {
 "n": "Mandarin",
 "u": "indigestion, intestinal spasm, irritable bowel, stomach pain, constipation, cellulite, insomnia, tension, irritability, convalescence, problem skin",
 "c": "no contraindications on record. <em>Gentle, suits children.</em>",
-"h": "causes skin allergy once oxidised"
+"h": "causes skin allergy once oxidized"
 },
 "Quýt hồng": {
 "n": "Tangerine",
 "u": "stress-related insomnia, nervous exhaustion, mild muscle spasm, cellulite, indigestion, bloating, constipation, constant tiredness, irritability, low spirits, anxiety",
 "c": "no contraindications on record",
-"h": "causes skin allergy once oxidised"
+"h": "causes skin allergy once oxidized"
 },
 "Ravensara": {
 "n": "Ravensara",
@@ -677,7 +677,7 @@
 "n": "Sweet fennel",
 "u": "digestive upsets, colic, bloating, nausea, constipation, irritable bowel, menstrual problems, premenstrual complaints, infertility, endometriosis, menopause, detoxing, cellulite, fluid retention, bronchitis, parasites",
 "c": "[interacts with medicines], [avoid in pregnancy], [avoid when breastfeeding]",
-"h": "drug interactions; affects reproductive hormones; possibly carcinogenic (estragole); may slow blood clotting; causes skin allergy once oxidised",
+"h": "drug interactions; affects reproductive hormones; possibly carcinogenic (estragole); may slow blood clotting; causes skin allergy once oxidized",
 "k": "pregnancy, breastfeeding, endometriosis, estrogen-dependent cancer, children under 5",
 "a": "avoid with an estrogen-related condition, epilepsy.",
 "d": "2.5% (EU: no limit; IFRA: 0.2%)"
@@ -686,7 +686,7 @@
 "n": "Pine",
 "u": "rheumatism, aching, tired muscles, heavy tired legs, gout, bronchial infections, sinus congestion, debility, exhaustion",
 "c": "[patch test]; avoid if you have a respiratory condition",
-"h": "causes skin allergy once oxidised"
+"h": "causes skin allergy once oxidized"
 },
 "Thủy tiên": {
 "n": "Narcissus, absolute",
@@ -706,7 +706,7 @@
 "n": "Pepper (black)",
 "u": "aches and pains, stomach cramp, indigestion, rheumatism, poor circulation, cold hands and feet, exhaustion, convalescence",
 "c": "[patch test]",
-"h": "causes skin allergy once oxidised"
+"h": "causes skin allergy once oxidized"
 },
 "Tràm gió": {
 "n": "Cajuput",
@@ -727,7 +727,7 @@
 "u": "bacterial and parasitic skin infections, respiratory infections, sinusitis, rhinitis, wounds, ulcers, acne, abscesses, lice, athlete's foot, warts",
 "c": "[patch test]",
 "h": "skin allergy (low risk)",
-"a": "old oxidised tea tree causes skin allergy — keep it tightly closed, use within its shelf life.",
+"a": "old oxidized tea tree causes skin allergy — keep it tightly closed, use within its shelf life.",
 "d": "15%"
 },
 "Tuyết tùng Atlas": {
@@ -746,13 +746,13 @@
 "n": "Spruce",
 "u": "bronchitis, the airways, physical and mental fatigue, rheumatism, aches and pains, acne, anxiety",
 "c": "[patch test], [avoid in pregnancy]",
-"h": "causes skin allergy once oxidised"
+"h": "causes skin allergy once oxidized"
 },
 "Vân sam đen": {
 "n": "Spruce (black)",
 "u": "bronchial infections, phlegm, sinus congestion, arthritis, rheumatism, gout, overworked muscles, stiff joints, muscle tension, tendonitis, cellulite",
 "c": "[patch test], [avoid in pregnancy]",
-"h": "causes skin allergy once oxidised"
+"h": "causes skin allergy once oxidized"
 },
 "Vani": {
 "n": "Vanilla absolute",
